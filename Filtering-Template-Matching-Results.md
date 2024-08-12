@@ -31,7 +31,7 @@ ln -s TS_026_are.mrc TS_026_Imod/TS_026_st.mrc
 Next, we can extract subtomograms using the template matching results.
 To use the template matching results from PyTOM, you should convert it to STAR and coords file.
 
-## Convert Template Matching Result to STAR and coords,
+## Convert Template Matching Result to STAR and coords
 The conversion from xml file to STAR can be performed by conv.sh in the shared google drive folder.
 First, setting the pixelsize and binpytom to 3.37 and 4 in this case. Then execute,
 ```
@@ -72,3 +72,6 @@ relion_preprocess --coord_suffix .coords --coord_dir ./ --part_dir Extract/extra
 ```
 We then have all subtomograms in the folder ```Extract/extract_tomo```.
 
+## CTF Estimation
+Since OPUS-TOMO models 3DCTF during training, we also need to estimate the CTF before training.
+The CTF estimation is done by ```ctfplotter``` from IMOD.
