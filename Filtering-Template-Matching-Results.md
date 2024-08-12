@@ -1,7 +1,7 @@
 OPUS-TOMO can be used to filter template matching (TM) results. 
 In the following tutorial, you will learn how to filter TM results using the S. pombe tomogram.
 The S. pombe tilt series and its alignment parameter are deposited in https://www.ebi.ac.uk/empiar/EMPIAR-10988/ .
-
+This tutorial assumes the tilt series in ```st``` are sorted by tilt angles from negative to positive.
 We need to reconstruct the tomogram first.
 
 ## Tomogram Reconstruction
@@ -74,4 +74,86 @@ We then have all subtomograms in the folder ```Extract/extract_tomo```.
 
 ## CTF Estimation
 Since OPUS-TOMO models 3DCTF during training, we also need to estimate the CTF before training.
-The CTF estimation is done by ```ctfplotter``` from IMOD.
+The CTF estimation is done by ```ctfplotter``` from IMOD. The ctf estimation should be performed using 
+the aligned tilt series. This can be simply done by using the tilt parameter ```TS_0xx_st.xf``` and ```newst.com```.
+These two files are generated automatically by AreTOMO during reconstruction. However, you need to comment the first and last lines 
+of ```newst.com```. Then using ```newstack``` from IMOD
+```
+cd TS_0xx_Imod
+newstack -pa newst.com
+```
+This command will create the ```TS_0xx_st.ali``` file in the folder.
+Next, copy ```ctfplotter.com``` to this folder, and change the parameters in this configuration accordingly.
+Execute 
+```
+ctfplotter -pa ctfplloter.com
+```
+Then the ctfplotter GUI will pop up. You can then estimate defoucs for each tilt separately. The defocus parameters 
+are save in ```ctfplotter.defocus``` in this folder, which is of the form,
+```
+1       0       0.0     0.0     0.0     3
+1       1       -44.00  -44.00   2273.6  2247.7  -49.26
+2       2       -42.00  -42.00   2269.1  2246.2  -51.05
+3       3       -40.00  -40.00   2167.3  2143.0  -55.22
+4       4       -38.00  -38.00   2176.1  2150.6  -43.42
+5       5       -36.00  -36.00   2152.1  2126.5  -34.48
+6       6       -34.00  -34.00   2115.0  2084.0  -32.59
+7       7       -32.00  -32.00   2108.1  2071.1  -36.48
+8       8       -30.00  -30.00   2128.7  2074.8  -31.51
+9       9       -28.00  -28.00   2084.5  2050.2  -28.93
+10      10      -26.00  -26.00   2074.1  2041.0  -30.26
+11      11      -24.00  -24.00   2050.3  2014.6  -29.52
+12      12      -22.00  -22.00   2040.1  2008.3  -26.12
+13      13      -20.00  -20.00   2000.6  1964.4  -24.34
+14      14      -18.00  -18.00   2003.3  1967.3  -32.28
+15      15      -16.00  -16.00   1973.6  1939.3  -26.57
+16      16      -14.00  -14.00   1950.4  1920.0  -26.15
+17      17      -12.00  -12.00   1934.3  1894.9  -31.14
+18      18      -10.00  -10.00   1897.1  1871.1  -30.25
+19      19      -8.00   -8.00    1891.8  1872.1  -36.68
+20      20      -6.00   -6.00    1837.8  1809.6  -38.37
+21      21      -4.00   -4.00    1836.7  1810.7  -31.81
+......
+```
+When defoci of all tilt series are estimated. You can then have a look at the ```relion_ctf_prepare.py``` and set the parameters according to your experimental settings (There is a version compatible with python3 in the google drive). 
+Create the ```TS_0xx_st.order``` file for each tilt series before proceeding. ```TS_0xx_st.order``` records the tilt angle and its corresponding exposure dose (You can create a fake one with exposure dose being the index of tilt frame). For example,
+```
+-30 15.00000000000000000000
+-28 14.00000000000000000000
+-26 13.00000000000000000000
+-24 12.00000000000000000000
+-22 11.00000000000000000000
+-20 10.00000000000000000000
+-18 9.00000000000000000000
+-16 8.00000000000000000000
+-14 7.00000000000000000000
+-12 6.00000000000000000000
+-10 5.00000000000000000000
+-8 4.00000000000000000000
+-6 3.00000000000000000000
+-4 2.00000000000000000000
+-2 1.00000000000000000000
+0 0
+2 1.00000000000000000000
+4 2.00000000000000000000
+6 3.00000000000000000000
+8 4.00000000000000000000
+10 5.00000000000000000000
+12 6.00000000000000000000
+14 7.00000000000000000000
+16 8.00000000000000000000
+18 9.00000000000000000000
+20 10.00000000000000000000
+22 11.00000000000000000000
+24 12.00000000000000000000
+26 13.00000000000000000000
+28 14.00000000000000000000
+30 15.00000000000000000000
+```
+When all these inputs are ready and the parameters are properly set in ```relion_ctf_prepare.py``` , you can generate the per-particle corrected CTF using
+```
+python relion_ctf_prepare.py
+```
+You then get the starfiles for the CTFs of subtomograms, and the starfile with all subtomograms' parameters.
+
+## Combine Subtomogram STAR with Template Matching Results
