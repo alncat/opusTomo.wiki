@@ -57,7 +57,19 @@ performed by ```star2coords.py``` in the shared google drive. Execute the comman
 python star2coords.py TS_0xx
 ```
 This command will output ```TS_0xx_st.coords```. Move this file to the corresponding ```TS_0xx_Imod`` folder.
-You now have the required files for subtomogram extraction.
+You now have the required files for subtomogram extraction. At this step, the folder contains the following contents,
+```
+ls -1 TS_028_Imod/
+newst.com
+tilt.com
+TS_028_st.aln
+TS_028_st.ali
+TS_028_st.coords
+TS_028_st.mrc -> ../TS_028_are.mrc
+TS_028_st.tlt
+TS_028_st.xf
+TS_028_st.xtilt
+```
 
 ## Subtomogram Extraction
 Create a file named ```all_tomo.star``` which points to the tomograms where subtomograms to be extracted. 
