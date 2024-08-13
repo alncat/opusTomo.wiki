@@ -176,6 +176,8 @@ gen_tilt_order.sh TS_028.rawtlt > TS_028_Imod/TS_028_st.order
 At this step, the folder contains:
 ```
 ls -1 TS_028_Imod/
+ctfplotter.com
+ctfplotter.defocus
 newst.com
 tilt.com
 TS_028_st.aln
@@ -208,7 +210,7 @@ The ```added.star``` contains all required information for training OPUS-TOMO!
 ## Perform Subtomogram Averaging (Optional)
 Another option at this step is performing a subtomogram averaging to pre-align the subtomograms (though this 
 set is extremely noisy so far)
-To perform subtomogram averaging using Relion, you should first reconstruct the CTFs using ```do_reconstruct_all_ctfs.sh``` scripts.
+To perform subtomogram averaging using Relion, you should first reconstruct the CTFs using ```do_all_reconstruct_ctfs.sh``` scripts.
 Next, execute:
 ```
 mpirun -n 7  --oversubscribe  --bind-to none --mca btl '^openib' relion_refine_mpi --o Refine3D/job001/run --auto_refine --split_random_halves --i all_subtomo.star --ref Refine3D/job002/run_class001.mrc --ini_high 40 --dont_combine_weights_via_disc --pool 3 --pad 2  --ctf --particle_diameter 337 --flatten_solvent --zero_mask --oversampling 1 --healpix_order 2 --auto_local_healpix_order 4 --offset_range 6 --offset_step 2 --sym C1 --low_resol_join_halves 40 --norm --scale  --j 4 --firstiter_cc --free_gpu_memory 256 --gpu 0,1,2,3
