@@ -16,7 +16,7 @@ newstack -pa newst.com
 ```
 This command will create the ```TS_028_st.ali``` file in the folder.
 
-The tomogram reconstruction can then be performed by aretomo while disabling alignment. We recommend use aretomo with commit hash f7d1d44c6cb68756be4776b4c3a79a02f491e278. You can checkout this commit using 
+The tomogram reconstruction can then be performed by Aretomo with alignment disabled. We recommend using aretomo with commit hash f7d1d44c6cb68756be4776b4c3a79a02f491e278. You can checkout this commit using 
 ```git checkout f7d1d44c6cb68756be4776b4c3a79a02f491e278```
 and compile it.
 The reconstruction is performed by Aretomo using the ```recon.sh``` script in https://drive.google.com/drive/folders/1FcF1PC-0lY2C6DP0zP7K7qhcz_ltn5t-?usp=sharing . Note that the scripts used in this tutorial are in this folder!
@@ -43,7 +43,8 @@ Next, we can extract subtomograms using the template matching results.
 To use the template matching results from PyTOM, you should convert it to STAR and coords file.
 
 ## Convert Template Matching Result to STAR and coords
-The conversion from xml file to STAR can be performed by conv.sh in the shared google drive folder.
+The template matching results from PyTOM is stored in xml file.
+The conversion from xml file to STAR can be performed by ```conv.sh``` in the shared google drive folder.
 First, setting the pixelsize and binpytom to 3.37 and 4 in this case. Then execute,
 ```
 sh conv.sh TS_0xx
@@ -135,7 +136,7 @@ are save in ```ctfplotter.defocus``` in this folder, which is of the form,
 21      21      -4.00   -4.00    1836.7  1810.7  -31.81
 ......
 ```
-When defoci of all tilt series are estimated. You can then have a look at the ```relion_ctf_prepare.py``` and set the parameters according to your experimental settings (There is a version compatible with python3 in the google drive). 
+When defoci of all tilt series are estimated. You can have a look at the ```relion_ctf_prepare.py``` and set the parameters according to your experimental settings (There is a version compatible with python3 in the google drive). 
 Create the ```TS_0xx_st.order``` file for each tilt series before proceeding. ```TS_0xx_st.order``` records the tilt angle and its corresponding exposure dose (You can create a fake one with exposure dose being the index of tilt frame). For example,
 ```
 -30 15.00000000000000000000
