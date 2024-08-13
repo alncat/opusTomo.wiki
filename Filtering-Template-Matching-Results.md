@@ -248,3 +248,11 @@ The reconstructions at the KMeans cluster centers can be obtained by
 ```
 dsdsh eval_vol . 29 kmeans 20 4.
 ```
+You can extract the subtomograms in each cluster using
+```
+dsdsh parse_pose added.star 128 3.37 . 29 20
+```
+
+The expected filtering result is shown below:
+<img width="1137" alt="image" src="https://github.com/user-attachments/assets/31e31c75-9f2b-4fd1-9863-4d69e1972e7d">
+
