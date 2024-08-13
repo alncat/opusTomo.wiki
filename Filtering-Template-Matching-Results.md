@@ -8,15 +8,19 @@ We need to reconstruct the tomogram first.
 ## Tomogram Reconstruction Using Deposited Alignment Parameters
 The tilt series alignment parameters for each tilt series are stored in ```TS_0xx_st.xf```. 
 The aligned tilt series can be created using ```newstack``` from IMOD with the deposited alignment parameters.
-For example, to align TS_028, create a directory named ```TS_028_Imod```, copy the ```newst.com``` in the folder https://drive.google.com/drive/folders/1FcF1PC-0lY2C6DP0zP7K7qhcz_ltn5t-?usp=sharing to this directory,
+For example, to align TS_028, create a directory named ```TS_028_Imod```, copy the ```newst.com``` in the folder https://drive.google.com/drive/folders/1FcF1PC-0lY2C6DP0zP7K7qhcz_ltn5t-?usp=sharing to this directory, change the input file in
+the script to TS_028 and
 executing,
 ```
 cd TS_028_Imod
 newstack -pa newst.com
 ```
 This command will create the ```TS_028_st.ali``` file in the folder.
-
-The tomogram reconstruction can then be performed by Aretomo with alignment disabled. We recommend using aretomo with commit hash f7d1d44c6cb68756be4776b4c3a79a02f491e278. You can checkout this commit using 
+If you uncomment the first and last line of ```newst.com```, you can execute this script using ```subm``` from IMOD by
+```
+subm newst.com
+```
+The tomogram reconstruction can be performed by Aretomo with alignment disabled using the aligned stack. We recommend using Aretomo with commit hash f7d1d44c6cb68756be4776b4c3a79a02f491e278. You can checkout this commit using 
 ```git checkout f7d1d44c6cb68756be4776b4c3a79a02f491e278```
 and compile it.
 The reconstruction is performed by Aretomo using the ```recon.sh``` script in https://drive.google.com/drive/folders/1FcF1PC-0lY2C6DP0zP7K7qhcz_ltn5t-?usp=sharing . Note that the scripts used in this tutorial are in this folder!
@@ -39,13 +43,13 @@ Link the tomogram TS_0xx_are.mrc into this folder using
 ln -s TS_028_are.mrc TS_028_Imod/TS_028_st.mrc
 ```
 
-Next, we can extract subtomograms using the template matching results.
+Next, we can extract subtomograms from tomograms accroding to the template matching results.
 To use the template matching results from PyTOM, you should convert it to STAR and coords file.
 
 ## Convert Template Matching Result to STAR and coords
 The template matching results from PyTOM is stored in xml file.
 The conversion from xml file to STAR can be performed by ```conv.sh``` in the shared google drive folder.
-First, setting the pixelsize and binpytom to 3.37 and 4 in this case. Then execute,
+If TM is performed using 4x binned tomogram, setting the pixelsize and binpytom to 3.37 and 4 in this case. Then execute,
 ```
 sh conv.sh TS_0xx
 ```
@@ -59,7 +63,7 @@ python star2coords.py TS_0xx
 ```
 This command will output ```TS_0xx_st.coords```. Move this file to the corresponding ```TS_0xx_Imod`` folder.
 You now have the required files for subtomogram extraction. We have provided the coords file for each tilt series in 
-the shared folder.
+the shared folder as well.
 At this step, the folder contains the following contents,
 ```
 ls -1 TS_028_Imod/
