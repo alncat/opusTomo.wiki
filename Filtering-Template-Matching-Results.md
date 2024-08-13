@@ -57,7 +57,9 @@ performed by ```star2coords.py``` in the shared google drive. Execute the comman
 python star2coords.py TS_0xx
 ```
 This command will output ```TS_0xx_st.coords```. Move this file to the corresponding ```TS_0xx_Imod`` folder.
-You now have the required files for subtomogram extraction. At this step, the folder contains the following contents,
+You now have the required files for subtomogram extraction. We have provided the coords file for each tilt series in 
+the shared folder.
+At this step, the folder contains the following contents,
 ```
 ls -1 TS_028_Imod/
 newst.com
@@ -205,7 +207,8 @@ python ~/soft/starpy/assign_column_star.py --i1 relion_subtomo.star --i2 TS_down
 python ~/soft/starpy/assign_column_star.py --i1 added.star --i2 TS_down.star --o added.star --col_lb rlnAngleTilt
 python ~/soft/starpy/assign_column_star.py --i1 added.star --i2 TS_down.star --o added.star --col_lb rlnAnglePsi
 ```
-The ```added.star``` contains all required information for training OPUS-TOMO!
+The ```added.star``` contains all required information for training OPUS-TOMO! We have also provided a STAR file
+```added.star``` for reference in the shared google drive folder.
 
 ## Perform Subtomogram Averaging (Optional)
 Another option at this step is performing a subtomogram averaging to pre-align the subtomograms (though this 
