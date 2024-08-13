@@ -1,31 +1,42 @@
 OPUS-TOMO can be used to filter template matching (TM) results. 
 In the following tutorial, you will learn how to filter TM results using the S. pombe tomogram.
 The S. pombe tilt series and its alignment parameter are deposited in https://www.ebi.ac.uk/empiar/EMPIAR-10988/ .
+We should first acknowledge Judith's group for curating such a great dataset.
 This tutorial assumes the tilt series in ```st``` are sorted by tilt angles from negative to positive.
 We need to reconstruct the tomogram first.
 
-## Tomogram Reconstruction
-The tomogram reconstruction can be performed by aretomo. We recommend use aretomo with commit hash f7d1d44c6cb68756be4776b4c3a79a02f491e278. You can checkout this commit using 
+## Tomogram Reconstruction Using Deposited Alignment Parameters
+The tilt series alignment parameters for each tilt series are stored in ```TS_0xx_st.xf```. 
+The aligned tilt series can be created using ```newstack``` from IMOD with the deposited alignment parameters.
+For example, to align TS_028, create a directory named ```TS_028_Imod```, copy the ```newst.com``` in the folder https://drive.google.com/drive/folders/1FcF1PC-0lY2C6DP0zP7K7qhcz_ltn5t-?usp=sharing to this directory,
+executing,
+```
+cd TS_028_Imod
+newstack -pa newst.com
+```
+This command will create the ```TS_028_st.ali``` file in the folder.
+
+The tomogram reconstruction can then be performed by aretomo while disabling alignment. We recommend use aretomo with commit hash f7d1d44c6cb68756be4776b4c3a79a02f491e278. You can checkout this commit using 
 ```git checkout f7d1d44c6cb68756be4776b4c3a79a02f491e278```
 and compile it.
 The reconstruction is performed by Aretomo using the ```recon.sh``` script in https://drive.google.com/drive/folders/1FcF1PC-0lY2C6DP0zP7K7qhcz_ltn5t-?usp=sharing . Note that the scripts used in this tutorial are in this folder!
 ```
-sh recon.sh TS_027
+sh recon.sh TS_028
 ```
-This setting in this script will reconstruct the tomogram in full size, which is named as ```TS_0xx_are.mrc```. The reconstruction will also create a folder ```TS_0xx_Imod```.
+This setting in this script will reconstruct the tomogram in full size, which is named as ```TS_028_are.mrc```. The reconstruction will also update the folder ```TS_0xx_Imod```.
 This folder contains the following contents,
 ```
-ls -1 TS_026_Imod/
+ls -1 TS_028_Imod/
 newst.com
 tilt.com
-TS_026_st.aln
-TS_026_st.tlt
-TS_026_st.xf
-TS_026_st.xtilt
+TS_028_st.aln
+TS_028_st.tlt
+TS_028_st.xf
+TS_028_st.xtilt
 ```
 Link the tomogram TS_0xx_are.mrc into this folder using
 ```
-ln -s TS_026_are.mrc TS_026_Imod/TS_026_st.mrc
+ln -s TS_028_are.mrc TS_028_Imod/TS_028_st.mrc
 ```
 
 Next, we can extract subtomograms using the template matching results.
@@ -77,12 +88,7 @@ Since OPUS-TOMO models 3DCTF during training, we also need to estimate the CTF b
 The CTF estimation is done by ```ctfplotter``` from IMOD. The ctf estimation should be performed using 
 the aligned tilt series. This can be simply done by using the tilt parameter ```TS_0xx_st.xf``` and ```newst.com```.
 These two files are generated automatically by AreTOMO during reconstruction. However, you need to comment the first and last lines 
-of ```newst.com```. Then using ```newstack``` from IMOD
-```
-cd TS_0xx_Imod
-newstack -pa newst.com
-```
-This command will create the ```TS_0xx_st.ali``` file in the folder.
+of ```newst.com```. 
 Next, copy ```ctfplotter.com``` to this folder, and change the parameters in this configuration accordingly.
 Execute 
 ```
@@ -185,4 +191,12 @@ dsd train_tomo added.star --poses added_pose_euler.pkl -n 40 -b 8 --zdim 12 --lr
 The meaning of each arguments can be checked in the readme file.
 
 ## Analyze Training Result
-Check the Readme file for detailed analysis process. 
+Check the Readme file for detailed analysis process. Change to the directory storing training results.
+We can first performe a KMean analysis using
+```
+dsdsh analyze . 29 10 20
+```
+The reconstructions at the KMeans cluster centers can be obtained by
+```
+dsdsh eval_vol . 29 kmeans 20 4.
+```
