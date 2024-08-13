@@ -173,6 +173,20 @@ for TS_028, executing
 ```
 gen_tilt_order.sh TS_028.rawtlt > TS_028_Imod/TS_028_st.order
 ```
+At this step, the folder contains:
+```
+ls -1 TS_028_Imod/
+newst.com
+tilt.com
+TS_028_st.aln
+TS_028_st.ali
+TS_028_st.coords
+TS_028_st.mrc -> ../TS_028_are.mrc
+TS_028_st.order
+TS_028_st.tlt
+TS_028_st.xf
+TS_028_st.xtilt
+```
 
 When all these inputs are ready and the parameters are properly set in ```relion_ctf_prepare.py``` , you can generate the per-particle corrected CTF using
 ```
