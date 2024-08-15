@@ -42,7 +42,8 @@ TS_028_st.xtilt
 ```
 Link the tomogram TS_0xx_are.mrc into this folder using
 ```
-ln -s TS_028_are.mrc TS_028_Imod/TS_028_st.mrc
+cd TS_028_Imod
+ln -s ../TS_028_are.mrc TS_028_st.mrc
 ```
 
 Next, we can extract subtomograms from tomograms accroding to the template matching results.
