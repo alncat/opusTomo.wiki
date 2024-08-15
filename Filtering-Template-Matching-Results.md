@@ -221,7 +221,8 @@ The ```added.star``` contains all required information for training OPUS-TOMO! W
 
 ## Perform Subtomogram Averaging (Optional)
 Another option at this step is performing a subtomogram averaging to pre-align the subtomograms (though this 
-set is extremely noisy so far)
+set is extremely noisy so far). If you used subtomograms from non-TM methods, this step is compulsory since the orientations of 
+subtomograms is unknown.
 To perform subtomogram averaging using Relion, you should first reconstruct the CTFs using ```do_all_reconstruct_ctfs.sh``` scripts.
 Next, execute:
 ```
