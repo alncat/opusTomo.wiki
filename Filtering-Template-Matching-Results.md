@@ -145,7 +145,8 @@ are save in ```ctfplotter.defocus``` in this folder, which is of the form,
 21      21      -4.00   -4.00    1836.7  1810.7  -31.81
 ......
 ```
-When defoci of all tilt series are estimated. You can have a look at the ```relion_ctf_prepare.py``` and set the parameters according to your experimental settings (There is a version compatible with python3 in the google drive). 
+When defoci of all tilt series are estimated. You can have a look at the ```relion_ctf_prepare.py``` and set the parameters according to your experimental settings (There is a version compatible with python3 in the google drive). Note that this script depends on IMOD,
+make sure to load IMOD before executing.
 Create the ```TS_0xx_st.order``` file for each tilt series before proceeding. ```TS_0xx_st.order``` records the tilt angle and its corresponding exposure dose (You can create a fake one with exposure dose being the index of tilt frame). For example,
 ```
 -30 15.00000000000000000000
