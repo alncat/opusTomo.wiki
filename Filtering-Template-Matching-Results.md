@@ -16,7 +16,7 @@ cd TS_028_Imod
 newstack -pa newst.com
 ```
 This command will create the ```TS_028_st.ali``` file in the folder.
-If you uncomment the first and last line of ```newst.com```, you can execute this script using ```subm``` from IMOD by
+If you uncomment the first and last lines in ```newst.com```, you can execute this script using ```subm``` from IMOD by
 ```
 subm newst.com
 ```
@@ -27,7 +27,9 @@ The reconstruction is performed by Aretomo using the ```recon.sh``` script in ht
 ```
 sh recon.sh TS_028
 ```
-This setting in this script will reconstruct the tomogram in full size, which is named as ```TS_028_are.mrc```. The reconstruction will also update the folder ```TS_0xx_Imod```.
+Tilt series alignment was disable by ```-Align 0``` in the script. The tomogram reconstructed by this script also flipped intensities
+and volumes, thus producing tomogram with white particles and ```xyz``` order.
+The current setting in this script will reconstruct the tomogram in full size by setting ```-OutBin 1```, which is named as ```TS_028_are.mrc```. The reconstruction will also update the folder ```TS_0xx_Imod```.
 This folder contains the following contents,
 ```
 ls -1 TS_028_Imod/
@@ -61,6 +63,8 @@ performed by ```star2coords.py``` in the shared google drive. Execute the comman
 ```
 python star2coords.py TS_0xx
 ```
+This script simply reads STAR file into pandas dataframe using starfile, then write out the coordinates to ```coords``` file.
+The variable ```factor``` controls the scales of coordinates in ```coords```.
 This command will output ```TS_0xx_st.coords```. Move this file to the corresponding ```TS_0xx_Imod`` folder.
 You now have the required files for subtomogram extraction. We have provided the coords file for each tilt series in 
 the shared folder as well.
