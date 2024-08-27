@@ -27,9 +27,8 @@ The reconstruction is performed by Aretomo using the ```recon.sh``` script in ht
 ```
 sh recon.sh TS_028
 ```
-Tilt series alignment was disable by ```-Align 0``` in the script. The tomogram reconstructed by this script also flipped intensities
-and volumes, thus producing tomogram with white particles and ```xyz``` order.
-The current setting in this script will reconstruct the tomogram in full size by setting ```-OutBin 1```, which is named as ```TS_028_are.mrc```. The reconstruction will also update the folder ```TS_0xx_Imod```.
+By using ```-Align 0```, tilt series alignment was disabled. By using ```-FlipInt 1``` and ```-FlipVol 1```, the reconstructed tomogram will have white particles and be stored in ```xyz``` order.
+By using ```-OutBin 1```, the current setting in this script will reconstruct the tomogram in full size. The reconstructed tomogram is named as ```TS_028_are.mrc```. Aretomo will update files related to IMOD in the folder ```TS_0xx_Imod```.
 This folder contains the following contents,
 ```
 ls -1 TS_028_Imod/
