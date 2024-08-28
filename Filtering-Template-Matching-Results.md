@@ -1,8 +1,8 @@
 OPUS-TOMO can be used to filter template matching (TM) results. 
-In the following tutorial, you will learn how to filter TM results using the S. pombe tomogram.
+In the following tutorial, you will learn how to filter TM results from the S. pombe tomogram.
 The S. pombe tilt series and its alignment parameter are deposited in https://www.ebi.ac.uk/empiar/EMPIAR-10988/ .
 We should first acknowledge Judith's group for curating such a great dataset.
-This tutorial assumes the tilt series in ```st``` are sorted by tilt angles from negative to positive.
+This tutorial assumes the tilt series in ```st``` are sorted according to their tilt angles from negative to positive.
 We need to reconstruct the tomogram first.
 
 ## Tomogram Reconstruction Using Deposited Alignment Parameters
@@ -27,8 +27,8 @@ The reconstruction is performed by Aretomo using the ```recon.sh``` script in ht
 ```
 sh recon.sh TS_028
 ```
-By using ```-Align 0```, tilt series alignment was disabled. By using ```-FlipInt 1``` and ```-FlipVol 1```, the reconstructed tomogram will have white particles and be stored in ```xyz``` order.
-By using ```-OutBin 1```, the current setting in this script will reconstruct the tomogram in full size. The reconstructed tomogram is named as ```TS_028_are.mrc```. Aretomo will update files related to IMOD in the folder ```TS_0xx_Imod```.
+The options used in the reconstruction script control the behavior of Aretomo during reconstruction. By using ```-Align 0```, Aretomo will backproject tilt series according to their tilt angles without performing alignment since the tilt series have been aligned by ```newstack```. By using ```-FlipInt 1``` and ```-FlipVol 1```, aretomo will flip the intensity of particles in the tomogram to white and stored the tomogram in ```xyz``` order.
+By using ```-OutBin 1```, Aretomo will reconstruct the tomogram in full size. The reconstructed tomogram is named as ```TS_028_are.mrc```. Aretomo will update files related to IMOD in the folder ```TS_0xx_Imod``` as well.
 This folder contains the following contents,
 ```
 ls -1 TS_028_Imod/
@@ -45,8 +45,8 @@ cd TS_028_Imod
 ln -s ../TS_028_are.mrc TS_028_st.mrc
 ```
 
-Next, we can extract subtomograms from tomograms accroding to the template matching results.
-To use the template matching results from PyTOM, you should convert it to STAR and coords file.
+Next, we can extract subtomograms from tomograms according to the template matching results.
+To extract subtomograms according to the template matching results from PyTOM, you should convert TM results to STAR and coords files.
 
 ## Convert Template Matching Result to STAR and coords
 The template matching results from PyTOM is stored in xml file.
