@@ -1,9 +1,9 @@
 OPUS-TOMO can be used to filter template matching (TM) results. 
 In the following tutorial, you will learn how to filter TM results from the S. pombe tomogram.
-The S. pombe tilt series and its alignment parameter are deposited in https://www.ebi.ac.uk/empiar/EMPIAR-10988/ .
+The S. pombe tilt series and their alignment parameters to be used in this tutorial are deposited in https://www.ebi.ac.uk/empiar/EMPIAR-10988/ .
 We should first acknowledge Judith's group for curating such a great dataset.
-This tutorial assumes the tilt series in ```st``` are sorted according to their tilt angles from negative to positive.
-We need to reconstruct the tomogram first.
+In this tutorial, the tilt series in ```st``` files are sorted according to their tilt angles in ascending order from negative to positive.
+The first step is tomogram reconstruction according to the deposited alignment parameters.
 
 ## Tomogram Reconstruction Using Deposited Alignment Parameters
 The tilt series alignment parameters for each tilt series are stored in ```TS_0xx_st.xf```. 
