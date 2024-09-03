@@ -2,6 +2,12 @@ OPUS-TOMO can be used to filter template matching (TM) results.
 In the following tutorial, you will learn how to filter TM results from the S. pombe tomogram.
 The S. pombe tilt series and their alignment parameters to be used in this tutorial are deposited in https://www.ebi.ac.uk/empiar/EMPIAR-10988/ .
 We should first acknowledge Judith's group for curating such a great dataset.
+The dataset contains the following files for each tilt series,
+```
+TS_0xx.rawtlt (The tilt angles for tilts in st)
+TS_0xx.st (The tilt series stack)
+TS_0xx.xf (The deposited alignment parameters for tilts)
+```
 In this tutorial, the tilt series in ```st``` files are sorted according to their tilt angles in ascending order from negative to positive.
 The first step is tomogram reconstruction according to the deposited alignment parameters.
 
@@ -256,15 +262,21 @@ The meaning of each arguments can be checked in the readme file.
 
 ## Analyze Training Result
 Check the Readme file for detailed analysis process. Change to the directory storing training results.
-We can first performe a KMean analysis using
+We can first perform a KMean and PC analysis for the learned latent space at training epoch 29 using
 ```
 dsdsh analyze . 29 10 20
 ```
+The above command clustered the latent space into 20 classes and 12 principal components.
 The reconstructions at the KMeans cluster centers can be obtained by
 ```
 dsdsh eval_vol . 29 kmeans 20 4.
 ```
-You can extract the subtomograms in each cluster using
+To reconstruct volumes along a principal components, you can execute
+
+dsdsh eval_vol . 29 pc 9 4.
+The above command create 10 volumes along PC9. You can visualize them as movie using vseries command in ChimeraX.
+
+To get the subtomograms in each cluster, you can extract the STAR file for each cluster using
 ```
 dsdsh parse_pose added.star 128 3.37 . 29 20
 ```
