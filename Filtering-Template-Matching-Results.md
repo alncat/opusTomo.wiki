@@ -55,7 +55,7 @@ Next, we can extract subtomograms from tomograms according to the template match
 To extract subtomograms according to the template matching results from PyTOM, you should convert TM results to STAR and coords files.
 
 ## Convert Template Matching Result to STAR and coords
-The template matching results from PyTOM is stored in xml file.
+Follow https://github.com/SBC-Utrecht/PyTom/wiki/Particle-Picking to perform template matching for 80S ribosomes in the tomograms. The template matching results from PyTOM is stored in xml file.
 The conversion from xml file to STAR can be performed by ```conv.sh``` in the shared google drive folder.
 If TM is performed using 4x binned tomogram, setting the pixelsize and binpytom to 3.37 and 4 in this case. Then execute,
 ```
