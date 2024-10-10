@@ -1,7 +1,7 @@
 OPUS-TOMO can be used to filter template matching (TM) results. 
 In the following tutorial, you will learn how to filter TM results from the S. pombe tomogram.
 The S. pombe tilt series and their alignment parameters to be used in this tutorial are deposited in https://www.ebi.ac.uk/empiar/EMPIAR-10988/ .
-We should first acknowledge Judith's group for curating such a great dataset.
+We should first acknowledge Judith's group for curating such a great dataset. We are using the ```Tilt series stacks and metadata of cryo-electron tomograms acquired with defocus-only (DEF) on S. pombe cryo-FIB lamellae``` in this tutorial.
 The dataset contains the following files for each tilt series,
 ```
 TS_0xx.rawtlt (The tilt angles for tilts in st)
