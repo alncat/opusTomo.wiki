@@ -275,9 +275,10 @@ The reconstructions at the KMeans cluster centers can be obtained by
 dsdsh eval_vol . 29 kmeans 20 4.
 ```
 To reconstruct volumes along a principal components, you can execute
-
+```
 dsdsh eval_vol . 29 pc 9 4.
-The above command create 10 volumes along PC9. You can visualize them as movie using vseries command in ChimeraX.
+```
+The above command create 10 volumes along PC9. You can visualize them as movie using ```vseries``` command in ChimeraX.
 
 To get the subtomograms in each cluster, you can extract the STAR file for each cluster using
 ```
