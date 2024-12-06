@@ -61,15 +61,14 @@ If TM is performed using 4x binned tomogram, setting the pixelsize and binpytom 
 ```
 sh conv.sh TS_0xx
 ```
-We have provided the template matching results from pyTOM in STAR format directly in the folder 
-https://drive.google.com/drive/folders/1xR_zD_nF9Hvw9S3nsjxxPR2DQmod3Fmu?usp=drive_link.
+We have provided the template matching results from pyTOM in STAR format directly in the folder https://drive.google.com/drive/folders/1FcF1PC-0lY2C6DP0zP7K7qhcz_ltn5t-?usp=sharing
 
 Next, you can extract the coordinates from the STAR file for each tilt series. This operation is 
 performed by ```star2coords.py``` in the shared google drive. Execute the command,
 ```
 python star2coords.py TS_0xx
 ```
-This script simply reads STAR file into pandas dataframe using starfile, then write out the coordinates to ```coords``` file.
+This script simply reads STAR file into pandas dataframe using ```starfile``` package, which can be installed via pip, then write out the coordinates to ```coords``` file.
 The variable ```factor``` controls the scales of coordinates in ```coords```.
 This command will output ```TS_0xx_st.coords```. Move this file to the corresponding ```TS_0xx_Imod`` folder.
 You now have the required files for subtomogram extraction. We have provided the coords file for each tilt series in 
