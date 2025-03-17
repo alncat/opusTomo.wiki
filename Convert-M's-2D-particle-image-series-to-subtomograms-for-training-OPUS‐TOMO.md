@@ -9,5 +9,6 @@ The input image tilt series can be converted to formats for OPUS-TOMO simply by 
 ```
 python -m cryodrgn.commands.prepare_subtomos 10499_22k_box210_angpix1.7.star --datadir /work/jpma/luo/tomo/10499/ --angpix 1.7 -o opus/
 ```
+The ```--datadir``` refers the directory storing the image tilt series dataset, while ```--angpix``` refers the angstrom per pixel, ```-o``` then specifies an output directory (which is dummy).
 
 This command will create a new folder ```subtomos``` under the directory which contains ```10499_22k_box210_angpix1.7.star```.
