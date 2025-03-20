@@ -14,4 +14,25 @@ The ```--datadir``` refers the directory storing the image tilt series dataset, 
 This command will create a new folder ```subtomos``` under the directory which contains ```10499_22k_box210_angpix1.7.star```.
 The starfile containing metadata for all subtomos will be stored in the ```subtomos/subtomos.star```. Each subtomogram will also has its own starfile ```xxxx_subtomo.star``` and ```xxxx_ctf.star```, which contain the tilt angles and the ctf data for each tilt of the subtomogram, respectively.
 
-The subtomograms can then be reconstructed by running the reconstruct_subtomo.py script in the repositary. This script will use the relion_reconstruct command from relion/3.0.8 to reconstruct subtomogram!
+The subtomograms can then be reconstructed by running the ```reconstruct_subtomo.py``` script in the repositary of OPUS-TOMO. This script will use the relion_reconstruct command from ```relion/3.0.8``` to reconstruct subtomogram!
+
+After the subtomograms are reconstructed, you can prepare the pose pickle file by
+```
+dsdsh prepare subtomos.star 210 1.7
+```
+Then, you can create a spherical mask for this case. If you have pytom installed, the mask can be created by
+```
+create_mask.py -o mask.mrc -b 210 -r 88 -s 1
+```
+We can now check if all required input files are ready:
+```
+subtomos.star #starfile for all subtomograms and their ctfs
+subtomos_pose_euler.pkl #pose pickle file
+mask.mrc #a mask specifying region of interest (ROI)
+```
+
+Next, OPUS-TOMO can be trained by
+```
+dsd train_tomo subtomos.star --poses subtomos_pose_euler.pkl -n 40 -b 8 --zdim 12 --lr 6e-5 --num-gpus 4 --multigpu --beta-control 1. -o . -r mask.mrc --split ribo_split.pkl --lamb 0.8 --bfactor 2. --valfrac 0.1 --templateres 192 --datadir /work/jpma/luo/tomo/10499/opus/subtomos/ --angpix 1.7 --downfrac 0.9 --estpose --plot
+```
+where ```--datadir``` specifies the root directory of subtomograms, and ```--angpix``` specifies the angstrom per pixel of the subtomogram.
