@@ -13,3 +13,5 @@ The ```--datadir``` refers the directory storing the image tilt series dataset, 
 
 This command will create a new folder ```subtomos``` under the directory which contains ```10499_22k_box210_angpix1.7.star```.
 The starfile containing metadata for all subtomos will be stored in the ```subtomos/subtomos.star```. Each subtomogram will also has its own starfile ```xxxx_subtomo.star``` and ```xxxx_ctf.star```, which contain the tilt angles and the ctf data for each tilt of the subtomogram, respectively.
+
+The subtomograms can then be reconstructed by running the reconstruct_subtomo.py script in the repositary. This script will use the relion_reconstruct command from relion/3.0.8 to reconstruct subtomogram!
