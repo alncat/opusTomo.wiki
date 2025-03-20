@@ -29,6 +29,8 @@ We can now check if all required input files are ready:
 subtomos.star #starfile for all subtomograms and their ctfs
 subtomos_pose_euler.pkl #pose pickle file
 mask.mrc #a mask specifying region of interest (ROI)
+***_ctf.star in subtomos directory
+***.mrc in subtomos directory
 ```
 
 Next, OPUS-TOMO can be trained by
