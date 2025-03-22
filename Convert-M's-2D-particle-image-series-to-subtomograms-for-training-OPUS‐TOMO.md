@@ -2,7 +2,7 @@ This tutorial show you how to convert M's 2D particle image series to subtomogra
 
 The dataset used in this tutorial is the high resolution subtomogram averaging (STA) result from EMPIAR 11843 https://www.ebi.ac.uk/empiar/EMPIAR-11843/ . You can download the second dataset (Image tilt-series subtomograms of ribosomes extracted from EMPIAR-10499 at intramolecular scale, medium box, small pixel) from the server. You should also download the starfile for this dataset from https://ftp.ebi.ac.uk/empiar/world_availability/11843/data/starfiles/, which is named as 10499_22k_box210_angpix1.7.star .
 
-##Data Preparation
+## Data Preparation
 
 The input image tilt series are assumed to have ***the same number of tilts*** for each subtomogram. In this case, the tilt range is between -60 and 60, with a step of size 3. More importantly, the image from tilt angle 0 should be numbered as the first image in the series!
 
@@ -34,7 +34,7 @@ mask.mrc #a mask specifying region of interest (ROI)
 ***_ctf.star in subtomos directory
 ***.mrc in subtomos directory
 ```
-##Training
+## Training
 
 Next, OPUS-TOMO can be trained by
 ```
@@ -42,4 +42,4 @@ dsd train_tomo subtomos.star --poses subtomos_pose_euler.pkl -n 40 -b 8 --zdim 1
 ```
 where ```--datadir``` specifies the root directory of subtomograms, and ```--angpix``` specifies the angstrom per pixel of the subtomogram.
 
-##Results Analysis
+## Results Analysis
