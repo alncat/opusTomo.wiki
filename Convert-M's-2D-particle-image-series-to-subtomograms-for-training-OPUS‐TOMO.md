@@ -43,3 +43,4 @@ dsd train_tomo subtomos.star --poses subtomos_pose_euler.pkl -n 40 -b 8 --zdim 1
 where ```--datadir``` specifies the root directory of subtomograms, and ```--angpix``` specifies the angstrom per pixel of the subtomogram.
 
 ## Results Analysis
+After training, the latent space can be visualized and analyzed using similar procedures as in OPUS-DSD.
