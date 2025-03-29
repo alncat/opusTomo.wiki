@@ -44,3 +44,4 @@ where ```--datadir``` specifies the root directory of subtomograms, and ```--ang
 By default, the gradient is accumulated every two iterations, so the effective batch size will be 8(b)*4(num-gpus)*2(accum-step) in this case.
 ## Results Analysis
 After training, the latent space can be visualized and analyzed using similar procedures as in OPUS-DSD.
+You can check https://github.com/alncat/opusDSD for reference.
