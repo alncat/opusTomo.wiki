@@ -22,10 +22,11 @@ After the subtomograms are reconstructed, you can prepare the pose pickle file b
 ```
 dsdsh prepare subtomos.star 210 1.7
 ```
-Then, you can create a spherical mask for this case. If you have pytom installed, the mask can be created by
+Then, you can create a spherical mask for this case. If you have ```pytom``` installed, the mask can be created by
 ```
 create_mask.py -o mask.mrc -b 210 -r 88 -s 1
 ```
+where ```b``` specifies the size of box, ```r``` specifies the radius of mask.
 We can now check if all required input files are ready:
 ```
 subtomos.star #starfile for all subtomograms and their ctfs
