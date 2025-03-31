@@ -1,1 +1,1 @@
-OPUS-TOMO can work with warp for filtering its subtomograms.
+OPUS-TOMO can work with warp as it can reconstruct subtomograms and estimate their CTFs. Actually, life becomes easier with the help of warptools.
