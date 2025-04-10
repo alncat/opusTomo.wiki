@@ -299,8 +299,10 @@ To get the subtomograms in each cluster, you can extract the STAR file for each 
 ```
 dsdsh parse_pose added.star 128 3.37 . 29 20
 ```
+The classes can be joined and exported to other software such as pyTOM and M for further refinements!
 
 The expected filtering result is shown below:
-<img width="1137" alt="image" src="https://github.com/user-attachments/assets/31e31c75-9f2b-4fd1-9863-4d69e1972e7d">
+<img width="1130" alt="image" src="https://github.com/user-attachments/assets/3282fe7e-e534-4711-acfe-1cc9dcfab12f" />
+
 
 The starfile for each cluster can be easily visualized in ArtiaX https://github.com/FrangakisLab/ArtiaX/ ! You can join the starfiles from several clusters corresponding to ribosomes and select rows from the tomogram that you would like to visualize, which can be done by modifying the ```star2csv.py``` script in shared google drive. Save the starfile, you can directly visualize the subtomograms picked by OPUS-TOMO in ArtiaX!
