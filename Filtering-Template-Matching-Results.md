@@ -65,6 +65,8 @@ The resulting STAR file will have the coordinates for subtomograms in unbinned t
 can then be used to extract subtomograms in full size from the unbinned tomogram.
 We have provided the template matching results from pyTOM in STAR format directly in the folder https://drive.google.com/drive/folders/1FcF1PC-0lY2C6DP0zP7K7qhcz_ltn5t-?usp=sharing
 
+```TS_xxx_full.star``` file contains more particles.
+
 Next, you can extract the coordinates from the STAR file for each tilt series. This operation is 
 performed by ```star2coords.py``` in the shared google drive. Execute the command,
 ```
