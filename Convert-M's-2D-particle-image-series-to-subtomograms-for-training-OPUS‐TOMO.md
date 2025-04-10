@@ -39,7 +39,7 @@ mask.mrc #a mask specifying region of interest (ROI)
 
 Next, OPUS-TOMO can be trained by
 ```
-dsd train_tomo subtomos.star --poses subtomos_pose_euler.pkl -n 40 -b 8 --zdim 12 --lr 7e-5 --num-gpus 4 --multigpu --beta-control 1. -o . -r mask.mrc --split ribo_split.pkl --lamb 0.4 --bfactor 2. --valfrac 0.1 --templateres 192 --datadir /work/jpma/luo/tomo/10499/opus/subtomos/ --angpix 1.7 --downfrac 0.9 --estpose --plot
+dsd train_tomo subtomos.star --poses subtomos_pose_euler.pkl -n 40 -b 8 --zdim 12 --lr 7e-5 --num-gpus 4 --multigpu --beta-control 1. -o . -r mask.mrc --split ribo_split.pkl --lamb 0.4 --bfactor 2. --valfrac 0.1 --templateres 192 --datadir /work/jpma/luo/tomo/10499/opus/subtomos/ --angpix 1.7 --downfrac 0.85 --estpose --plot
 ```
 where ```--datadir``` specifies the root directory of subtomograms, and ```--angpix``` specifies the angstrom per pixel of the subtomogram.
 By default, the gradient is accumulated every two iterations, so the effective batch size will be 8(b)*4(num-gpus)*2(accum-step) in this case.
