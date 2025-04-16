@@ -161,7 +161,15 @@ negative tilt angle. If higher z corresponds to larger defocus, the left hand si
 
 When defoci of all tilt series are estimated, you can have a look at the ```relion_ctf_prepare.py``` and set the parameters according to your experimental settings (There is a version compatible with python3 in the google drive).
 Important parameters are ```TomogramStarFileName```, ```ExtractJobAlias```, ```DPixSize```, ```apix```, ```RelionPartName``` and ```subtomostarname```. 
-Note that this script depends on IMOD, make sure to load IMOD before executing.
+Note that this script depends on IMOD, make sure to load IMOD before executing. 
+```header``` from IMOD is used to determine the size of tomogram.
+Pay attention to this two lines in the script:
+```
+  xlimit = float(tomosize[0])#*4
+  zlimit = float(tomosize[2])#*4
+```
+make sure they are set to the size of unbinned tomogram.
+
 Create the ```TS_0xx_st.order``` file for each tilt series before proceeding. ```TS_0xx_st.order``` records the tilt angle and its corresponding exposure dose (We only need a fake one with exposure dose being the index of tilt frame. No actual exposure does is required). For example, for ```TS_028```,
 ```
 -30 15.00000000000000000000
