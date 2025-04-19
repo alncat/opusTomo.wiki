@@ -61,7 +61,7 @@ If TM is performed using 4x binned tomogram, setting the ```pixelsize``` and ```
 ```
 sh conv.sh TS_0xx
 ```
-The resulting STAR file will have the coordinates for subtomograms in unbinned tomogram by specifying the correct ```binpytom```, which
+The resulting STAR file will have the coordinates for subtomograms in **unbinned tomogram** by specifying the correct ```binpytom```, which
 can then be used to extract subtomograms in full size from the unbinned tomogram.
 We have provided the template matching results from pyTOM in STAR format directly in the folder https://drive.google.com/drive/folders/1FcF1PC-0lY2C6DP0zP7K7qhcz_ltn5t-?usp=sharing
 
@@ -163,12 +163,12 @@ When defoci of all tilt series are estimated, you can have a look at the ```reli
 Important parameters are ```TomogramStarFileName```, ```ExtractJobAlias```, ```DPixSize```, ```apix```, ```RelionPartName``` and ```subtomostarname```. 
 Note that this script depends on IMOD, make sure to load IMOD before executing. 
 ```header``` from IMOD is used to determine the size of tomogram.
-Pay attention to this two lines in the script:
+Pay attention to these two lines in the script:
 ```
   xlimit = float(tomosize[0])#*4
   zlimit = float(tomosize[2])#*4
 ```
-make sure they are set to the size of unbinned tomogram.
+make sure they are set to the size of **unbinned tomogram** as they are used to determine the change of defocus for subtomogram!
 
 Create the ```TS_0xx_st.order``` file for each tilt series before proceeding. ```TS_0xx_st.order``` records the tilt angle and its corresponding exposure dose (We only need a fake one with exposure dose being the index of tilt frame. No actual exposure does is required). For example, for ```TS_028```,
 ```
