@@ -268,7 +268,14 @@ The pose information then is stored into ```added_pose_euler.pkl```.
 
 ## Train OPUS-TOMO
 Create a folder for training. Change to this directory. 
-You can then create a mask from either template using relion, or a sphere mask using pytom! The detailed procedure for mask creation can be found in https://relion.readthedocs.io/en/release-3.1/SPA_tutorial/Mask.html. You can also invoke ```relion_mask_create``` and set parameters according to the explanation. You then also need to crop or pad the mask to the same size as subtomogram using ```relion_image_handler```. For example, you can rescale the template to the same angpix as subtomogram using
+You can then create a mask from either template using relion, or a sphere mask using pytom! 
+Creating a sphere mask can be done by:
+```
+create_mask.py -o mask.mrc -b 128 -r 46 -s 2
+```
+in PyTOM! The above command create a mask with box size 128 and radius (46+2).
+
+The detailed procedure for mask creation can be found in https://relion.readthedocs.io/en/release-3.1/SPA_tutorial/Mask.html. You can also invoke ```relion_mask_create``` and set parameters according to the explanation. You then also need to crop or pad the mask to the same size as subtomogram using ```relion_image_handler```. For example, you can rescale the template to the same angpix as subtomogram using
 ```
 relion_image_handler --i template.mrc --o template.mrc --rescale_angpix 3.37
 ```
