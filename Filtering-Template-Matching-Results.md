@@ -275,14 +275,16 @@ create_mask.py -o mask.mrc -b 128 -r 46 -s 2
 ```
 in PyTOM! The above command create a mask with box size 128 and radius (46+2), which can enclose an 80S ribosome (320 A). This kind of mask is sufficient.
 
+If you want to try nonspherical mask, you can create them using low-pass filtered template and relion.
 The detailed procedure for mask creation can be found in https://relion.readthedocs.io/en/release-3.1/SPA_tutorial/Mask.html. You can also invoke ```relion_mask_create``` and set parameters according to the explanation. You then also need to crop or pad the mask to the same size as subtomogram using ```relion_image_handler```. For example, you can rescale the template to the same angpix as subtomogram using
 ```
-relion_image_handler --i template.mrc --o template.mrc --rescale_angpix 3.37
+relion_image_handler --i template.mrc --o template.mrc --rescale_angpix 3.37 --lowpass 30
 ```
 you can then create a mask by
 ```
 relion_mask_create --i template.mrc --o mask.mrc --ini_threshold 0.1 --extend_inimask 2 --width_soft_edge 4
 ```
+You should visualize the volume at ini_threshold and adjust to desired level! The mask is recommended to be a smooth blob for the macromolecule.
 then convert the mask to desired shape using
 ```
 relion_image_handler --i mask.mrc --o mask.mrc --new_box 128
