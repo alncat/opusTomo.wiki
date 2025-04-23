@@ -158,6 +158,16 @@ are save in ```ctfplotter.defocus``` in this folder, which is of the form,
 ```
 Additionally, you should check the handness of defocus gradient. Conventionally, the left hand of x axis will swing to higher z under
 negative tilt angle. If higher z corresponds to larger defocus, the left hand side of tilt image should have larger defocus. Therefore, you can use ```split.sh``` in shared google drive folder to split the aligned stack into two halves. Left hand half is named as ```TS_0xx_0.ali```, while right hand half is named as ```TS_0xx_1.ali```. You can then estimate the defocus values for both halves and compare the defoci of both halves of tilt image with negative tilt angles. If the defocus of ```TS_0xx_0.ali``` is larger than the defocus of ```TS_0xx_1.ali```, then higher z corresponds to larger defocus, and you should set the line for ```ptcldefocus``` as ```ptcldefocus = avgdefocus + deltaD``` in ```relion_ctf_prepare.py```, or ```ptcldefocus = avgdefocus - deltaD``` in ```relion_ctf_prepare.py``` vice versa.
+Mathematically, you can understand this behavior by
+```
+deltaD = xtomo*sin(\theta) + ztomo*cos(\theta)
+```
+Left hand side has negative ```xtomo```, so ```deltaD``` will be positive as expected. Then, if the defocus of left hand side is larger than
+ the right hand side, the defocus estimation formula
+```
+ptcldefocus = avgdefocus + deltaD
+```
+holds.
 
 When defoci of all tilt series are estimated, you can have a look at the ```relion_ctf_prepare.py``` and set the parameters according to your experimental settings (There is a version compatible with python3 in the google drive).
 Important parameters are ```TomogramStarFileName```, ```ExtractJobAlias```, ```DPixSize```, ```apix```, ```RelionPartName``` and ```subtomostarname```. 
