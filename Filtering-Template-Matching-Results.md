@@ -260,7 +260,7 @@ Executing
 python comb_stars.py relion_subtomo union
 ```
 
-will generate the ```added_.star``` with rotation parameters from ```union.star```.
+will generate a ```added.star``` with rotation parameters from ```union.star```.
 
 We can also merge STAR file with the Template Matching Results using ```starpy``` from https://github.com/fuzikt/starpy.
 Replace 
