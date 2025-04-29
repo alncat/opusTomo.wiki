@@ -349,6 +349,8 @@ We can first perform a KMean and PC analysis for the learned latent space at tra
 dsdsh analyze . 29 10 20
 ```
 The above command clustered the latent space into 20 classes and 12 principal components.
+The analysis result is in ```analyze.29```, the kmeans clustering is in ```analyze.29/kmeans20```.
+Check these folders for UMAP visualizations.
 The reconstructions at the KMeans cluster centers can be obtained by
 ```
 dsdsh eval_vol . 29 kmeans 20 4.
@@ -366,11 +368,11 @@ To get the subtomograms in each cluster, you can extract the STAR file for each 
 ```
 dsdsh parse_pose added.star 128 3.37 . 29 20
 ```
-You can then find the starfile for each cluster in ```analyze.29/kmeans20```
+You can then find the starfile for each cluster in ```analyze.29/kmeans20```. Normally, we will join classes that form a big cluster in UMAP.
 The classes can be joined using my ```union_star.py``` and exported to other software such as pyTOM and WARP/M for further refinements!
 
 ### High resolution refinement in WARP/M
-To achieve high resolution refinement, we should export the starfile to a format which is compatible with M!
+To achieve high resolution, we should convert the starfile to a format which is compatible with WARP/M!
 The most important modification is that, we should change the ```rlnMicrographName``` to WARP/M's convention!
 WARP/M use a naming convention ```{micrograph_name}.tomostar``` for tilt series. For example, for a tilt series, ```TS_026```, 
 WARP/M will name it as ```TS_026.tomostar```. We have a script to modify the naming in starfiles.
