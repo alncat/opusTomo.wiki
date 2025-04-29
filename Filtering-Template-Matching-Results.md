@@ -367,7 +367,14 @@ To get the subtomograms in each cluster, you can extract the STAR file for each 
 dsdsh parse_pose added.star 128 3.37 . 29 20
 ```
 You can then find the starfile for each cluster in ```analyze.29/kmeans20```
-The classes can be joined using my ```union_star.py``` and exported to other software such as pyTOM and M for further refinements!
+The classes can be joined using my ```union_star.py``` and exported to other software such as pyTOM and WARP/M for further refinements!
+To achieve high resolution refinement, we should export the starfile to a format which is compatible with M!
+The most important modification is that, we should change the ```rlnMicrographName``` to WARP/M's convention!
+WARP/M use a naming convention ```{micrograph_name}.tomostar``` for tilt series. For example, for a tilt series, ```TS_026```, 
+WARP/M will name it as ```TS_026.tomostar```. We have a script to modify the naming in starfiles.
+Normally, we will loop through each tilt series, change the naming for micrograph (tilt series), and write out the 
+starfile for each tilt series, then import the starfiles for all tilt series to WARP using its ```ts_export_particles```. 
+We can then get the starfile for all subtomograms and import it to M!
 
 The expected filtering result is shown below:
 <img width="1130" alt="image" src="https://github.com/user-attachments/assets/3282fe7e-e534-4711-acfe-1cc9dcfab12f" />
