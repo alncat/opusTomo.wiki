@@ -4,7 +4,8 @@ The dataset used in this tutorial is the high resolution subtomogram averaging (
 
 ## Data Preparation
 
-The input image tilt series are assumed to have ***the same number of tilts*** for each subtomogram. In this case, the tilt range is between -60 and 60, with a step of size 3. More importantly, the image from tilt angle 0 should be numbered as the first image in the series!
+The input image tilt series are assumed to have ***the same number of tilts*** for each subtomogram. In this case, the tilt range is between -60 and 60, with a step of size 3. More importantly, ***the image from tilt angle 0 should be numbered as the first image in the series!***
+If you have other settings, you can open an issue and we will try to work it out!
 
 The input image tilt series can be converted to formats for OPUS-TOMO simply by running
 
