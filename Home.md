@@ -1,7 +1,7 @@
 Welcome to the opusTomo wiki!
 This site contains detailed tutorial for opusTOMO.
 
-[OPUS-TOMO Heterogeneity Analysis on Template Matching](Filtering-Template-Matching-Results)
+[OPUS-TOMO Heterogeneity Analysis on Template Matching](Filtering-Template-Matching-Results-from-PyTOM-and-Further-Refinement-in-WARP-M)
 
 [OPUS-TOMO Heterogeneity Analysis for Warp](Working-with-Warp)
 
