@@ -1,6 +1,6 @@
-OPUS-TOMO can work with warp as it can reconstruct subtomograms and estimate their CTFs. 
-WARP is a great tools for reconstructing subtomograms and CTFs. However, our current training procedure
-requires input subtomograms without CTF correction, and per-particle CTF parameters. Hence, we should modify a little part of 
+OPUS-TOMO works with WARP which is a great tools for reconstructing subtomograms and estimating per-particle CTFs. 
+WARP/M pipeline can generate high-resolution STA results.
+However, our current training procedure works with input subtomograms without CTF correction, and per-particle CTF parameters. Hence, we should modify a little part of 
 WARP's code to make it work with OPUS-TOMO!
 
 You can checkout the warp code in my repository and switch to my branch: alncat, https://github.com/alncat/warp/tree/alncat.
