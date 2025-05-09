@@ -16,12 +16,12 @@ You can then choose to do template matching in PyTOM using the tomograms reconst
 Next, you should also be familiar with converting the template matching result from PyTOM to starfiler using PyTOM's ```convert.py```!
 To make the starfile be compatible with WARP, you should change the ```rlnMicrographName``` field in starfile to WARP/M's convention! WARP/M names tilt series as ```{micrograph_name}.tomostar```. For example, for a given tilt series,``` TS_026```, WARP/M will name it as ```TS_026.tomostar```. Replace all ```rlnMicrographName``` fields to this convention!
 
+Currently, OPUS-TOMO only supports mrc file in 32bit, so you should set ```export WARP_FORCE_MRC_FLOAT32=1``` before using WARP.
 You can then export the template matching results using the following command
-
 ```
 ~/soft/warp/Release/linux-x64/WarpTools ts_export_particles --settings warp_tiltseries.settings --input_directory 26s/ --input_pattern "*_norm.star" --output_star warp_tiltseries/matching26s.star --output_angpix 3.37 --box 168 --diameter 440 --relative_output_paths --3d --coords_angpix 3.37
 ```
-You should specify ```--input_directory```, ```--input_pattern``` and other settings according to your experimental settings.
+Replace the path ```~/soft/warp/Release/linux-x64/WarpTools``` according to your installation path, and specify ```--input_directory```, ```--input_pattern``` and other settings according to your experimental settings.
 The picked subtomograms and their corresponding CTF parameter files exported by WARP are then in
 the folder ```warp_tiltseries/subtomo```. 
 Meanwhile, the WARP will also output a starfile containing the coordinates and paths of subtomograms, the paths of their CTFs, and their orientations. The above command 
