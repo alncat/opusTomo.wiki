@@ -1,5 +1,5 @@
 OPUS-TOMO works with WARP which is a great tools for reconstructing subtomograms and estimating per-particle CTFs. 
-WARP/M pipeline can generate high-resolution STA results.
+Plus, WARP/M pipeline can generate high-resolution STA results.
 # Install Modified WARP
 However, our current training procedure works with input subtomograms without CTF correction, and per-particle CTF parameters. Hence, we should modify a small part of 
 WARP's code to make it work with OPUS-TOMO!
@@ -8,14 +8,20 @@ You can checkout the WARP code in my repository and switch to my branch: alncat,
 You can then install the WARP from source according to its tutorial.
 
 Normally, we can start training OPUS-TOMO for filtering template matching results, i.e., the subtomograms with their orientations determined. 
-Firstly, you should be familiar with WARP for reconstructing tomograms, estimating CTF, and reconstrucing subtomograms.
+The template matching pipeline using WARP is very similar to the process we have described in https://github.com/alncat/opusTomo/wiki/Filtering-Template-Matching-Results-from-PyTOM-and-Further-Refinement-in-WARP-M . 
+The difference is only that many parts of the pipeline can be performed by commands in WARPTools!
 
-Suppose you have exported the template matching results using WARP in 3D format using the command
+Firstly, you should be familiar with WARP for reconstructing tomograms by importing alignment parameters from AreTOMO, estimating CTF, and reconstrucing subtomograms.
+You can then choose to do template matching in PyTOM using the tomograms reconstructed by WARP (which is ctf corrected!).
+Next, you should also be familiar with converting the template matching result from PyTOM to starfiler using PyTOM's ```convert.py```!
+To make the starfile be compatible with WARP, you should change the ```rlnMicrographName``` field in starfile to WARP/M's convention! WARP/M names tilt series as ```{micrograph_name}.tomostar```. For example, for a given tilt series,``` TS_026```, WARP/M will name it as ```TS_026.tomostar```. Replace all ```rlnMicrographName``` fields to this convention!
+
+You can then export the template matching results using the following command
 
 ```
 ~/soft/warp/Release/linux-x64/WarpTools ts_export_particles --settings warp_tiltseries.settings --input_directory 26s/ --input_pattern "*_norm.star" --output_star warp_tiltseries/matching26s.star --output_angpix 3.37 --box 168 --diameter 440 --relative_output_paths --3d --coords_angpix 3.37
 ```
-the picked subtomograms and their corresponding CTF parameter files exported by WARP are then in
+The picked subtomograms and their corresponding CTF parameter files exported by WARP are then in
 the folder ```warp_tiltseries/subtomo```. 
 Meanwhile, the WARP will also output a starfile containing the coordinates and paths of subtomograms, the paths of their CTFs, and their orientations. The above command 
 will generate such a starfile named ```matching26s.star``` in ```warp_tiltseries``` folder.
