@@ -21,6 +21,7 @@ You can then export the template matching results using the following command
 ```
 ~/soft/warp/Release/linux-x64/WarpTools ts_export_particles --settings warp_tiltseries.settings --input_directory 26s/ --input_pattern "*_norm.star" --output_star warp_tiltseries/matching26s.star --output_angpix 3.37 --box 168 --diameter 440 --relative_output_paths --3d --coords_angpix 3.37
 ```
+You should specify ```--input_directory```, ```--input_pattern``` and other settings according to your experimental settings.
 The picked subtomograms and their corresponding CTF parameter files exported by WARP are then in
 the folder ```warp_tiltseries/subtomo```. 
 Meanwhile, the WARP will also output a starfile containing the coordinates and paths of subtomograms, the paths of their CTFs, and their orientations. The above command 
