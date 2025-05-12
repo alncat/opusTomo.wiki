@@ -33,13 +33,12 @@ will generate such a starfile named ```matching26s.star``` in ```warp_tiltseries
 
 You then have all the required input files for training OPUS-TOMO. 
 
-## Subtomogram averaging in pyTOM
-Before filtering template matching result, you can perform subtomogram averaging in pyTOM!
-
 ```
 matching26s.star #starfile with information for all subtomograms
 subtomo/ #folder storing subtomgrams and per-particle 3DCTF parameters
 ```
+## Subtomogram averaging in pyTOM
+Before filtering template matching result, you can perform subtomogram averaging in pyTOM!
 
 # Prepare Input Files
 
