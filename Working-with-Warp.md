@@ -1,5 +1,5 @@
-WARP is a great tools for reconstructing subtomograms and estimating per-particle CTFs. 
-Plus, WARP/M pipeline can generate high-resolution STA results. OPUS-TOMO can work with WARP/M in a super user-friendly way, since 
+WARP is a set of great tools for reconstructing subtomograms and estimating per-particle CTFs. 
+Plus, WARP/M pipeline can generate high-resolution STA results by warping the subtomograms. OPUS-TOMO can work with WARP/M in a super user-friendly way, since 
 it can directly parse the subtomograms and starfile exported by WARP!
 
 # Install Modified WARP
