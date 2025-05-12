@@ -4,7 +4,11 @@ Plus, WARP/M pipeline can generate high-resolution STA results.
 However, our current training procedure works with input subtomograms without CTF correction, and per-particle CTF parameters. Hence, we should modify a small part of 
 WARP's code to make it work with OPUS-TOMO!
 
-You can checkout the WARP code in my repository and switch to my branch: alncat, https://github.com/alncat/warp/tree/alncat.
+You can clone the WARP code in my repository and checkout my branch: alncat, https://github.com/alncat/warp/tree/alncat.
+```
+git clone https://github.com/alncat/warp
+git checkout alncat
+```
 You can then install the WARP from source according to its tutorial.
 
 Normally, we can start training OPUS-TOMO for filtering template matching results, i.e., the subtomograms with their orientations determined. 
