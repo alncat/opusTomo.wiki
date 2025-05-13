@@ -40,7 +40,17 @@ matching26s.star #starfile with information for all subtomograms
 subtomo/ #folder storing subtomgrams and per-particle 3DCTF parameters
 ```
 ## Subtomogram averaging in pyTOM
-Before filtering template matching result, you can perform subtomogram averaging in pyTOM!
+Before filtering template matching result, you can perform subtomogram averaging in pyTOM! This further determines the 
+local rotation and translation of subtomogram w.r.t a template, which significantly reduces the pose errors. 
+To perform STA in pyTOM, you needs to convert the ```matching26s.star``` file to xml format using
+```
+convert.py -f matching26s.star -o xml
+```
+Then you can perform STA using the xml file.
+After STA, you should convert the xml file back to starfile using
+```
+convert.py -f 9-ParticleList.xml -o star --rln-voltage 300 --rln-spherical-aberration 2.7 --pixelSize 3.37
+```
 
 # Prepare Input Files
 
