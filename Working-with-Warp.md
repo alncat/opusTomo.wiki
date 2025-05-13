@@ -20,7 +20,46 @@ The difference is only that many parts of the pipeline can be performed by comma
 Firstly, you should be familiar with WARP for reconstructing tomograms by importing alignment parameters from AreTOMO, estimating CTF, and reconstrucing subtomograms.
 You can then choose to do template matching in PyTOM using the tomograms reconstructed by WARP (which is ctf corrected!).
 Next, you should also be familiar with converting the template matching result from PyTOM to starfiler using PyTOM's ```convert.py```!
+You can lookup the process in my template matching tutorial. The conversion is done by the command:
+```
+convert.py -f 04_Particle_Picking/Picked_Particles/particleList_TM_$1_down.xml --outname $1_down.star --pixelSize 3.37 --binPyTom 4 -o star
+``` 
+The starfile output by pyTOM often has a blank line between the ```loop_``` and ```_rlnXXX```, you should manually remove it!
 To make the starfile be compatible with WARP, you should change the ```rlnMicrographName``` field in starfile to WARP/M's convention! WARP/M names tilt series as ```{micrograph_name}.tomostar```. For example, for a given tilt series,``` TS_026```, WARP/M will name it as ```TS_026.tomostar```. Replace all ```rlnMicrographName``` fields to this convention!
+This can be completed easily by the following script:
+```
+import starfile
+import pandas as pd
+import numpy as np
+import os
+import sys
+
+file_name = sys.argv[1]
+df = starfile.read(file_name + '.star')
+mic = sys.argv[2]
+df = df[df['rlnMicrographName'].str.contains(mic)]
+#change micrograph name
+df['rlnMicrographName'] = f"{mic}.tomostar"
+coords = ['rlnCoordinateX', 'rlnCoordinateY', 'rlnCoordinateZ']
+starfile.write(df[['rlnMicrographName', 'rlnCoordinateX', 'rlnCoordinateY', 'rlnCoordinateZ',
+                   'rlnAngleRot', 'rlnAngleTilt', 'rlnAnglePsi',
+                   ]], mic+'_norm.star')
+sys.exit(0)
+```
+The above script only change the micrograph name for one tilt series. To change them for all micrographs, you can use a shell script in the warp_tiltseries directory,
+```
+for dir in *.xml; do
+    if [ -f "$dir"  ]; then
+        base=`basename $dir .xml`
+        echo $base
+        cd ../26s
+        #sh con.sh $base down
+        python star2csv.py $base_down $base
+        cd -
+    fi
+done
+```
+The above script loops through the xml files for all tilt series in the ```warp_tiltseries`` directory, and processes all the template matching results which are stored in ```../26s``` with name ```$base_down.star```.
 
 Currently, OPUS-TOMO only supports mrc file in 32bit, so you should set ```export WARP_FORCE_MRC_FLOAT32=1``` before using WARP.
 You can then export the template matching results using the following command
