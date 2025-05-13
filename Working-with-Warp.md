@@ -13,6 +13,7 @@ git checkout alncat
 ```
 You can then install the WARP from source according to its tutorial.
 
+# Template Matching using pyTOM and Starfile Conversion
 Normally, we can start training OPUS-TOMO for filtering template matching results, i.e., the subtomograms with their orientations determined. 
 The template matching pipeline using WARP is very similar to the process we have described in https://github.com/alncat/opusTomo/wiki/Filtering-Template-Matching-Results-from-PyTOM-and-Further-Refinement-in-WARP-M . 
 The difference is only that many parts of the pipeline can be performed by commands in WARPTools!
