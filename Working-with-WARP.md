@@ -1,6 +1,7 @@
 WARP is a set of great tools for reconstructing subtomograms and estimating per-particle CTFs. 
 Plus, WARP/M pipeline can generate high-resolution STA results by warping the subtomograms. OPUS-TOMO can work with WARP/M in a super user-friendly way, since 
-it can directly parse the subtomograms and starfile exported by WARP!
+it can directly parse the subtomograms and starfile exported by WARP! OPUS-TOMO can greatly speed up the tomography workflow by 
+producing homogeneous subtomogram set that can achieve high resolution, bypassing the labor intensive classification procedures!
 
 # Install Modified WARP
 However, our current training procedure works with input subtomograms without CTF correction, and per-particle CTF parameters. Hence, we should modify a small part of 
@@ -14,7 +15,7 @@ git checkout alncat
 You can then install the WARP from source according to its tutorial.
 
 # Template Matching using pyTOM and Starfile Conversion
-Normally, we can start training OPUS-TOMO for filtering template matching results, i.e., the subtomograms with their orientations determined. 
+OPUS-TOMO is great for retrieving the molecule of interest from template matching results, i.e., the subtomograms with their orientations determined. 
 The template matching pipeline using WARP is very similar to the process we have described in https://github.com/alncat/opusTomo/wiki/Filtering-Template-Matching-Results-from-PyTOM-and-Further-Refinement-in-WARP-M . 
 The difference is only that many parts of the pipeline can be performed by commands in WARPTools!
 
