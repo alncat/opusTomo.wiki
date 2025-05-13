@@ -46,11 +46,16 @@ To perform STA in pyTOM, you needs to convert the ```matching26s.star``` file to
 ```
 convert.py -f matching26s.star -o xml
 ```
-Then you can perform STA using the xml file.
+Then you can perform STA using the xml file, and a spherical mask enclosing the molecule by
+```
+mpiexec -n 21 GLocalJob.py --particleList matching26s.xml --mask ../26s/mask_ref.mrc --numberIterations 10 --pixelSize 3.37 --particleDiameter 480 --binning 1 --destination Refine3D/26stm/ --angleShells 3 --angleIncrement 3.00 --jobName Refine3D/26stm/glocal_input_params_align.xml --reference ../26s/ref26s.mrc --gpuID 0,1,2,3
+```
+
 After STA, you should convert the xml file back to starfile using
 ```
 convert.py -f 9-ParticleList.xml -o star --rln-voltage 300 --rln-spherical-aberration 2.7 --pixelSize 3.37
 ```
+The ```9-ParticleList.star``` can then be used for training OPUS-TOMO.
 
 # Prepare Input Files
 
