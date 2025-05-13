@@ -46,7 +46,7 @@ starfile.write(df[['rlnMicrographName', 'rlnCoordinateX', 'rlnCoordinateY', 'rln
                    ]], mic+'_norm.star')
 sys.exit(0)
 ```
-The above script only change the micrograph name for one tilt series. To change them for all micrographs, you can use a shell script in the warp_tiltseries directory,
+The above script only change the micrograph name for one tilt series. To change them for all micrographs, store the script as ```rename_mic.py```, you can then use a shell script in the warp_tiltseries directory to process the tilt series one by one,
 ```
 for dir in *.xml; do
     if [ -f "$dir"  ]; then
@@ -54,12 +54,14 @@ for dir in *.xml; do
         echo $base
         cd ../26s
         #sh con.sh $base down
-        python star2csv.py $base_down $base
+        python rename_mic.py $base_down $base
         cd -
     fi
 done
 ```
-The above script loops through the xml files for all tilt series in the ```warp_tiltseries`` directory, and processes all the template matching results which are stored in ```../26s``` with name ```$base_down.star```.
+Since the information for tilt series are stored as ```$mic.xml``` in WARP, the above script loops through the xml files for all tilt series in the ```warp_tiltseries`` directory, and processes all the template matching results which are stored in ```../26s``` with name ```$base_down.star```.
+
+With the template matching results for each tilt series are converted and stored as ```$base_norm.star```, you are ready to export subtomograms using WARP!
 
 Currently, OPUS-TOMO only supports mrc file in 32bit, so you should set ```export WARP_FORCE_MRC_FLOAT32=1``` before using WARP.
 You can then export the template matching results using the following command
