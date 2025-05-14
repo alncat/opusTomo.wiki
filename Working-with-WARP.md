@@ -179,9 +179,9 @@ The above command create 10 volumes along PC9. You can visualize them as movie u
 
 To get the subtomograms in each cluster, you can extract the STAR file for each cluster using
 ```
-dsdsh parse_pose added.star 128 3.37 . 39 20
+dsdsh parse_pose 9-ParticleList.star 128 3.37 . 39 20
 ```
-You can then find the starfile for each cluster in ```analyze.29/kmeans20```. Normally, we will join classes that form a big cluster in UMAP.
+You can then find the starfile for each cluster in ```analyze.29/kmeans20``` with name ```pre*.star```. Normally, we will join classes with similar densities to form a bigger cluster.
 The classes can be joined using my ```union_star.py``` and exported to other software such as pyTOM and WARP/M for further refinements!
 
 ### High resolution refinement in WARP/M
