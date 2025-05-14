@@ -1,7 +1,6 @@
 WARP is a set of great tools for reconstructing subtomograms and estimating per-particle CTFs. 
-Plus, WARP/M pipeline can generate high-resolution STA results by warping the subtomograms. OPUS-TOMO can work with WARP/M in a super user-friendly way, since 
-it can directly parse the subtomograms and starfile exported by WARP! OPUS-TOMO can greatly speed up the tomography workflow by 
-producing homogeneous subtomogram set that can achieve high resolution, bypassing the labor intensive classification procedures!
+Plus, WARP/M pipeline can generate high-resolution STA results by warping the subtomograms. By directly parsing the subtomograms and starfile exported by WARP, OPUS-TOMO works with WARP/M in a seamless way. OPUS-TOMO can replace the labor intensive 3D classification and greatly speed up the tomography workflow by 
+producing homogeneous subtomogram set that can achieve high resolution in few shots!
 
 # Install Modified WARP
 However, our current training procedure works with input subtomograms without CTF correction, and per-particle CTF parameters. Hence, we should modify a small part of 
@@ -27,8 +26,10 @@ You can lookup the process in my template matching tutorial. The conversion is d
 ```
 convert.py -f 04_Particle_Picking/Picked_Particles/particleList_TM_$1_down.xml --outname $1_down.star --pixelSize 3.37 --binPyTom 4 -o star
 ``` 
-The starfile output by pyTOM often has a blank line between the ```loop_``` and ```_rlnXXX```, you should manually remove it!
-To make the starfile be compatible with WARP, you should change the ```rlnMicrographName``` field in starfile to WARP/M's convention! WARP/M names tilt series as ```{micrograph_name}.tomostar```. For example, for a given tilt series,``` TS_026```, WARP/M will name it as ```TS_026.tomostar```. Replace all ```rlnMicrographName``` fields to this convention!
+The starfile output by pyTOM often has a blank line between the ```loop_``` and ```_rlnXXX```, you should manually remove it to make the 
+starfile be compatible with OPUS-TOMO!
+
+Besides, to make the starfile be compatible with WARP, you should change the ```rlnMicrographName``` field in starfile to WARP/M's convention! WARP/M names tilt series as ```{micrograph_name}.tomostar```. For example, for a given tilt series,``` TS_026```, WARP/M will name it as ```TS_026.tomostar```. Replace all ```rlnMicrographName``` fields to this convention!
 This can be completed easily by the following script:
 ```
 import starfile
@@ -64,9 +65,16 @@ done
 ```
 Since the information for tilt series are stored as ```$mic.xml``` in WARP, the above script loops through the xml files for all tilt series in the ```warp_tiltseries`` directory, and processes all the template matching results which are stored in ```../26s``` with name ```$base_down.star```.
 
-With the template matching results for each tilt series are converted and stored as ```$base_norm.star```, you are ready to export subtomograms using WARP!
+With the template matching results for each tilt series are converted to WARP-compatible format and stored as ```$base_norm.star```, you are ready to export subtomograms!
 
 Currently, OPUS-TOMO only supports mrc file in 32bit, so you should set ```export WARP_FORCE_MRC_FLOAT32=1``` before using WARP.
+In addition, you should set the ```LD_LIBRARY_PATH``` to include the path of modified WARP.
+```
+export LD_LIBRARY_PATH=/work/home/alncat/.conda/envs/warp_build/lib/:$LD_LIBRARY_PATH
+export LD_LIBRARY_PATH=/work/home/alncat/test/warp/Release/linux-x64/publish/:$LD_LIBRARY_PATH
+```
+The above commands assume that the WARP is installed in ```/work/home/alncat/test/```.
+
 You can then export the template matching results using the following command
 ```
 ~/soft/warp/Release/linux-x64/WarpTools ts_export_particles --settings warp_tiltseries.settings --input_directory 26s/ --input_pattern "*_norm.star" --output_star warp_tiltseries/matching26s.star --output_angpix 3.37 --box 168 --diameter 440 --relative_output_paths --3d --coords_angpix 3.37
