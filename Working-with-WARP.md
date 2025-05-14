@@ -188,7 +188,7 @@ You can then find the starfile for each cluster in ```analyze.29/kmeans20``` wit
 The classes can be joined using my ```union_star.py``` and exported to other software such as pyTOM and WARP/M for further refinements!
 
 ### High resolution refinement in WARP/M
-You can import the starfile of selected cluster into M for further refinement!
+You can import the starfile of selected cluster into M for further refinement! After obtaining a high-resolution consensus reconstruction, you can reconstruct subtomogram in WARP using the ```xx_particles.star``` from M (containing the refined poses!). OPUS-TOMO can be trained using newly reconstructed subtomograms, and uncovering structural dynamics of molecule of interest in high-resolution!
 
 The expected filtering result is shown below:
 
