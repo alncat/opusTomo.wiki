@@ -63,7 +63,7 @@ for dir in *.xml; do
     fi
 done
 ```
-Since the information for tilt series are stored as ```$mic.xml``` in WARP, the above script loops through the xml files for all tilt series in the ```warp_tiltseries`` directory, and processes all the template matching results which are stored in ```../26s``` with name ```$base_down.star```.
+Since the information for tilt series are stored as ```$mic.xml``` in WARP, the above script loops through the xml files for all tilt series in the ```warp_tiltseries``` directory, and processes all the template matching results which are stored in ```../26s``` with name ```$base_down.star```.
 
 With the template matching results for each tilt series are converted to WARP-compatible format and stored as ```$base_norm.star```, you are ready to export subtomograms!
 
