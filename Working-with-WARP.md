@@ -105,7 +105,7 @@ You then have all the required input files for training OPUS-TOMO.
 matching26s.star #starfile with information for all subtomograms
 subtomo/ #folder storing subtomgrams and per-particle 3DCTF parameters
 ```
-## Subtomogram averaging in pyTOM
+## Subtomogram Averaging in pyTOM
 Before filtering template matching result, you can perform subtomogram averaging in pyTOM! This further determines the 
 local rotation and translation of subtomogram w.r.t a template, which significantly reduces the pose errors. 
 To perform STA in pyTOM, you needs to convert the ```matching26s.star``` file to xml format using
