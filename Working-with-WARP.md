@@ -186,9 +186,25 @@ dsdsh parse_pose 0-ParticleList.star 128 3.37 . 39 20
 ```
 You can then find the starfile for each cluster in ```analyze.29/kmeans20``` with name ```pre*.star```. Normally, we will join classes with similar densities to form a bigger cluster.
 The classes can be joined using my ```union_star.py``` and exported to other software such as pyTOM and WARP/M for further refinements!
+```
+import starfile
+import pandas as pd
+import numpy as np
+import os
+import sys
+#from io import StringIO
 
+file_name = sys.argv[1]
+df = starfile.read(file_name + '.star')
+file_name1 = sys.argv[2]
+df1 = starfile.read(file_name1 + '.star')
+print("length of these two starfiles: ", len(df), len(df1))
+df = pd.concat([df, df1])
+starfile.write(df, 'union.star')
+sys.exit(0)
+```
 ### High resolution refinement in WARP/M
-You can import the starfile of selected cluster into M for further refinement! After obtaining a high-resolution consensus reconstruction, you can reconstruct subtomogram in WARP using the ```xx_particles.star``` from M (containing the refined poses!). OPUS-TOMO can be trained using newly reconstructed subtomograms, and uncovering structural dynamics of molecule of interest in high-resolution!
+You can directly import the starfile of selected cluster into M for further refinement, i.e., using ```create_species``` in M! After obtaining a high-resolution consensus reconstruction, you can reimport the ```xx_particles.star``` from M into WARP (containing the refined poses!). OPUS-TOMO can be trained using newly reconstructed subtomograms, and uncovering structural dynamics of molecule of interest in high-resolution!
 
 The expected filtering result is shown below:
 
