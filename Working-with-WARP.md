@@ -204,7 +204,11 @@ starfile.write(df, 'union.star')
 sys.exit(0)
 ```
 ### High resolution refinement in WARP/M
-You can directly import the starfile of selected cluster into M for further refinement, i.e., using ```create_species``` in M! After obtaining a high-resolution consensus reconstruction, you can reimport the ```xx_particles.star``` from M into WARP (containing the refined poses!). OPUS-TOMO can be trained using newly reconstructed subtomograms, and uncovering structural dynamics of molecule of interest in high-resolution!
+You can directly import the starfile of selected cluster into M for further refinement, i.e., using ```create_species``` in M! After obtaining a high-resolution consensus reconstruction, you can reimport the ```xx_particles.star``` from M into WARP (containing the refined poses!). 
+To reimport ```xx_particles.star``` file from ```m/species```, you should split the starfile into multiple starfiles, where one starfile corresponds to one tilt series. This can be easily achieved by using starfile package and custom scripts. You can then import those 
+starfiles into WARP as importing template matching result.
+
+OPUS-TOMO can be trained using newly reconstructed subtomograms, and uncovering structural dynamics of molecule of interest in high-resolution!
 
 The expected filtering result is shown below:
 
