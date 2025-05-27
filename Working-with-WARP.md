@@ -11,7 +11,7 @@ You can clone the WARP code in my repository and checkout my branch: alncat, htt
 git clone https://github.com/alncat/warp
 git checkout alncat
 ```
-You can then install the WARP from source according to its tutorial.
+You can then install the WARP from source according to its tutorial. (I am also testing the original WARP, it should be working soon!)
 
 # Template Matching using pyTOM and Starfile Conversion
 OPUS-TOMO is highly effective on retrieving molecule of interest from noisy template matching results, i.e., the subtomograms with their orientations determined. 
