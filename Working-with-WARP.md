@@ -123,7 +123,7 @@ convert.py -f 0-ParticleList.xml -o star --rln-voltage 300 --rln-spherical-aberr
 ```
 The ```0-ParticleList.star``` can then be used for training OPUS-TOMO.
 
-You can also use Relion 3.0.8 to perform STA! However, for best performance, it is recommended to using the subtomogram and CTF exported by **original WARP**! You can simply execute the export command using original WARP. Relion can perform global orientation and translation search. The command for STA in Relion is
+You can also use Relion 3.0.8 to perform STA! Relion can perform global orientation and translation search. The command for STA in Relion is
 ```
 mpirun -n 17  --oversubscribe  --bind-to none --mca btl '^openib' relion_refine_mpi --o ../Refine3D/atp_refine/run --auto_refine --split_random_halves --i ../optomo/zatpf/particles.star --ref ../Refine3D/atp_more/0-AllFiltered.mrc --ini_high 10 --dont_combine_weights_via_disc --pool 3 --pad 2  --ctf --particle_diameter 380 --flatten_solvent --zero_mask --oversampling 1 --healpix_order 2 --auto_local_healpix_order 4 --offset_range 6 --offset_step 2 --sym C1 --low_resol_join_halves 35 --norm --scale  --j 4 --firstiter_cc --free_gpu_memory 256 --gpu 0,1,2,3 --adaptive_fraction 0.95 --solvent_mask ../optomo/zatprefm/mask.mrc --skip_gridding
 ```
