@@ -157,7 +157,7 @@ The training is performed by calling
 ```
 dsd train_tomo 0-ParticleList.star --poses 0-ParticleList_pose_euler.pkl -n 50 -b 8 --zdim 12 --lr 8e-5 --num-gpus 4 --multigpu --beta-control 0.5 -o . -r mask.mrc --split deep_splt.pkl --lamb 0.6 --bfactor 3.5 --valfrac 0.1 --templateres 176 --tmp-prefix tmp --datadir /work/jpma/luo/tomo/warp_DEF/metadata/warp_tiltseries/ --angpix 3.37 --downfrac 1. --estpose --plot --warp --tilt-step 2 --tilt-range 50
 ```
-where ```--tilt-range``` specifies the range of tilt angles, which is from ```-50``` to ```50``` in this case, and ```--tilt-step``` specifies the interval between successive tilt angles, which is ```2``` in this case, and ```--warp``` will enable ```io``` in WARP style.
+where ```--tilt-range``` specifies the range of tilt angles, which is from ```-50``` to ```50``` in this case, and ```--tilt-step``` specifies the interval between successive tilt angles, which is ```2``` in this case, and ```--warp``` will enable ```io``` in WARP style.  Ommiting ```--estpose``` if you don't want to estimate pose parameter during training.
 To resume training from a checkpoint, using
 ```
 dsd train_tomo 0-ParticleList.star --poses 0-ParticleList_pose_euler.pkl -n 50 -b 8 --zdim 12 --lr 8e-5 --num-gpus 4 --multigpu --beta-control 0.5 -o . -r mask.mrc --split deep_splt.pkl --lamb 0.6 --bfactor 3.5 --valfrac 0.1 --templateres 176 --tmp-prefix tmp --datadir /work/jpma/luo/tomo/warp_DEF/metadata/warp_tiltseries/ --angpix 3.37 --downfrac 1. --estpose --plot --warp --tilt-step 2 --tilt-range 50 --load weights.19.pkl --latents z.19.pkl
