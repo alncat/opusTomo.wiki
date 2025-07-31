@@ -296,7 +296,7 @@ out_attrs = ['rlnMicrographName', 'rlnRandomSubset', 'rlnCoordinateX', 'rlnCoord
 starfile.write(df[out_attrs], file_name + '_relion.star')
 sys.exit(0)
 ```
-You should set the correct ```angpix`` value in the above script since the starfile from WARP/M uses coordinate in absolute unix, angpix.
+You should set the correct ```angpix``` value in the above script since the starfile from WARP/M uses coordinate in absolute unix, angpix.
 After conversion, put the starfile into ```26s```, you can then directly import the ```***_relion.star``` file into WARP to reconstruct subtomograms. 
 
 ```
