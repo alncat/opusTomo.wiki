@@ -87,16 +87,16 @@ In addition, you should set the ```LD_LIBRARY_PATH``` to include the path of mod
 export LD_LIBRARY_PATH=/work/home/alncat/.conda/envs/warp_build/lib/:$LD_LIBRARY_PATH
 export LD_LIBRARY_PATH=/work/home/alncat/test/warp/Release/linux-x64/publish/:$LD_LIBRARY_PATH
 ```
-The above commands assume that the WARP is installed in ```/work/home/alncat/test/```.
+The above commands assume that the modified WARP is installed in ```/work/home/alncat/test/``` and the conda environment for modified WARP is named as ```warp_build```.
 
 You can then export the template matching results using the following command
 ```
-~/soft/warp/Release/linux-x64/WarpTools ts_export_particles --settings warp_tiltseries.settings --input_directory 26s/ --input_pattern "*_norm.star" --output_star warp_tiltseries/matching26s.star --output_angpix 3.37 --box 168 --diameter 440 --relative_output_paths --3d --coords_angpix 3.37
+~/test/warp/Release/linux-x64/WarpTools ts_export_particles --settings warp_tiltseries.settings --input_directory 26s/ --input_pattern "*_norm.star" --output_star warp_tiltseries/matching26s.star --output_angpix 3.37 --box 168 --diameter 440 --relative_output_paths --3d --coords_angpix 3.37
 ```
-Replace the path ```~/soft/warp/Release/linux-x64/WarpTools``` according to your installation path, and specify ```--input_directory```, ```--input_pattern``` and other settings according to your experimental settings.
+Replace the path ```~/test/warp/Release/linux-x64/WarpTools``` according to your installation path, and specify ```--input_directory```, ```--input_pattern``` and other settings according to your experimental settings.
 The picked subtomograms and their corresponding CTF parameter files exported by WARP are then in
 the folder ```warp_tiltseries/subtomo```. 
-Meanwhile, the WARP will also output a starfile containing the coordinates and paths of subtomograms, the paths of their CTFs, and their orientations. The above command 
+Meanwhile, the WARP will also output a **starfile** containing the coordinates and paths of subtomograms, the paths of their CTFs, and their orientations. The above command 
 will generate such a starfile named ```matching26s.star``` in ```warp_tiltseries``` folder.
 
 You then have all the required input files for training OPUS-TOMO. 
@@ -106,9 +106,10 @@ matching26s.star #starfile with information for all subtomograms
 subtomo/ #folder storing subtomgrams and per-particle 3DCTF parameters
 ```
 ## Subtomogram Averaging in pyTOM/Relion (Optional)
-Before filtering template matching result, you can perform subtomogram averaging in pyTOM! This further determines the 
-local rotation and translation of subtomogram w.r.t a template. However, the OPUS-TOMO framework is robust enough to the pose errors, 
-and you can just work on the TM results directly.
+This step is not necessary, you can skip this step!
+Before filtering template matching result, you can perform subtomogram averaging in pyTOM. This further determines the 
+local rotation and translation of subtomogram w.r.t a template. Nevertheless, the OPUS-TOMO framework is robust enough to the pose errors, 
+and you can just work on the TM results directly. 
 
 If you want to perform STA in pyTOM, you needs to convert the ```matching26s.star``` file to xml format using
 ```
@@ -150,7 +151,7 @@ For example, after choosing a suitable contour level which can enclose molecule 
 ```
 relion_mask_create --i average-FinalFiltered_24.96.mrc --o mask.mrc --ini_threshold 3.64 --extend_inimask 2 --width_soft_edge 6 --lowpass 30
 ```
-to create a soft mask.
+to create a soft mask. For filtering template matching result, we recommend using a spherical mask.
 
 # Train OPUS-TOMO
 With all these files ready, we can start training OPUS-TOMO!
@@ -162,12 +163,12 @@ mask.mrc #soft mask enclosing molecule of interest
 ```
 The training is performed by calling
 ```
-dsd train_tomo matching26s.star --poses matching26s_pose_euler.pkl -n 50 -b 8 --zdim 12 --lr 6e-5 --num-gpus 4 --multigpu --beta-control 0.5 -o . -r mask.mrc --split deep_splt.pkl --lamb 0.6 --bfactor 3.5 --valfrac 0.1 --templateres 176 --tmp-prefix tmp --datadir /work/jpma/luo/tomo/warp_DEF/metadata/warp_tiltseries/ --angpix 3.37 --downfrac 1. --estpose --plot --warp --tilt-step 2 --tilt-range 50
+dsd train_tomo matching26s.star --poses matching26s_pose_euler.pkl -n 50 -b 8 --zdim 12 --lr 6e-5 --num-gpus 4 --multigpu --beta-control 0.5 -o . -r mask.mrc --split deep_splt.pkl --lamb 0.6 --bfactor 3.5 --valfrac 0.1 --templateres 176 --tmp-prefix tmp --datadir /work/jpma/luo/tomo/warp_DEF/metadata/warp_tiltseries/ --angpix 3.37 --downfrac 1. --estpose --plot --warp --tilt-step 2 --tilt-range 50 --ctfalpha 0.5 --ctfbeta 0.5
 ```
-where ```--tilt-range``` specifies the range of tilt angles, which is from ```-50``` to ```50``` in this case, and ```--tilt-step``` specifies the interval between successive tilt angles, which is ```2``` in this case, and ```--warp``` will enable ```io``` in WARP style.  Ommiting ```--estpose``` if you don't want to estimate pose parameter during training.
+where ```--tilt-range``` specifies the range of tilt angles, which is from ```-50``` to ```50``` in this case, and ```--tilt-step``` specifies the interval between successive tilt angles, which is ```2``` in this case, and ```--warp``` will enable ```io``` in WARP style. ```--ctfalpha``` controls the level of ctf correction applied to subtomogram, and ```--ctfbeta``` controls the level of ctf correction applied to reconstruction from OPUS-TOMO. If the intensity of your dataset varies significantly, we recommend setting them to ```--ctfalpha 0.5 --ctfbeta 0.5```. If you are using ```--ctfalpha 0 --ctfbeta 1```, this is equivalent to training with phase flipped subtomogram and full ctf correction on reconstruction from OPUS-TOMO. Usually, increasing ```--ctfbeta``` will result in larger intensity fluctuations in the reconstruction (volume generated by OPUS-TOMO). Ommiting ```--estpose``` if you don't want to estimate pose parameter during training.
 To resume training from a checkpoint, using
 ```
-dsd train_tomo matching26s.star --poses matching26s_pose_euler.pkl -n 50 -b 8 --zdim 12 --lr 6e-5 --num-gpus 4 --multigpu --beta-control 0.5 -o . -r mask.mrc --split deep_splt.pkl --lamb 0.6 --bfactor 3.5 --valfrac 0.1 --templateres 176 --tmp-prefix tmp --datadir /work/jpma/luo/tomo/warp_DEF/metadata/warp_tiltseries/ --angpix 3.37 --downfrac 1. --estpose --plot --warp --tilt-step 2 --tilt-range 50 --load weights.19.pkl --latents z.19.pkl
+dsd train_tomo matching26s.star --poses matching26s_pose_euler.pkl -n 50 -b 8 --zdim 12 --lr 6e-5 --num-gpus 4 --multigpu --beta-control 0.5 -o . -r mask.mrc --split deep_splt.pkl --lamb 0.6 --bfactor 3.5 --valfrac 0.1 --templateres 176 --tmp-prefix tmp --datadir /work/jpma/luo/tomo/warp_DEF/metadata/warp_tiltseries/ --angpix 3.37 --downfrac 1. --estpose --plot --warp --tilt-step 2 --tilt-range 50 --load weights.19.pkl --latents z.19.pkl --ctfalpha 0.5 --ctfbeta 0.5
 ```
 # Result Analysis
 After training, we can analyze results as following.
@@ -195,9 +196,9 @@ The above command create 10 volumes along PC9. You can visualize them as movie u
 
 To get the subtomograms in each cluster, you can extract the STAR file for each cluster using
 ```
-dsdsh parse_pose 0-ParticleList.star 128 3.37 . 39 20
+dsdsh parse_pose matching26s.star 128 3.37 . 39 20
 ```
-You can then find the starfile for each cluster in ```analyze.29/kmeans20``` with name ```pre*.star```. Normally, we will join classes with similar densities to form a bigger cluster.
+You can then find the starfile for each cluster in ```analyze.29/kmeans20``` with the name ```pre*.star```. Normally, we join classes with similar densities to form a bigger cluster.
 The classes can be joined using my ```union_star.py``` and exported to other software such as pyTOM and WARP/M for further refinements!
 ```
 import starfile
@@ -208,19 +209,101 @@ import sys
 #from io import StringIO
 
 file_name = sys.argv[1]
-df = starfile.read(file_name + '.star')
+df = starfile.read(file_name)
 file_name1 = sys.argv[2]
-df1 = starfile.read(file_name1 + '.star')
+df1 = starfile.read(file_name1)
 print("length of these two starfiles: ", len(df), len(df1))
 df = pd.concat([df, df1])
-starfile.write(df, 'union.star')
+file_name = sys.argv[3]
+starfile.write(df, file_name + '.star')
 sys.exit(0)
 ```
-### High resolution refinement in WARP/M
-You can directly import the starfile of selected cluster into M for further refinement, i.e., using ```create_species``` in M! After obtaining a high-resolution consensus reconstruction, you can reimport the ```xx_particles.star``` from M into WARP (containing the refined poses!). 
-To reimport ```xx_particles.star``` file from ```m/species```, you should split the starfile into multiple starfiles, where one starfile corresponds to one tilt series. This can be easily achieved by using starfile package and custom scripts. You can then import those 
-starfiles into WARP as importing template matching result.
+For example, you can use
+```
+python ../union.py analyze.29/kmeans20/pre2.star analyze.29/kmeans20/pre3.star union
+```
+to combine class 2 and class 3 and get a ```union.star```
 
+### High resolution refinement in WARP/M
+You can directly import the starfile of selected cluster into M for further refinement, i.e., using ```create_species``` in M!
+Before importing the cluster, you should split the starfile into two halves, and reconstruct the maps for them.
+```
+import starfile
+import pandas as pd
+import numpy as np
+import os
+import sys
+#from io import StringIO
+
+file_name = sys.argv[1]
+df = starfile.read(file_name)
+origins = ['rlnOriginXAngst', 'rlnOriginYAngst', 'rlnOriginZAngst']
+origins_new = ['rlnOriginX', 'rlnOriginY', 'rlnOriginZ']
+angpix = 3.92
+if origins[0] in df.columns:
+    df[origins_new] = df[origins]/angpix
+    df.drop(origins, axis=1, inplace=True)
+else:
+    df[origins_new] = 0.
+df['rlnRandomSubset'] = (df.index//2) % 2 + 1
+print(f'write out {len(df)} particles to {file_name[:-5]}30')
+starfile.write(df, file_name[:-5]+'30.star')
+sys.exit(0)
+```
+the above script can achieve this. Then reconstruct the map for each subset ```1 or 2``` using the command inside the ```warp_tiltseries``` folder,
+```
+mpirun -np 24 /work/jpma/luo/ssri/relion/build/bin/relion_reconstruct_mpi --i ../optomo/z26s/union.star --o maps/atp.mrc --ctf --skip_gridding --3d_rot --subset 1
+```
+```
+~/test/warp/Release/linux-x64/MTools create_species --population m/riboori.population --name atpc2 --diameter 320 --sym C2 --temporal_samples 1 --half1 warp_tiltseries/maps/atp1.mrc --half2 warp_tiltseries/maps/atp2.mrc --mask warp_tiltseries/maps/atpmask.mrc --particles_relion optomo/z26s/union.star --angpix_resample 1.96 --lowpass 15
+```
+After importing the species, you can perform refinement in M.
+
+ After obtaining a high-resolution consensus reconstruction, you can reimport the ```xx_particles.star``` from M into WARP (containing the refined poses!). 
+The following script can convert a starfile in WARP/M's format to relion's format.
+```
+import starfile
+import pandas as pd
+import numpy as np
+import os
+factor = 0.125 #0.25
+import sys
+#from io import StringIO
+
+file_name = sys.argv[1]
+
+df = starfile.read(file_name + '.star')
+
+df['rlnRandomSubset'] = df['wrpRandomSubset']
+#print(df, mic, n_mic)
+df['rlnMicrographName'] = df['wrpSourceName']#f"{n_mic}.tomostar"
+angpix = 3.92
+df['rlnPixelSize'] = angpix
+df['rlnVoltage'] = 300
+df['rlnSphericalAberration'] = 2.7
+df['rlnDetectorPixelSize'] = angpix
+df['rlnMagnification'] = 10000
+coords = ['_wrpCoordinateX1', '_wrpCoordinateY1', '_wrpCoordinateZ1']
+df['rlnCoordinateX'] = df['wrpCoordinateX1']/angpix
+df['rlnCoordinateY'] = df['wrpCoordinateY1']/angpix
+df['rlnCoordinateZ'] = df['wrpCoordinateZ1']/angpix
+df['rlnAngleRot'] = df['wrpAngleRot1']
+df['rlnAngleTilt'] = df['wrpAngleTilt1']
+df['rlnAnglePsi'] = df['wrpAnglePsi1']
+
+out_attrs = ['rlnMicrographName', 'rlnRandomSubset', 'rlnCoordinateX', 'rlnCoordinateY', 'rlnCoordinateZ',
+                   'rlnAngleRot', 'rlnAngleTilt', 'rlnAnglePsi', 'rlnPixelSize', 'rlnVoltage', 'rlnDetectorPixelSize', 'rlnMagnification']
+starfile.write(df[out_attrs], file_name + '_relion.star')
+sys.exit(0)
+```
+You should set the correct ```angpix`` value in the above script since the starfile from WARP/M uses coordinate in absolute unix, angpix.
+After conversion, put the starfile into ```26s```, you can then directly import the ```***_relion.star``` file into WARP to reconstruct subtomograms. 
+
+```
+~/test/warp/Release/linux-x64/WarpTools ts_export_particles --settings warp_tiltseries.settings --input_directory 26s/ --input_pattern "*_relion.star" --output_star warp_tiltseries/matching26s.star --output_angpix 3.37 --box 168 --diameter 440 --relative_output_paths --3d --coords_angpix 3.37
+```
+
+You can then redo the whole process with refined subtomograms to analyze the structural heterogeneity of the refined specie.
 OPUS-TOMO can be trained using newly reconstructed subtomograms, and uncovering structural dynamics of molecule of interest in high-resolution!
 
 The expected filtering result is shown below:
