@@ -42,8 +42,9 @@ convert.py -f 04_Particle_Picking/Picked_Particles/particleList_TM_$1_down.xml -
 ``` 
 **The starfile output by pyTOM often has an additional blank line between the ```loop_``` and ```_rlnXXX```, you should manually remove it to make the 
 starfile be compatible with OPUS-TOMO!**
-I usually remove the blank line using:
+I usually convert xml file and remove the blank line using the script ```con.sh```:
 ```
+convert.py -f 04_Particle_Picking/Picked_Particles/particleList_TM_$1_13.48Apx_$2.xml --outname $1_$2.star --pixelSize 3.37 --binPyTom 4 -o star
 tail -n +6 $1_$2.star > tmp
 head -n 4 $1_$2.star > tmphead
 cat tmphead > $1_$2.star
@@ -51,7 +52,7 @@ cat tmp >> $1_$2.star
 rm tmphead
 rm tmp
 ```
-
+The first argument is the name of tilt series and the second arguement is the name of specie.
 Besides, to make the starfile be compatible with WARP, you should change the ```rlnMicrographName``` field in starfile to WARP/M's convention! WARP/M names tilt series as ```{micrograph_name}.tomostar```. For example, for a given tilt series,``` TS_026```, WARP/M will name it as ```TS_026.tomostar```. Replace all ```rlnMicrographName``` fields to this convention!
 This can be done easily by using the following script:
 ```
@@ -80,7 +81,7 @@ for dir in *.xml; do
         base=`basename $dir .xml`
         echo $base
         cd ../26s
-        #sh con.sh $base down
+        sh con.sh $base 26s
         python rename_mic.py $base_down $base
         cd -
     fi
