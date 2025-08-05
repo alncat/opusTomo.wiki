@@ -16,7 +16,7 @@ Make sure you have switched to branch ```alncat```, you can then install the WAR
 # Template Matching using pyTOM and Starfile Conversion
 OPUS-TOMO is highly effective on retrieving molecule of interest from noisy template matching results, i.e., the subtomograms with their orientations determined. 
 The template matching pipeline using WARP is similar to the process we have described in https://github.com/alncat/opusTomo/wiki/Filtering-Template-Matching-Results-from-PyTOM-and-Further-Refinement-in-WARP-M . 
-The difference is only that many parts of the pipeline can be performed by commands in WARPTools!
+The only difference is that WARPTools can perform many parts of the pipeline!
 
 First of all, you can start by importing your tilt series data into WARP and do a series of preprocessings according to the tutorial (https://warpem.github.io/warp/user_guide/warptools/quick_start_warptools_tilt_series). 
 Next, you should reach the stage to reconstruct tomograms by importing alignment parameters from AreTOMO.
