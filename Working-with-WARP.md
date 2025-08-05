@@ -42,6 +42,15 @@ convert.py -f 04_Particle_Picking/Picked_Particles/particleList_TM_$1_down.xml -
 ``` 
 **The starfile output by pyTOM often has an additional blank line between the ```loop_``` and ```_rlnXXX```, you should manually remove it to make the 
 starfile be compatible with OPUS-TOMO!**
+I usually remove the blank line using:
+```
+tail -n +6 $1_$2.star > tmp
+head -n 4 $1_$2.star > tmphead
+cat tmphead > $1_$2.star
+cat tmp >> $1_$2.star
+rm tmphead
+rm tmp
+```
 
 Besides, to make the starfile be compatible with WARP, you should change the ```rlnMicrographName``` field in starfile to WARP/M's convention! WARP/M names tilt series as ```{micrograph_name}.tomostar```. For example, for a given tilt series,``` TS_026```, WARP/M will name it as ```TS_026.tomostar```. Replace all ```rlnMicrographName``` fields to this convention!
 This can be done easily by using the following script:
