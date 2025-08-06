@@ -213,6 +213,7 @@ dsdsh eval_vol . 39 pc 9 3.37
 The reconstructed volumes are in ```analyze.39/pc9/```.
 The above command create 10 volumes along PC9. You can visualize them as movie using ```vseries``` command in ChimeraX.
 
+### Retrieving subtomograms
 To get the subtomograms in each cluster, you can extract the STAR file for each cluster using
 ```
 dsdsh parse_pose matching26s.star 128 3.37 . 39 20
