@@ -276,8 +276,11 @@ mpirun -np 24 /work/jpma/luo/ssri/relion/build/bin/relion_reconstruct_mpi --i ..
 ```
 ~/test/warp/Release/linux-x64/MTools create_species --population m/riboori.population --name atpc2 --diameter 320 --sym C2 --temporal_samples 1 --half1 warp_tiltseries/maps/atp1.mrc --half2 warp_tiltseries/maps/atp2.mrc --mask warp_tiltseries/maps/atpmask.mrc --particles_relion optomo/z26s/union.star --angpix_resample 1.96 --lowpass 15
 ```
-After importing the species, you can perform refinement in M.
-
+After creating the species, you can perform refinement in M.
+Normally, we can use the following command to perform pose and ctf refinement,
+```
+nohup ~/test/warp/Release/linux-x64/publish/MCore --population m/riboori.population --refine_imagewarp 4x4 --refine_particles --ctf_defocus --perdevice_refine 1 >logr 2> err&
+```
 After obtaining a high-resolution consensus reconstruction, you can reimport the ```xx_particles.star``` from M into WARP (containing the refined poses!), which is in the species folder. 
 The following script can convert a starfile in WARP/M's format to relion's format.
 ```
