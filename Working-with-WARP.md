@@ -278,7 +278,7 @@ mpirun -np 24 /work/jpma/luo/ssri/relion/build/bin/relion_reconstruct_mpi --i ..
 ```
 After importing the species, you can perform refinement in M.
 
- After obtaining a high-resolution consensus reconstruction, you can reimport the ```xx_particles.star``` from M into WARP (containing the refined poses!). 
+After obtaining a high-resolution consensus reconstruction, you can reimport the ```xx_particles.star``` from M into WARP (containing the refined poses!), which is in the species folder. 
 The following script can convert a starfile in WARP/M's format to relion's format.
 ```
 import starfile
@@ -296,7 +296,7 @@ df = starfile.read(file_name + '.star')
 df['rlnRandomSubset'] = df['wrpRandomSubset']
 #print(df, mic, n_mic)
 df['rlnMicrographName'] = df['wrpSourceName']#f"{n_mic}.tomostar"
-angpix = 3.92
+angpix = 1.96
 df['rlnPixelSize'] = angpix
 df['rlnVoltage'] = 300
 df['rlnSphericalAberration'] = 2.7
@@ -315,12 +315,13 @@ out_attrs = ['rlnMicrographName', 'rlnRandomSubset', 'rlnCoordinateX', 'rlnCoord
 starfile.write(df[out_attrs], file_name + '_relion.star')
 sys.exit(0)
 ```
-You should set the correct ```angpix``` value in the above script since the starfile from WARP/M uses coordinate in absolute unix, angpix.
-After conversion, put the starfile into ```26s```, you can then directly import the ```***_relion.star``` file into WARP to reconstruct subtomograms. 
-
+You should set the correct value for ```angpix``` in the above script since the starfile from WARP/M uses coordinate in absolute unix, angpix.
+After conversion, you can then directly import the ```***_relion.star``` file in the species folder into WARP to reconstruct subtomograms. 
+For example, suppose the specie is in ```m/species/26s_b8555e5d```, the following command can export subtomograms,
 ```
-~/test/warp/Release/linux-x64/WarpTools ts_export_particles --settings warp_tiltseries.settings --input_directory 26s/ --input_pattern "*_relion.star" --output_star warp_tiltseries/matching26s.star --output_angpix 3.37 --box 168 --diameter 440 --relative_output_paths --3d --coords_angpix 3.37
+~/test/warp/Release/linux-x64/WarpTools ts_export_particles --settings warp_tiltseries.settings --input_directory m/species/26s_b8555e5d/ --input_pattern "*_relion.star" --output_star warp_tiltseries/matching_26sr.star --output_angpix 2.72 --box 160 --diameter 360 --relative_output_paths --3d --coords_angpix 1.96
 ```
+The output star is located in ```warp_tiltseries/matching_26sr.star```.
 
 You can then redo the whole process with refined subtomograms to analyze the structural heterogeneity of the refined specie.
 OPUS-TOMO can be trained using newly reconstructed subtomograms, and uncovering structural dynamics of molecule of interest in high-resolution!
