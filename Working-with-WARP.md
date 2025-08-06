@@ -243,7 +243,8 @@ python ../union.py analyze.29/kmeans20/pre2.star analyze.29/kmeans20/pre3.star u
 ```
 to combine class 2 and class 3 and get a ```union.star```
 
-### High resolution refinement in WARP/M
+# High resolution refinement in WARP/M
+With the subtomograms belong to target specie are identified, you can start refining them using M!
 You can directly import the starfile of selected cluster into M for further refinement, i.e., using ```create_species``` in M!
 Before importing the cluster, you should split the starfile into two halves, and reconstruct the maps for them.
 ```
