@@ -96,6 +96,7 @@ With the template matching results for each tilt series are converted to WARP-co
 Currently, ***OPUS-TOMO only supports mrc file in 32bit***, so you should set ```export WARP_FORCE_MRC_FLOAT32=1``` before using WARP.
 In addition, you should set the ```LD_LIBRARY_PATH``` to include the path of modified WARP.
 ```
+export WARP_FORCE_MRC_FLOAT32=1
 export LD_LIBRARY_PATH=/work/home/alncat/.conda/envs/warp_build/lib/:$LD_LIBRARY_PATH
 export LD_LIBRARY_PATH=/work/home/alncat/test/warp/Release/linux-x64/publish/:$LD_LIBRARY_PATH
 ```
@@ -107,12 +108,29 @@ You can then export the template matching results using the following command
 --output_star warp_tiltseries/matching26s.star --output_angpix 3.37 --box 168 --diameter 440 --relative_output_paths \
 --3d --coords_angpix 3.37 --output_ctf_csv --dont_correct_ctf_3d 
 ```
-Replace the path ```~/test/warp/Release/linux-x64/WarpTools``` according to your installation path, and specify ```--input_directory```, ```--input_pattern``` and other settings according to your experimental settings.  '-output_ctf_csv --dont_correct_ctf_3d' will tell warp to export ctf parameters as csv files, and subtomograms without ctf correction.
+Replace the path ```~/test/warp/Release/linux-x64/WarpTools``` according to your installation path, and specify ```--input_directory```, ```--input_pattern``` and other settings according to your experimental settings.  These two options, ```--output_ctf_csv --dont_correct_ctf_3d```, will tell warp to export ctf parameters as csv files, and subtomograms without ctf correction.
 
 The picked subtomograms and their corresponding CTF parameter files exported by WARP are then in
 the folder ```warp_tiltseries/subtomo```. 
 Meanwhile, the WARP will also output a **starfile** containing the coordinates and paths of subtomograms, the paths of their CTFs, and their orientations. The above command 
 will generate such a starfile named ```matching26s.star``` in ```warp_tiltseries``` folder.
+Here, we compare the CTF and subtomogram reconstructed by WARP with and without ```--dont_correct_ctf_3d```.
+
+CTF with ```--dont_correct_ctf_3d``` show fluctuations like conventional 2D CTF
+
+<img width="233" height="182" alt="image" src="https://github.com/user-attachments/assets/dca051b1-1165-420c-a23f-c99ccf9de726" />
+
+CTF without ```--dont_correct_ctf_3d``` is positive, which equals to ```CTF*CTFunweighted/|CTFunweighted|```
+
+<img width="185" height="181" alt="image" src="https://github.com/user-attachments/assets/b534726a-fcc5-4afa-91d9-bb859f854e4a" />
+
+Subtomogram with ```--dont_correct_ctf_3d```
+
+<img width="180" height="180" alt="image" src="https://github.com/user-attachments/assets/cb18576a-ace7-43c8-acea-4bcf95e73c60" />
+
+Subtomogram without ```--dont_correct_ctf_3d``` equals to ```img*CTF/|CTFunweighted|```
+
+<img width="180" height="181" alt="image" src="https://github.com/user-attachments/assets/af8990d1-fd97-4a2d-a75c-854f062c01fd" />
 
 You then have all the required input files for training OPUS-TOMO. 
 
