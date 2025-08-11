@@ -14,7 +14,7 @@ python -m cryodrgn.commands.prepare_subtomos 10499_22k_box210_angpix1.7.star --d
 ```
 The ```--datadir``` refers the directory storing the image tilt series dataset, while ```--angpix``` refers the angstrom per pixel, ```-o``` then specifies an output directory (which is dummy).
 
-This command will create a new folder ```subtomos``` under the directory which contains ```10499_22k_box210_angpix1.7.star```.
+This command will create a new folder ```subtomos``` under the directory that you issue this command, which is ```10499_22k_box210_angpix1.7.star``` in this case.
 The starfile containing metadata for all subtomos will be stored in the ```subtomos/subtomos.star```. Each subtomogram will also has its own starfile ```xxxx_subtomo.star``` and ```xxxx_ctf.star```, which contain the tilt angles and the ctf data for each tilt of the subtomogram, respectively.
 
 The subtomograms can then be reconstructed by running the ```reconstruct_subtomo.py``` script in the repositary of OPUS-TOMO. This script will use the relion_reconstruct command from ```relion/3.0.8``` to reconstruct subtomogram!
