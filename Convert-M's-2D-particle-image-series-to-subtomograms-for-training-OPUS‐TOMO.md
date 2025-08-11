@@ -10,9 +10,10 @@ If you have other settings, you can open an issue and we will try to work it out
 The input image tilt series can be converted to formats for OPUS-TOMO simply by running
 
 ```
-python -m cryodrgn.commands.prepare_subtomos 10499_22k_box210_angpix1.7.star --datadir /work/jpma/luo/tomo/10499/ --angpix 1.7 -o opus/
+python -m cryodrgn.commands.prepare_subtomos 10499_22k_box210_angpix1.7.star --datadir /work/jpma/luo/tomo/10499/ --angpix 1.7 -o opus/ \
+--tilt-step 3 --tilt-range 60
 ```
-The ```--datadir``` refers the directory storing the image tilt series dataset, while ```--angpix``` refers the angstrom per pixel, ```-o``` then specifies an output directory (which is dummy).
+The ```--datadir``` refers the directory storing the image tilt series dataset, while ```--angpix``` refers the angstrom per pixel, ```-o``` then specifies an output directory (which is dummy), and ```--tilt-step 3 --tilt-range 60``` specify the step and range of tilt angles. With ```--tilt-step 3 --tilt-range 60```, the command will write defocus for (60*2)/3+1, i.e., 41 tilts into ctf starfile. If the number of tilts for a subtomogram is less than 41, the scale parameters for the tilts without defocus values will be set to zero.
 
 This command will create a new folder ```subtomos``` under the directory that you issue this command, which is ```10499_22k_box210_angpix1.7.star``` in this case.
 The starfile containing metadata for all subtomos will be stored in the ```subtomos/subtomos.star```. Each subtomogram will also has its own starfile ```xxxx_subtomo.star``` and ```xxxx_ctf.star```, which contain the tilt angles and the ctf data for each tilt of the subtomogram, respectively.
