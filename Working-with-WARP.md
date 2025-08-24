@@ -289,7 +289,7 @@ if origins[0] in df.columns:
     df.drop(origins, axis=1, inplace=True)
 else:
     df[origins_new] = 0.
-df['rlnRandomSubset'] = (df.index//2) % 2 + 1
+df['rlnRandomSubset'] = (df.index) % 2 + 1
 print(f'write out {len(df)} particles to {file_name[:-5]}30')
 starfile.write(df, file_name[:-5]+'30.star')
 sys.exit(0)
