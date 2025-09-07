@@ -282,5 +282,5 @@ OPUS-TOMO can be trained using newly reconstructed subtomograms, and uncovering 
 
 The expected filtering result is shown below:
 
-<img width="602" height="424" alt="image" src="https://github.com/user-attachments/assets/c3854a01-433b-4f61-82e3-360223d8d253" />
+<img width="668" height="527" alt="image" src="https://github.com/user-attachments/assets/55043a76-fb8a-4197-977c-ffcbf5fc81b7" />
 
