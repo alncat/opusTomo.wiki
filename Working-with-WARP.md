@@ -56,27 +56,12 @@ rm tmp
 ```
 
 In addition, to make the starfile be compatible with WARP, you should change the ```rlnMicrographName``` field in starfile to WARP/M's convention! WARP/M names tilt series as ```{micrograph_name}.tomostar```. For example, for a given tilt series,``` TS_026```, WARP/M will name it as ```TS_026.tomostar```. Replace all ```rlnMicrographName``` fields to this convention!
-This can be done easily by using the following script:
+This can be done by using the command in opustomo,
 ```
-import starfile
-import pandas as pd
-import numpy as np
-import os
-import sys
+dsdsh convert_pytom TS_026_down.star TS_026
+```
 
-file_name = sys.argv[1]
-df = starfile.read(file_name + '.star')
-mic = sys.argv[2]
-df = df[df['rlnMicrographName'].str.contains(mic)]
-#change micrograph name
-df['rlnMicrographName'] = f"{mic}.tomostar"
-coords = ['rlnCoordinateX', 'rlnCoordinateY', 'rlnCoordinateZ']
-starfile.write(df[['rlnMicrographName', 'rlnCoordinateX', 'rlnCoordinateY', 'rlnCoordinateZ',
-                   'rlnAngleRot', 'rlnAngleTilt', 'rlnAnglePsi',
-                   ]], mic+'_norm.star')
-sys.exit(0)
-```
-Since the above script only changes the micrograph name for one tilt series, to change them for all micrographs, store the script as ```rename_mic.py```, you can then use a shell script in the warp_tiltseries directory to process the tilt series one by one,
+Since the above command only changes the micrograph name for one tilt series, to change them for all micrographs, you can then use a shell script in the warp_tiltseries directory to process the tilt series one by one,
 ```
 for dir in *.xml; do
     if [ -f "$dir"  ]; then
@@ -84,7 +69,7 @@ for dir in *.xml; do
         echo $base
         cd ../26s
         sh con.sh $base 26s
-        python rename_mic.py $base_down $base
+        dsdsh convert_pytom $base_down $base
         cd -
     fi
 done
@@ -242,62 +227,31 @@ To get the subtomograms in each cluster, you can extract the STAR file for each 
 dsdsh parse_pose matching26s.star 128 3.37 . 39 20
 ```
 You can then find the starfile for each cluster in ```analyze.29/kmeans20``` with the name ```pre*.star```. Normally, we join classes with similar densities to form a bigger cluster.
-The classes can be joined using my ```union_star.py``` and exported to other software such as pyTOM and WARP/M for further refinements!
-```
-import starfile
-import pandas as pd
-import numpy as np
-import os
-import sys
-#from io import StringIO
+The classes can be joined using a command in opus-tomo and exported to other software such as pyTOM and WARP/M for further refinements!
 
-file_name = sys.argv[1]
-df = starfile.read(file_name)
-file_name1 = sys.argv[2]
-df1 = starfile.read(file_name1)
-print("length of these two starfiles: ", len(df), len(df1))
-df = pd.concat([df, df1])
-file_name = sys.argv[3]
-starfile.write(df, file_name + '.star')
-sys.exit(0)
-```
 For example, you can use
 ```
-python ../union.py analyze.29/kmeans20/pre2.star analyze.29/kmeans20/pre3.star union
+dsdsh combine_star analyze.29/kmeans20/pre2.star analyze.29/kmeans20/pre3.star union.star
 ```
-to combine class 2 and class 3 and get a ```union.star```
+to combine class 2 and class 3 and get a ```union.star```. Combing other classes into ```union.star``` using
+```
+dsdsh combine_star union.star analyze.29/kmeans20/pre4.star union.star
+```
 
 # High resolution refinement in WARP/M
 With the subtomograms belong to target specie are identified, you can start refining them using M!
 You can directly import the starfile of selected cluster into M for further refinement, i.e., using ```create_species``` in M!
 Before importing the cluster, you should split the starfile into two halves, and reconstruct the maps for them.
-```
-import starfile
-import pandas as pd
-import numpy as np
-import os
-import sys
-#from io import StringIO
 
-file_name = sys.argv[1]
-df = starfile.read(file_name)
-origins = ['rlnOriginXAngst', 'rlnOriginYAngst', 'rlnOriginZAngst']
-origins_new = ['rlnOriginX', 'rlnOriginY', 'rlnOriginZ']
-angpix = 3.92
-if origins[0] in df.columns:
-    df[origins_new] = df[origins]/angpix
-    df.drop(origins, axis=1, inplace=True)
-else:
-    df[origins_new] = 0.
-df['rlnRandomSubset'] = (df.index) % 2 + 1
-print(f'write out {len(df)} particles to {file_name[:-5]}30')
-starfile.write(df, file_name[:-5]+'30.star')
-sys.exit(0)
+You can perform the conversion using
 ```
-the above script can achieve this. Then reconstruct the map for each subset ```1 or 2``` using the command inside the ```warp_tiltseries``` folder,
+dsdsh convert_star union.star 1.96
 ```
-mpirun -np 24 /work/jpma/luo/ssri/relion/build/bin/relion_reconstruct_mpi --i ../optomo/z26s/union.star --o maps/atp.mrc --ctf --skip_gridding --3d_rot --subset 1
+where the last argument is the angstrom per pixel value of the tilt series. Then reconstructing the map for each subset ```1 or 2``` using the command inside the ```warp_tiltseries``` folder,
 ```
+mpirun -np 24 /work/jpma/luo/ssri/relion/build/bin/relion_reconstruct_mpi --i ../optomo/z26s/union.star --o maps/atp1.mrc --ctf --skip_gridding --3d_rot --subset 1
+```
+Using the command below to create a specie in M,
 ```
 ~/test/warp/Release/linux-x64/MTools create_species --population m/riboori.population --name atpc2 --diameter 320 --sym C2 --temporal_samples 1 --half1 warp_tiltseries/maps/atp1.mrc --half2 warp_tiltseries/maps/atp2.mrc --mask warp_tiltseries/maps/atpmask.mrc --particles_relion optomo/z26s/union.star --angpix_resample 1.96 --lowpass 15
 ```
@@ -307,43 +261,12 @@ Normally, we can use the following command to perform pose and ctf refinement,
 nohup ~/test/warp/Release/linux-x64/publish/MCore --population m/riboori.population --refine_imagewarp 4x4 --refine_particles --ctf_defocus --perdevice_refine 1 >logr 2> err&
 ```
 After obtaining a high-resolution consensus reconstruction, you can reimport the ```xx_particles.star``` from M into WARP (containing the refined poses!), which is in the species folder. 
-The following script can convert a starfile in WARP/M's format to relion's format.
+You can convert the starfile in WARP/M's format to relion's format before reimporting.
 ```
-import starfile
-import pandas as pd
-import numpy as np
-import os
-factor = 0.125 #0.25
-import sys
-#from io import StringIO
-
-file_name = sys.argv[1]
-
-df = starfile.read(file_name + '.star')
-
-df['rlnRandomSubset'] = df['wrpRandomSubset']
-#print(df, mic, n_mic)
-df['rlnMicrographName'] = df['wrpSourceName']#f"{n_mic}.tomostar"
-angpix = 1.96
-df['rlnPixelSize'] = angpix
-df['rlnVoltage'] = 300
-df['rlnSphericalAberration'] = 2.7
-df['rlnDetectorPixelSize'] = angpix
-df['rlnMagnification'] = 10000
-coords = ['_wrpCoordinateX1', '_wrpCoordinateY1', '_wrpCoordinateZ1']
-df['rlnCoordinateX'] = df['wrpCoordinateX1']/angpix
-df['rlnCoordinateY'] = df['wrpCoordinateY1']/angpix
-df['rlnCoordinateZ'] = df['wrpCoordinateZ1']/angpix
-df['rlnAngleRot'] = df['wrpAngleRot1']
-df['rlnAngleTilt'] = df['wrpAngleTilt1']
-df['rlnAnglePsi'] = df['wrpAnglePsi1']
-
-out_attrs = ['rlnMicrographName', 'rlnRandomSubset', 'rlnCoordinateX', 'rlnCoordinateY', 'rlnCoordinateZ',
-                   'rlnAngleRot', 'rlnAngleTilt', 'rlnAnglePsi', 'rlnPixelSize', 'rlnVoltage', 'rlnDetectorPixelSize', 'rlnMagnification']
-starfile.write(df[out_attrs], file_name + '_relion.star')
-sys.exit(0)
+dsdsh convert_warp atp_particles.star 1.96
 ```
-You should set the correct value for ```angpix``` in the above script since the starfile from WARP/M uses coordinate in absolute unix, angpix.
+You should set the correct value for ```angpix``` (last argument) in the above script since the starfile from WARP/M uses coordinate in absolute unix, angpix.
+
 After conversion, you can then directly import the ```***_relion.star``` file in the species folder into WARP to reconstruct subtomograms. 
 For example, suppose the specie is in ```m/species/26s_b8555e5d```, the following command can export subtomograms,
 ```
@@ -351,9 +274,10 @@ For example, suppose the specie is in ```m/species/26s_b8555e5d```, the followin
 --output_star warp_tiltseries/matching_26sr.star --output_angpix 2.72 --box 160 --diameter 360 --relative_output_paths \
 --3d --coords_angpix 1.96 --output_ctf_csv --dont_correct_ctf_3d
 ```
+
 The output star is located in ```warp_tiltseries/matching_26sr.star```.
 
-You can then redo the whole process with refined subtomograms to analyze the structural heterogeneity of the refined specie.
+You can then redo the whole process with refined subtomograms to analyze the structural heterogeneity of the refined specie. In this case, you can create a mask using the subtomogram average to focus on densities around the subtomogram averaging during structural heterogeneity analysis.
 OPUS-TOMO can be trained using newly reconstructed subtomograms, and uncovering structural dynamics of molecule of interest in high-resolution!
 
 The expected filtering result is shown below:
