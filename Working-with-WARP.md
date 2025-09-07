@@ -67,7 +67,7 @@ dsdsh combine_star #combine two starfiles
 
 This can be done by using the command in opustomo,
 ```
-dsdsh convert_pytom TS_026_down.star TS_026
+dsdsh convert_pytom TS_026_26s.star TS_026
 ```
 
 Since the above command only changes the micrograph name for one tilt series, to change them for all micrographs, you can then use a shell script in the warp_tiltseries directory to process the tilt series one by one,
@@ -78,14 +78,14 @@ for dir in *.xml; do
         echo $base
         cd ../26s
         sh con.sh $base 26s
-        dsdsh convert_pytom $base_down $base
+        dsdsh convert_pytom $base_26s $base
         cd -
     fi
 done
 ```
 Since the information for tilt series are stored as ```$mic.xml``` in WARP, the above script loops through the xml files for all tilt series in the ```warp_tiltseries``` directory, and processes all the template matching results which are stored in ```../26s``` with name ```$base_down.star```.
 
-When the template matching results for each tilt series are converted into WARP-compatible format and stored as ```$base_norm.star```, you are ready to export subtomograms!
+When the template matching results for each tilt series are converted into WARP-compatible format and stored as ```$base_26s.star```, you are ready to export subtomograms!
 
 Currently, ***OPUS-TOMO only supports mrc file in 32bit***, so you should set ```export WARP_FORCE_MRC_FLOAT32=1``` before using WARP.
 In addition, you should set the ```LD_LIBRARY_PATH``` to include the path of modified WARP.
