@@ -56,6 +56,15 @@ rm tmp
 ```
 
 In addition, to make the starfile be compatible with WARP, you should change the ```rlnMicrographName``` field in starfile to WARP/M's convention! WARP/M names tilt series as ```{micrograph_name}.tomostar```. For example, for a given tilt series,``` TS_026```, WARP/M will name it as ```TS_026.tomostar```. Replace all ```rlnMicrographName``` fields to this convention!
+
+OPUS-TOMO includes a set of commands for converting and manipulating starfiles,
+```
+dsdsh convert_pytom #convert pytom starfile with template matching result to warp's format
+dsdsh convert_warp #convert warp/m refined particle starfile to relion's format
+dsdsh convert_star #split star and convert *Angst fields to pixels
+dsdsh combine_star #combine two starfiles
+```
+
 This can be done by using the command in opustomo,
 ```
 dsdsh convert_pytom TS_026_down.star TS_026
