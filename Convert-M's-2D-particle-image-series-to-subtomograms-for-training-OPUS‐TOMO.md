@@ -1,4 +1,4 @@
-This tutorial show you how to convert desktop M's 2D particle image series to subtomograms for training OPUS-TOMO!
+This tutorial show you how to convert ***desktop M***'s 2D particle image series to subtomograms for training OPUS-TOMO!
 
 The dataset used in this tutorial is the high resolution subtomogram averaging (STA) result from EMPIAR 11843 https://www.ebi.ac.uk/empiar/EMPIAR-11843/ . You can download the second dataset (Image tilt-series subtomograms of ribosomes extracted from EMPIAR-10499 at intramolecular scale, medium box, small pixel) from the server. You should also download the starfile for this dataset from https://ftp.ebi.ac.uk/empiar/world_availability/11843/data/starfiles/, which is named as 10499_22k_box210_angpix1.7.star .
 
