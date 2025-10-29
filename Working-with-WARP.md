@@ -293,8 +293,5 @@ The expected filtering result is shown below:
 
 <img width="555" height="636" alt="image" src="https://github.com/user-attachments/assets/883a6466-93c6-436a-889e-0cdad8b86965" />
 
-The histograms shows that OPUS-TOMO can retrieve subtomograms from Template Matching result that overlap with the ground-truth results from DeePiCt.
-TM Overlapping With DeePiCt refers to the number of subtomograms from Template Mathching that overlap with DeePiCt's result, and OPUS-TOMO
-refers to the number of subtomograms in classes 12-17 that overlaps with DeePiCt's result. TM Overlapping Ratio refers to the ratio of subtomograms that overlaps with 
-DeePiCt's result in each tilt series, and OPUS-TOMO refers to the ratio of subtomograms in classes 12-17 that overlaps with DeePiCt's result in each tilt series. It is worth noting that OPUS-TOMO is trained by using the subtomograms with their 
-orientation determined by template matching in pyTOM directly without any other processing. The template matching results for this case are in the folder https://drive.google.com/drive/folders/1xR_zD_nF9Hvw9S3nsjxxPR2DQmod3Fmu?usp=drive_link .
+The histograms shows that OPUS-TOMO can retrieve subtomograms from Template Matching result that overlap with the ground-truth results from DeePiCt. OPUS-TOMO overlapping with DeePict
+refers to the number of subtomograms in classes 12-17 that overlaps with DeePiCt's result, similarly for tomoDRGN. OPUS-TOMO overlapping ratio refers to the ratio of subtomograms in classes 12-17 that overlaps with DeePiCt's result in each tilt series, similary for tomoDRGN. The template matching results for this case are in the folder https://drive.google.com/drive/folders/1xR_zD_nF9Hvw9S3nsjxxPR2DQmod3Fmu?usp=drive_link .
