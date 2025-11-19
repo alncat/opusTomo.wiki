@@ -18,7 +18,11 @@ The ```--datadir``` refers the directory storing the image tilt series dataset, 
 This command will create a new folder ```subtomos``` under the directory that you issue this command, which is ```10499_22k_box210_angpix1.7.star``` in this case.
 The starfile containing metadata for all subtomos will be stored in the ```subtomos/subtomos.star```. Each subtomogram will also has its own starfile ```xxxx_subtomo.star``` and ```xxxx_ctf.star```, which contain the tilt angles and the ctf data for each tilt of the subtomogram, respectively.
 
-The subtomograms can then be reconstructed by running the ```reconstruct_subtomo.py``` script in the repositary of OPUS-TOMO. This script will use the relion_reconstruct command from ```relion/3.0.8``` to reconstruct subtomogram!
+The subtomograms can then be reconstructed by running the ```reconstruct_subtomo.py``` script in the repositary of OPUS-TOMO ( https://github.com/alncat/opusTomo/blob/main/reconstruct_subtomo.py). This script will use the relion_reconstruct command from ```RELION/3.0.8``` to reconstruct subtomogram, make sure the command is accessible.
+```
+python /path/to/reconstruct_subtomo.py
+```
+Make sure that this command is executed in the parent folder of ```subtomos```, and the image series in ```xxxx_subtomo.star``` is accessible according to the path in the starfile from your execution folder (if it is a relative path).
 
 After the subtomograms are reconstructed, you can prepare the pose pickle file by
 ```
