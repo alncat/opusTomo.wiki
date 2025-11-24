@@ -30,7 +30,7 @@ After compilation is completed, you can check your horovod installation by
 horovodrun -cb
 ```
 The expected output is
-
+```
 Horovod v0.24.3:
 
 Available Frameworks:
@@ -48,7 +48,7 @@ Available Tensor Operations:
     [ ] CCL
     [X] MPI
     [ ] Gloo
-
+```
 If you are using pytorch 2.6.0, you should modify the file ```horovod/torch/CMakeLists.txt```
 ```
  # Create library
