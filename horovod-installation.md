@@ -24,7 +24,7 @@ After all dependencies are installed, you can start compiling horovod by
 ```
 HOROVOD_NCCL_LINK=SHARED HOROVOD_HOROVOD_BUILD_CUDA_CC_LIST=70 HOROVOD_CUDA_HOME=/work/home/nifengyun/.conda/envs/opuset/ HOROVOD_NCCL_INCLUDE=/work/home/nifengyun/.conda/envs/opuset/include HOROVOD_NCCL_LIB=/work/home/nifengyun/.conda/envs/opuset/lib/ HOROVOD_GPU_OPERATIONS=NCCL HOROVOD_WITH_PYTORCH=1 HOROVOD_WITHOUT_TENSORFLOW=1 HOROVOD_WITHOUT_GLOO=1 python setup.py install
 ```
-The above command will compile and install Horovod.
+Rember to replace the path of the above command according to your environment. This command will compile and install Horovod.
 After compilation is completed, you can check your horovod installation by
 ```
 horovodrun -cb
