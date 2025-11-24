@@ -1,6 +1,6 @@
 ## Enabling Distributed Data Parallel (DDP) with Horovod
 
-Here's how to enable Distributed Data Parallel (DDP) with Horovod, a popular framework for distributed deep learning:
+Here's how to enable Distributed Data Parallel (DDP) with Horovod for OPUS-ET, a popular framework for distributed deep learning:
 First of all, you can clone horovod from https://github.com/horovod/horovod.
 After cloning, switch to the horovod directory and activate the OPUS-ET environment,
 ```conda activate opuset```
@@ -15,7 +15,7 @@ conda install nvidia/label/cuda-12.4.0::cuda-toolkit
 conda install -c conda-forge nccl
 ```
 will install the ```cuda-toolkit``` and ```nccl``` into your environment. You should install cuda-toolkit according to the cuda version
-of your opus-ET evironment.
+of your OPUS-ET evironment.
 Next, you should have ```cmake 3.26.4``` and ```gcc 12.4.0``` for compiling horovod. On a cluster,
 you can load them via ```module load cmake``` and ```module load gcc```.
 
@@ -49,6 +49,8 @@ Available Tensor Operations:
     [X] MPI
     [ ] Gloo
 ```
+Then you are have Horovod installed and can start using DDP for training OPUS-ET.
+
 If you are using pytorch 2.6.0, you should modify the file ```horovod/torch/CMakeLists.txt```
 ```
  # Create library
