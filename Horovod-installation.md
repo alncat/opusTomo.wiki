@@ -16,7 +16,7 @@ conda install -c conda-forge nccl
 ```
 will install the ```cuda-toolkit``` and ```nccl``` into your environment. You should install cuda-toolkit according to the cuda version
 of your OPUS-ET evironment.
-Next, you should have ```cmake 3.26.4``` and ```gcc 12.4.0``` for compiling horovod. On a cluster,
+Next, you should have ```cmake 3.26.4``` and ```gcc >= 8``` for compiling horovod. On a cluster,
 you can load them via ```module load cmake``` and ```module load gcc```.
 
 **Compilatition:**
@@ -24,7 +24,7 @@ After all dependencies are installed, you can start compiling horovod by
 ```
 HOROVOD_NCCL_LINK=SHARED HOROVOD_HOROVOD_BUILD_CUDA_CC_LIST=70 HOROVOD_CUDA_HOME=/work/home/nifengyun/.conda/envs/opuset/ HOROVOD_NCCL_INCLUDE=/work/home/nifengyun/.conda/envs/opuset/include HOROVOD_NCCL_LIB=/work/home/nifengyun/.conda/envs/opuset/lib/ HOROVOD_GPU_OPERATIONS=NCCL HOROVOD_WITH_PYTORCH=1 HOROVOD_WITHOUT_TENSORFLOW=1 HOROVOD_WITHOUT_GLOO=1 python setup.py install
 ```
-Rember to replace the path of the above command according to your environment. This command will compile and install Horovod.
+Rember to change HOROVOD_HOROVOD_BUILD_CUDA_CC_LIST=70 according to your gpu, and replace the path of the above command according to your environment. This command will compile and install Horovod.
 After compilation is completed, you can check your horovod installation by
 ```
 horovodrun -cb
