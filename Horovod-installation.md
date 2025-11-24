@@ -16,7 +16,7 @@ conda install -c conda-forge nccl
 ```
 will install the ```cuda-toolkit``` and ```nccl``` into your environment. You should install cuda-toolkit according to the cuda version
 of your OPUS-ET evironment.
-Next, you should have ```cmake 3.26.4``` and ```gcc >= 8``` for compiling horovod. On a cluster,
+Next, you should have ```cmake 3.26.4``` and ```gcc >= 8``` for compiling horovod. For pytorch 2.6.0, we recommend using ```gcc 12```. On a cluster,
 you can load them via ```module load cmake``` and ```module load gcc```.
 
 **Compilatition:**
