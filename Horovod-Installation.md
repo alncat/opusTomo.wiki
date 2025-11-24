@@ -11,7 +11,7 @@ Our goal is building a Horovod with openmpi and nccl for pytoch. You should have
 The recommended version of openmpi is openmpi/4.0.2. You can normaly load them by ```module load openmpi``` on a cluster.
 Other dependencies include, cudatoolkit and nccl, which can be installed via ```conda```. For example,
 ```
-conda install nvidia/label/cuda-12.4.0::cuda-toolkit
+conda install nvidia/label/cuda-11.3.1::cuda-toolkit
 conda install -c conda-forge nccl
 ```
 will install the ```cuda-toolkit``` and ```nccl``` into your environment. You should install cuda-toolkit according to the cuda version
