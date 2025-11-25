@@ -127,9 +127,9 @@ for dir in *.xml; do
     fi
 done
 ```
-Since the information for tilt series are stored as ```$mic.xml``` in WARP, the above script loops through the xml files for all tilt series in the ```warp_tiltseries``` directory, and processes all the template matching results which are stored in ```../26s``` with name ```$base_down.star```.
+Since the information for tilt series are stored as ```$mic.xml``` in WARP, the above script loops through the xml files for all tilt series in the ```warp_tiltseries``` directory, and processes all the template matching results which are stored in ```../26s``` with name ```$base_26s.star```.
 
-When the template matching results for each tilt series are converted into WARP-compatible format and stored as ```$base_26s.star```, you are ready to export subtomograms!
+When the template matching results for each tilt series are converted into WARP-compatible format and stored as ```$base_norm.star``` with a ```_norm.star``` suffix, you are ready to export subtomograms!
 
 Currently, ***OPUS-ET only supports mrc file in 32bit***, so you should set ```export WARP_FORCE_MRC_FLOAT32=1``` before using WARP.
 In addition, you should set the ```LD_LIBRARY_PATH``` to include the path of modified WARP.
@@ -146,7 +146,7 @@ You can then export the template matching results using the following command
 --output_star warp_tiltseries/matching26s.star --output_angpix 3.37 --box 128 --diameter 440 --relative_output_paths \
 --3d --coords_angpix 3.37 --output_ctf_csv --dont_correct_ctf_3d 
 ```
-Replace the path ```~/test/warp/Release/linux-x64/WarpTools``` according to your installation path, and specify ```--input_directory```, ```--input_pattern``` and other settings according to your experimental settings.  
+Replace the path ```~/test/warp/Release/linux-x64/WarpTools``` according to your installation path, and specify ```--input_directory```, ```--input_pattern``` and other settings according to your experimental settings. In this command, we suppose the WARP compitable STAR file ending with ```_norm.star```, i.e., ```--input_pattern "*_norm.star" ```.
 
 **These two options, ```--output_ctf_csv --dont_correct_ctf_3d```, will tell warp to export ctf parameters as csv files, and subtomograms without ctf correction.**
 
