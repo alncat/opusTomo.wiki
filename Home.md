@@ -1,5 +1,5 @@
-Welcome to the opusTomo wiki!
-This site contains detailed tutorial for opusTOMO.
+Welcome to the OPUS-ET wiki!
+This site contains detailed tutorial for OPUS-ET.
 
 [Installing Horovod](horovod-installation)
 
