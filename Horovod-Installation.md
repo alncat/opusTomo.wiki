@@ -1,30 +1,34 @@
 ## Enabling Distributed Data Parallel (DDP) with Horovod
 
 Here's how to enable Distributed Data Parallel (DDP) with Horovod for OPUS-ET, a popular framework for distributed deep learning:
-First of all, you can clone horovod from https://github.com/horovod/horovod.
+First of all, you should clone horovod from https://github.com/horovod/horovod.
 After cloning, switch to the horovod directory and activate the OPUS-ET environment,
 ```conda activate opuset```
 
 **Install Dependencies:** 
 
-Our goal is building a Horovod with openmpi and nccl for pytoch. You should have those dependencies on your cluster.
+Our goal is building a Horovod with openmpi and nccl support for pytoch. You should have those dependencies installed on your cluster.
 The recommended version of openmpi is openmpi/4.0.2. You can normaly load them by ```module load openmpi``` on a cluster.
 Other dependencies include, cudatoolkit and nccl, which can be installed via ```conda```. For example,
 ```
 conda install nvidia/label/cuda-11.3.1::cuda-toolkit
-conda install -c conda-forge nccl
+conda install -c conda-forge nccl=2.8.4.1
 ```
-will install the ```cuda-toolkit``` and ```nccl``` into your environment. You should install cuda-toolkit according to the cuda version
-of your OPUS-ET evironment.
-Next, you should have ```cmake 3.26.4``` and ```gcc >= 8``` for compiling horovod. For pytorch 2.6.0, we recommend using ```gcc 12```. On a cluster,
+will install the ```cuda-toolkit``` and ```nccl``` into your environment. Here, we suppose the cuda version
+of your OPUS-ET evironment is 11.3.1 .
+Next, you should have ```cmake 3.26.4``` and ```gcc >= 8``` for compiling horovod. 
 you can load them via ```module load cmake``` and ```module load gcc```.
+
+For pytorch 2.6.0, we recommend using ```gcc 12```. On a cluster,
 
 **Compilatition:**
 After all dependencies are installed, you can start compiling horovod by
 ```
 HOROVOD_NCCL_LINK=SHARED HOROVOD_HOROVOD_BUILD_CUDA_CC_LIST=70 HOROVOD_CUDA_HOME=/work/home/nifengyun/.conda/envs/opuset/ HOROVOD_NCCL_INCLUDE=/work/home/nifengyun/.conda/envs/opuset/include HOROVOD_NCCL_LIB=/work/home/nifengyun/.conda/envs/opuset/lib/ HOROVOD_GPU_OPERATIONS=NCCL HOROVOD_WITH_PYTORCH=1 HOROVOD_WITHOUT_TENSORFLOW=1 HOROVOD_WITHOUT_GLOO=1 python setup.py install
 ```
-Rember to change HOROVOD_HOROVOD_BUILD_CUDA_CC_LIST=70 according to your gpu, and replace the paths in the above command according to the directory of your environment. This command will compile and install Horovod.
+Rember to change HOROVOD_HOROVOD_BUILD_CUDA_CC_LIST=70 according to your gpu, and replace the paths in the above command according to the directory of your environment. 
+
+This command will compile and install Horovod.
 After compilation is completed, you can check your horovod installation by
 ```
 horovodrun -cb
