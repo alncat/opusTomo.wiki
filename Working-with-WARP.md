@@ -303,6 +303,10 @@ You can then redo the whole process with refined subtomograms to analyze the str
 https://github.com/alncat/opusDSD/wiki/Multi%E2%80%90body-structural-disentanglement-in-OPUS%E2%80%90DSD2 .
 OPUS-ET can be trained on newly reconstructed subtomograms, and uncovering structural dynamics of molecule of interest in high-resolution!
 
+# Resolving Structural Heterogeniety Using M's Refinement Results
+
+## mask creation using subtomogram average
+
 
 The expected filtering result is shown below:
 
