@@ -286,11 +286,13 @@ For example, suppose the specie is in ```m/species/26s_b8555e5d```, the followin
 The output star is located in ```warp_tiltseries/matching_26sr.star```.
 
 You can then redo the whole process with refined subtomograms to analyze the structural heterogeneity of the refined specie. In this case, you can create a mask using the subtomogram average to focus on densities around the subtomogram averaging during structural heterogeneity analysis.
-OPUS-ET can be trained using newly reconstructed subtomograms, and uncovering structural dynamics of molecule of interest in high-resolution!
+OPUS-ET can be trained on newly reconstructed subtomograms, and uncovering structural dynamics of molecule of interest in high-resolution!
+You can even uncover multibody dynamics by creating mutlibody segmentation according to the tutorial in 
+https://github.com/alncat/opusDSD/wiki/Multi%E2%80%90body-structural-disentanglement-in-OPUS%E2%80%90DSD2 .
 
 The expected filtering result is shown below:
 
 <img width="555" height="636" alt="image" src="https://github.com/user-attachments/assets/883a6466-93c6-436a-889e-0cdad8b86965" />
 
 The histograms shows that OPUS-ET can retrieve subtomograms from Template Matching result that overlap with the ground-truth results from DeePiCt. OPUS-ET overlapping with DeePict
-refers to the number of subtomograms in classes 12-17 that overlaps with DeePiCt's result, similarly for tomoDRGN. OPUS-ET overlapping ratio refers to the ratio of subtomograms in classes 12-17 that overlaps with DeePiCt's result in each tilt series, similary for tomoDRGN. The template matching results for this case are in the folder https://drive.google.com/drive/folders/1xR_zD_nF9Hvw9S3nsjxxPR2DQmod3Fmu?usp=drive_link .
+refers to the number of subtomograms in classes 12-17 that overlaps with DeePiCt's result, similarly for tomoDRGN. OPUS-ET overlapping ratio refers to the ratio of subtomograms in classes 12-17 that overlaps with DeePiCt's result in each tilt series, similary for tomoDRGN. The template matching results for this case are in the folder https://zenodo.org/records/17627270 with name ```ribotm.star```
