@@ -6,7 +6,8 @@ By directly reading the subtomograms and corresponding STAR files produced by WA
 Our current training procedure requires input subtomograms without CTF correction and per-particle CTF parameters. To satisfy these requirements, we need to make a small modification to WARP so that it can export data in a format compatible with OPUS-ET.
 
 For convenience, you can use my fork of WARP, which already contains the necessary changes on the alncat branch:
-https://github.com/alncat/warp/tree/alncat￼
+https://github.com/alncat/warp/tree/alncat
+￼
 ```
 git clone https://github.com/alncat/warp.git
 cd warp
