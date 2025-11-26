@@ -389,9 +389,32 @@ relion_mask_create --i atp_mask.mrc --o mask.mrc --ini_threshold 0.01 --extend_i
 to create a mask. You should adjust the ```--ini_threshold 0.01 --extend_inimask 2 --width_soft_edge 8``` according to your maps.
 
 ## Prepare input files for training OPUS-ET with multibody dynamics
-To prepare input files for training OPUS-ET with multibody dynamics, you should first segment the subtomogram average into different rigid bodies.
+To prepare input files for training OPUS-ET with multibody dynamics, you should first segment the subtomogram average into different rigid bodies using ChimeraX.
+<img width="444.5" height="326" alt="image" src="https://github.com/user-attachments/assets/6c9016f0-6709-4c13-80a6-25a49c7699d1" />
 
-## result analysis
+Next, you can create masks for different rigid bodies.
+
+<img width="444.5" height="326" alt="image" src="https://github.com/user-attachments/assets/4cd8db58-b8bd-415c-9126-0cdde335f5e1" />
+
+Then, you can create a STAR file, named as ```2-bodies.star```, to define the relative movement between two bodies,
+```
+data_
+loop_
+_rlnBodyMaskName
+_rlnBodyRotateRelativeTo
+_rlnBodySigmaAngles
+_rlnBodySigmaOffset
+_rlnBodyReferenceName
+Masks/mask1h.mrc 2 10 2 Masks/lefth.mrc
+Masks/mask2h.mrc 1 10 2 Masks/righth.mrc
+```
+The input file for training OPUS-ET with multibody dynamics can then be prepared using,
+```
+dsdsh prepare_multi atp.star 180 2.72 2-bodies.star 2 --outmasks atp2bodies
+```
+The metadata file the rigid bodies are stored in ```atp2bodies.pkl```.
+
+## Result analysis
 
 The expected filtering result is shown below:
 
