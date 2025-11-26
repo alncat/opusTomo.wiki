@@ -390,6 +390,7 @@ to create a mask. You should adjust the ```--ini_threshold 0.01 --extend_inimask
 
 ## Prepare input files for training OPUS-ET with multibody dynamics
 To prepare input files for training OPUS-ET with multibody dynamics, you should first segment the subtomogram average into different rigid bodies using ChimeraX.
+
 <img width="444.5" height="326" alt="image" src="https://github.com/user-attachments/assets/6c9016f0-6709-4c13-80a6-25a49c7699d1" />
 
 Next, you can create masks for different rigid bodies.
