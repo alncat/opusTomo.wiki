@@ -44,7 +44,7 @@ m #directory for M refinement
 
 Namely, we will create an additional directory which is parallel with ```warp_tiltseries``` for template matching in pyTOM.
 
-After template matching on the reconstructed tomograms is complete, you should export the results from PyTOM's xml format to **STAR** format using PyTOM’s ```convert.py``` script.
+After template matching on the reconstructed tomograms is complete, you should export the results from PyTOM's xml format to **STAR** format using PyTOM’s ```convert.py``` script. The template matching results are stored in ```04_Particle_Picking/Picked_Particles/``` as xml files. 
 
 The detailed procedure is described in my template matching tutorial: (https://github.com/alncat/opusTomo/wiki/Filtering-Template-Matching-Results-from-PyTOM-and-Further-Refinement-in-WARP-M). 
 
@@ -112,7 +112,26 @@ The conversion of ```rlnMicrographName``` field can be done by using the command
 dsdsh convert_pytom TS_026_26s.star TS_026
 ```
 
-Once the blank line is removed and rlnMicrographName is adjusted, the STAR file will be compatible with both OPUS-ET and the WARP/M pipeline.
+Once the blank line is removed and rlnMicrographName is adjusted, the STAR file will be compatible with both OPUS-ET and the WARP/M pipeline. Normally, the STAR file looks like
+```
+data_
+
+loop_
+_rlnMicrographName #1
+_rlnCoordinateX #2
+_rlnCoordinateY #3
+_rlnCoordinateZ #4
+_rlnAngleRot #5
+_rlnAngleTilt #6
+_rlnAnglePsi #7
+01082023_BrnoKrios_Arctis_WebUI_Position_25.tomostar    1627.252321     939.133189      424.467314      -63.369910      94.017460       -8.125550
+01082023_BrnoKrios_Arctis_WebUI_Position_25.tomostar    864.293811      592.101179      304.000730      -147.392870     111.002900      147.730830
+01082023_BrnoKrios_Arctis_WebUI_Position_25.tomostar    1545.726168     986.516898      455.844987      83.060590       123.536660      -101.644050
+01082023_BrnoKrios_Arctis_WebUI_Position_25.tomostar    1172.570801     881.326418      382.463696      111.280770      46.353850       -28.428470
+01082023_BrnoKrios_Arctis_WebUI_Position_25.tomostar    1146.314847     1078.076296     416.170143      -139.265150     111.801520      156.320790
+01082023_BrnoKrios_Arctis_WebUI_Position_25.tomostar    855.026245      943.605196      352.550615      90.991840       140.735080      -99.038410
+01082023_BrnoKrios_Arctis_WebUI_Position_25.tomostar    1802.912497     1524.209408     568.803250      -12.531370      117.092410      -87.699330
+```
 
 Since the above command only changes the micrograph name for one tilt series, to change them for all micrographs, you can then use a shell script in the warp_tiltseries directory to process the tilt series one by one,
 ```
@@ -366,7 +385,7 @@ Lastly, using the command
 ```
 relion_mask_create --i atp_mask.mrc --o mask.mrc --ini_threshold 0.01 --extend_inimask 2 --width_soft_edge 8 --j 8
 ```
-to create a mask. You should adjust the ```--ini_threshold 0.01 --extend_inimask 4 --width_soft_edge 8``` according to your maps.
+to create a mask. You should adjust the ```--ini_threshold 0.01 --extend_inimask 2 --width_soft_edge 8``` according to your maps.
 
 ## Prepare input files for training OPUS-ET with multibody dynamics
 To prepare input files for training OPUS-ET with multibody dynamics, you should first segment the subtomogram average into different rigid bodies.
