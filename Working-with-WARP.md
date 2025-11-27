@@ -393,7 +393,10 @@ To prepare input files for training OPUS-ET with multibody dynamics, you should 
 
 <img width="444.5" height="326" alt="image" src="https://github.com/user-attachments/assets/6c9016f0-6709-4c13-80a6-25a49c7699d1" />
 
-Next, you can create masks for different rigid bodies.
+Next, you can create masks for different rigid bodies. In this step, we create masks without any smoothing using
+```
+relion_mask_create --i atp_mask.mrc --o mask.mrc --ini_threshold 0.02 --j 8
+```
 
 <img width="444.5" height="326" alt="image" src="https://github.com/user-attachments/assets/4cd8db58-b8bd-415c-9126-0cdde335f5e1" />
 
@@ -409,11 +412,18 @@ _rlnBodyReferenceName
 Masks/mask1h.mrc 2 10 2 Masks/lefth.mrc
 Masks/mask2h.mrc 1 10 2 Masks/righth.mrc
 ```
+The above configuration specifies that the left rigid body is moving in relative to the center of mass of the right rigid body, and 
+the right rigid body is moving in relative to the center of mass of the left rigid body. The parameters, ```rlnBodySigmaOffset``` and ```rlnBodySigmaOffset```, are not used by OPUS-ET. Hence, you can use default values.
+
 The input file for training OPUS-ET with multibody dynamics can then be prepared using,
 ```
 dsdsh prepare_multi atp.star 180 2.72 2-bodies.star 2 --outmasks atp2bodies
 ```
-The metadata file the rigid bodies are stored in ```atp2bodies.pkl```.
+The metadata file the rigid bodies are stored in ```atp2bodies.pkl```. The command for training OPUS-ET with rigid-body dynamics is:
+```
+dsd train_tomo matpfull_expanded.star --poses matpfull_expanded_pose_euler.pkl -n 50 -b 8 --zdim 12 --lr 3.5e-5 --num-gpus 4 --multigpu --beta-control 0.6 -o . -r ../zatpmulti5/atpmask.mrc --split deep_splt.pkl --lamb 0.3 --bfactor 10. --valfrac 0.1 --templateres 192 --tmp-prefix tmp --datadir /work/jpma/luo/tomo/visual_pro/metadata/warp_tiltseries/ --angpix 2.72 --downfrac 1. --plot --warp --tilt-range 69 --tilt-step 3 --estpose --ctfalpha 0.5 --ctfbeta 0.5 --masks ../atp2bodies.pkl
+```
+The argument ```--masks``` will enable rigid-body dynamics and tell OPUS-ET to load the definition of dynamics model from ```atp2bodies.pkl```.
 
 ## Result analysis
 
