@@ -170,10 +170,36 @@ Replace the path ```~/test/warp/Release/linux-x64/WarpTools``` according to your
 
 **These two options, ```--output_ctf_csv --dont_correct_ctf_3d```, will tell warp to export ctf parameters as csv files, and subtomograms without ctf correction.**
 
-The picked subtomograms and their corresponding CTF parameter files exported by WARP are then in
-the folder ```warp_tiltseries/subtomo```. 
-Meanwhile, the WARP will also output a **starfile** containing the coordinates and paths of subtomograms, the paths of their CTFs, and their orientations. The above command 
-will generate such a starfile named ```matching26s.star``` in ```warp_tiltseries``` folder.
+The picked subtomograms and their corresponding CTF parameter files exported by WARP are stored in the warp_tiltseries/subtomo directory. At the same time, WARP also writes out a STAR file that contains the subtomogram coordinates and paths, the paths to their CTF files, and their orientations, e.g.,
+```
+data_
+
+loop_
+_rlnCoordinateX #1
+_rlnCoordinateY #2
+_rlnCoordinateZ #3
+_rlnAngleRot #4
+_rlnAngleTilt #5
+_rlnAnglePsi #6
+_rlnMicrographName #7
+_rlnMagnification #8
+_rlnDetectorPixelSize #9
+_rlnCtfMaxResolution #10
+_rlnImageName #11
+_rlnCtfImage #12
+_rlnPixelSize #13
+_rlnVoltage #14
+_rlnSphericalAberration #15
+  3024.000  2612.000  1124.000  -116.6158  115.0384   176.6427  TS_026.tomostar  10000.0  3.37000  7.0  subtomo/TS_026/TS_026_0000000_3.37A.mrc  subtomo/TS_026/TS_026_0000000_ctf_3.37A.mrc  3.37000  300.000  2.700
+  2424.000  2760.000   744.000     0.1958   94.1993   -77.6708  TS_026.tomostar  10000.0  3.37000  7.0  subtomo/TS_026/TS_026_0000001_3.37A.mrc  subtomo/TS_026/TS_026_0000001_ctf_3.37A.mrc  3.37000  300.000  2.700
+  1076.000   452.000  1292.000  -147.3977  136.6419    -6.4474  TS_026.tomostar  10000.0  3.37000  7.0  subtomo/TS_026/TS_026_0000002_3.37A.mrc  subtomo/TS_026/TS_026_0000002_ctf_3.37A.mrc  3.37000  300.000  2.700
+   312.000  3296.000   960.000     2.6629   87.6358    77.3122  TS_026.tomostar  10000.0  3.37000  7.0  subtomo/TS_026/TS_026_0000003_3.37A.mrc  subtomo/TS_026/TS_026_0000003_ctf_3.37A.mrc  3.37000  300.000  2.700
+   380.000  1176.000   916.000   148.8487   90.8356   -50.9992  TS_026.tomostar  10000.0  3.37000  7.0  subtomo/TS_026/TS_026_0000004_3.37A.mrc  subtomo/TS_026/TS_026_0000004_ctf_3.37A.mrc  3.37000  300.000  2.700
+  2716.000  1440.000  1180.000   173.0026  104.7157   -85.6754  TS_026.tomostar  10000.0  3.37000  7.0  subtomo/TS_026/TS_026_0000005_3.37A.mrc  subtomo/TS_026/TS_026_0000005_ctf_3.37A.mrc  3.37000  300.000  2.700
+``` 
+
+The command above will generate a STAR file named ```matching26s.star``` in the ```warp_tiltseries``` directory.
+
 Here, we compare the CTF and subtomogram reconstructed by WARP with and without ```--dont_correct_ctf_3d```.
 
 CTF with ```--dont_correct_ctf_3d``` show fluctuations like conventional 2D CTF
@@ -192,23 +218,28 @@ Subtomogram without ```--dont_correct_ctf_3d``` equals to ```img*CTF/|CTFunweigh
 
 <img width="180" height="181" alt="image" src="https://github.com/user-attachments/assets/af8990d1-fd97-4a2d-a75c-854f062c01fd" />
 
-You then have all the required input files for training OPUS-ET. 
+At this step, you have all the required input files for training OPUS-ET in the ```warp_tiltseries``` folder: 
 
 ```
 matching26s.star #starfile with information for all subtomograms
-subtomo/ #folder storing subtomgrams and per-particle 3DCTF parameters
+subtomo/ #folder storing subtomgrams and per-particle 3DCTF parameters stored in mrc and csv
+    TS_026
+        TS_026_0000000_3.37A.mrc
+        TS_026_0000000_ctf_3.37A.csv
+        TS_026_0000000_ctf_3.37A.mrc
+        TS_026_0000001_3.37A.mrc
+        TS_026_0000001_ctf_3.37A.csv
 ```
-## Subtomogram Averaging in pyTOM/Relion (Optional)
-This step is not necessary, you can skip this step!
-Before filtering template matching result, you can perform subtomogram averaging in pyTOM. This further determines the 
-local rotation and translation of subtomogram w.r.t a template. Nevertheless, the OPUS-ET framework is robust enough to the pose errors, 
-and you can just work on the TM results directly. 
 
-If you want to perform STA in pyTOM, you needs to convert the ```matching26s.star``` file to xml format using
+## Subtomogram Averaging in pyTOM/Relion (Optional)
+This step is optional and can be safely skipped.
+Before filtering the template matching results, you may perform subtomogram averaging in PyTOM to further refine the local rotations and translations of subtomograms with respect to the template. However, the OPUS-ET framework is sufficiently robust to pose inaccuracies, so you can also work directly with the raw template matching (TM) results without this additional averaging step.
+
+If you want to perform STA in PyTOM, you first need to convert the matching26s.star file to XML format:
 ```
 convert.py -f matching26s.star -o xml
 ```
-Then you can perform STA using the xml file, and a spherical mask enclosing the molecule by
+This will generate an XML particle list that PyTOM can use for subtomogram averaging. You can then perform STA in PyTOM using this XML file together with a spherical mask that encloses the molecule of interest, using the command
 ```
 mpiexec -n 21 GLocalJob.py --particleList matching26s.xml --mask ../26s/mask_ref.mrc --numberIterations 1 --pixelSize 3.37 --particleDiameter 480 --binning 1 --destination Refine3D/26stm/ --angleShells 3 --angleIncrement 3.00 --jobName Refine3D/26stm/glocal_input_params_align.xml --reference ../26s/ref26s.mrc --gpuID 0,1,2,3
 ```
@@ -227,24 +258,27 @@ where ```--solvent_mask``` specifies a mask enclosing the template, which can be
 
 # Prepare Input Files
 
-There is only one step for preparing input files! We only need to convert the pose parameters in the starfile generated by WARP to pickle format. The conversion can be performed by
+There is only **one step** required to prepare the input files for OPUS-ET. You only need to convert the pose parameters in the STAR file generated by WARP into a pickle file. This can be done with:
 ```
 dsdsh prepare matching26s.star 3.37 128
 ```
-The arguments following ```dsd prepare``` are the filename of starfile, pixel size in angstrom, and the size of subtomogram (128x128x128 in this case), respectively.
-The above command will generate a new file ```matching26s_pose_euler.pkl```, which stores the pose parameters of subtomograms.
+Here, the arguments after dsdsh prepare are, respectively:
+1. the STAR filename (matching26s.star),
+2. the pixel size in Ångström (3.37),
+3. the subtomogram box size (128, for 128×128×128 volumes in this example).
 
-Next, we need to create a mask for training (similar to mask creation in WARP/M, but we will create a softer mask). Normally, we 
-create a spherical mask using pyTOM. 
+This command will produce a file named ```matching26s_pose_euler.pkl```, which stores the pose parameters of all subtomograms.
+
+Next, we need to create a mask for training (conceptually similar to mask creation in WARP/M, but here we typically use a softer mask). In most cases, a simple spherical mask generated with PyTOM is sufficient:
 ```
 create_mask.py -o mask.mrc -b 128 -r 46 -s 2
 ```
-More complex mask can be created from STA result using ```relion_mask_create```.
-For example, after choosing a suitable contour level which can enclose molecule of interest, using the command
+where ```-o``` specifies the name of mask, ```-b``` specifies the size of mask, ```-r``` specifies the radius of sphere, and ```-s``` specifies the deviation of sphere.
+For more complex cases, you can create a mask directly from an STA average using relion_mask_create. After selecting a suitable contour level that encloses the molecule of interest, you can run, for example:
 ```
 relion_mask_create --i average-FinalFiltered_24.96.mrc --o mask.mrc --ini_threshold 3.64 --extend_inimask 2 --width_soft_edge 6 --lowpass 30
 ```
-to create a soft mask. For filtering template matching result, we recommend using a spherical mask.
+This produces a soft-edged mask based on the STA map. However, for the purpose of filtering template matching results, a simple spherical mask is usually sufficient and often preferred.
 
 # Train OPUS-ET
 With all these files ready, we can start training OPUS-ET!
