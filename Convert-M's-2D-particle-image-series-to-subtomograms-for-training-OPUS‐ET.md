@@ -56,7 +56,7 @@ With horovod installed, you can also train OPUS-ET using ```train_tomo_hvd```.
 ```
 dsd train_tomo ../subtomos.star --poses ../subtomos_pose_euler.pkl -n 50 -b 8 --zdim 8 --lr 5e-5 --num-gpus 4 --multigpu --beta-control 1.5 -o . -r ../mask.mrc --split ribo_split.pkl --lamb 1. --bfactor 3.5 --valfrac 0.0 --templateres 176 --datadir /work/jpma/luo/tomo/10499/drgn/subtomos96/subtomos/ --angpix 3.7 --downfrac 1. --estpose --ctfalpha 0 --ctfbeta 1 --plot
 ```
-Note that we set valfrac to 0 since this is a small dataset with only 2990 subtomograms and we are using a 4 gpu cluster here.
+Note that we set valfrac to 0 since this is a small dataset with only 2990 subtomograms, and we are using a 4 gpu cluster here.
 
 ## Result Analysis
 After training, the latent space can be visualized and analyzed using similar procedures as in OPUS-DSD.
