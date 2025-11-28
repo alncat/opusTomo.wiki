@@ -127,6 +127,6 @@ In this command,
 * ```.``` - the OPUS-ET result directory, here the current folder (where the training and analysis outputs are stored).
 * ```36``` – the analysis epoch index, telling parse_pose to use the results from analyze.36/ (e.g. latent codes, clustering).
 * ```20``` – the number of k-means clusters, matching the kmeans20 analysis (used to assign each particle to one of 20 clusters / classes and to write out filtered STAR files).
-Conceptually, ```parse_pose``` takes the original subtomos.star, combines it with the OPUS-ET analysis at epoch 36 (k=20), and writes new STAR files that include OPUS-ET’s filtering / clustering information for each subtomogram. The STAR files for each cluster are written to ```analyze.36/kmeans20/pre*.star```.
+Conceptually, ```parse_pose``` takes the original subtomos.star, combines it with the OPUS-ET analysis at epoch 36 (k=20), and writes new STAR files that include OPUS-ET’s filtering / clustering information for each subtomogram. The STAR files for clusters are written to ```analyze.36/kmeans20/pre*.star```.
 
-OPUS-ET also includes a set of tools for manipulating STAR files, which are detailed in https://github.com/alncat/opusTomo/wiki/Working-with-Warp.
+OPUS-ET also includes a set of tools for manipulating STAR files, which are detailed in https://github.com/alncat/opusTomo/wiki/Working-with-Warp. If you are filtering template matching results, you can build a clean population of the target species by selecting and combining the corresponding clusters.
