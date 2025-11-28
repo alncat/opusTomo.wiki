@@ -63,8 +63,8 @@ Note that we set valfrac to 0 since this is a small dataset with only 2990 subto
 ## Result Analysis
 After training, the latent space can be visualized and analyzed using similar procedures as in OPUS-DSD.
 You can check https://github.com/alncat/opusDSD for reference.
-### Analysis
-Suppose you are using the tutorial dataset, you can perform an analysis first in the result folder using
+### Sampling Latent Spaces
+Suppose you are using the tutorial dataset, you can sample latent spaces first in the result folder using
 ```
 dsdsh analyze . 36 8 20
 ```
@@ -74,7 +74,7 @@ In this command, the arguments after ```analyze``` are analysis hyperparameters:
 * ```8``` – use an 8-dimensional composition latent space for principal component analysis (PCA).
 * ```20``` – run k-means clustering with 20 clusters, and reconstruct 20 representative conformations (e.g., cluster centers or sampled states) from the latent space.
 
-The analysis result will be written to the folders ```analyze.36``` and ```defanalyze.36```.
+The sampling results will be written to the folders ```analyze.36``` and ```defanalyze.36```.
 
 In this tutorial, the conformation decoder only estimates global rotations and translations, so we mainly focus on the analyses in the ```analyze.36``` folder.
 
@@ -82,7 +82,7 @@ Inside ```analyze.36/kmeans20```, you can find a file named ```umap.png```, whic
 
 <img width="640" height="480" alt="image" src="https://github.com/user-attachments/assets/3ed01af0-0ee5-451e-ac61-0ea40a43c1b6" />
 
-This UMAP plot shows the low-dimensional embedding of the composition latent space, where each point corresponds to a subtomogram and colors indicate the 20 k-means clusters identified by OPUS-ET.
+This UMAP plot shows the low-dimensional embedding of the composition latent space, where each point corresponds to a subtomogram and texts indicate the 20 k-means clusters identified by OPUS-ET.
 
 ### Volume Reconstruction
 You can then reconstruct the volumes for each cluster center using
