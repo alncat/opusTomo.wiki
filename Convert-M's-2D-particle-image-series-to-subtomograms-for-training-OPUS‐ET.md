@@ -1,9 +1,9 @@
 This tutorial show you how to convert ***desktop M***'s 2D particle image series to subtomograms for training OPUS-ET!
 
-The dataset used in this tutorial is the high resolution subtomogram averaging (STA) result from EMPIAR 11843 https://www.ebi.ac.uk/empiar/EMPIAR-11843/ . You can download the second dataset (Image tilt-series subtomograms of ribosomes extracted from EMPIAR-10499 at intramolecular scale, medium box, small pixel) from the server. You should also download the starfile for this dataset from https://ftp.ebi.ac.uk/empiar/world_availability/11843/data/starfiles/, which is named as 10499_22k_box210_angpix1.7.star . **For convenience, we have provided a small dataset for testing, which can be downloaded from [10.5281/zenodo.17731598](https://doi.org/10.5281/zenodo.17731598).** You can skip the subtomogram reconstruction phase in data preparation when using this dataset.
+The dataset used in this tutorial is the high resolution subtomogram averaging (STA) result from EMPIAR 11843 https://www.ebi.ac.uk/empiar/EMPIAR-11843/ . You can download the second dataset (Image tilt-series subtomograms of ribosomes extracted from EMPIAR-10499 at intramolecular scale, medium box, small pixel) from the server. You should also download the starfile for this dataset from https://ftp.ebi.ac.uk/empiar/world_availability/11843/data/starfiles/, which is named as 10499_22k_box210_angpix1.7.star . **For convenience, we have provided a small dataset for testing, which can be downloaded from [10.5281/zenodo.17731598](https://doi.org/10.5281/zenodo.17731598).** You can skip the subtomogram reconstruction and mask creation phase in data preparation when using this dataset.
 
 ## Data Preparation
-
+### Subtomogram Reconstruction
 The input image tilt series are assumed to have ***the same number of tilts*** for each subtomogram. In this case, the tilt range is between -60 and 60, with a step of size 3. More importantly, ***the image from tilt angle 0 should be numbered as the first image in the series!***
 If you have other settings, you can open an issue and we will try to work it out!
 
@@ -23,11 +23,12 @@ The subtomograms can then be reconstructed by running the ```reconstruct_subtomo
 python /path/to/reconstruct_subtomo.py
 ```
 Make sure that this command is executed in the parent folder of ```subtomos```, and the image series in ```xxxx_subtomo.star``` is accessible according to the path in the starfile from your execution folder (if it is a relative path).
-
+### Pickle File Generation
 After the subtomograms are reconstructed, you can prepare the pose pickle file by
 ```
 dsdsh prepare subtomos.star 210 1.7
 ```
+### Mask Creation
 Then, you can create a spherical mask for this case. If you have ```pytom``` installed, the mask can be created by
 ```
 create_mask.py -o mask.mrc -b 210 -r 88 -s 1
