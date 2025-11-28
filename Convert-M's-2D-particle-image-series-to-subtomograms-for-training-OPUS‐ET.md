@@ -41,7 +41,7 @@ mask.mrc #a mask specifying region of interest (ROI)
 ***_ctf.star in subtomos directory
 ***.mrc in subtomos directory
 ```
-**For convenience, we have provided a small set of data for testing, which can be downloaded from [10.5281/zenodo.17731598](https://doi.org/10.5281/zenodo.17731598).**
+**For convenience, we have provided a small dataset for testing, which can be downloaded from [10.5281/zenodo.17731598](https://doi.org/10.5281/zenodo.17731598).**
 
 ## Training
 
