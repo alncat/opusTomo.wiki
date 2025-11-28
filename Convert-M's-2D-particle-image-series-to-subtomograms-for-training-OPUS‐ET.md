@@ -58,7 +58,7 @@ dsd train_tomo ../subtomos.star --poses ../subtomos_pose_euler.pkl -n 50 -b 8 --
 ```
 Note that we set valfrac to 0 since this is a small dataset with only 2990 subtomograms and we are using a 4 gpu cluster here.
 
-## Results Analysis
+## Result Analysis
 After training, the latent space can be visualized and analyzed using similar procedures as in OPUS-DSD.
 You can check https://github.com/alncat/opusDSD for reference.
 
