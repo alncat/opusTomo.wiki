@@ -53,6 +53,7 @@ dsd train_tomo subtomos.star --poses subtomos_pose_euler.pkl -n 40 -b 8 --zdim 1
 where ```--datadir``` specifies the root directory of subtomograms, ```--angpix``` specifies the angstrom per pixel of the subtomogram, and ```--estpose``` toggles on the network to estimate pose parameters, you can omit it if it doesn't work well.
 With horovod installed, you can also train OPUS-ET using ```train_tomo_hvd```.
 
+### Training on Tutorial Data
 **If you are using the tutorial dataset on zenodo**, you can create a folder ```zribo8``` and execute the following command inside this folder:
 ```
 dsd train_tomo ../subtomos.star --poses ../subtomos_pose_euler.pkl -n 50 -b 8 --zdim 8 --lr 5e-5 --num-gpus 4 --multigpu --beta-control 1.5 -o . -r ../mask.mrc --split ribo_split.pkl --lamb 1. --bfactor 3.5 --valfrac 0.0 --templateres 176 --datadir /work/jpma/luo/tomo/10499/drgn/subtomos96/subtomos/ --angpix 3.7 --downfrac 1. --estpose --ctfalpha 0 --ctfbeta 1 --plot
