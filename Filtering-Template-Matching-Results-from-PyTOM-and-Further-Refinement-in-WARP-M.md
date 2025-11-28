@@ -380,9 +380,6 @@ Normally, we will loop through each tilt series, change the naming for micrograp
 starfile for each tilt series, then import the starfiles for all tilt series to WARP using its ```ts_export_particles```. 
 We can then get the starfile for all subtomograms and import it to M!
 
-The expected filtering result is shown below:
-<img width="1130" alt="image" src="https://github.com/user-attachments/assets/3282fe7e-e534-4711-acfe-1cc9dcfab12f" />
-
 
 The starfile for each cluster can be easily visualized in ArtiaX https://github.com/FrangakisLab/ArtiaX/ ! You can join the starfiles from several clusters corresponding to ribosomes and select rows from the tomogram that you would like to visualize, which can be done by modifying the ```star2csv.py``` script in shared google drive. 
 Save the starfile, you can directly visualize the subtomograms picked by OPUS-TOMO in ArtiaX!
