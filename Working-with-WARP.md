@@ -151,14 +151,19 @@ Since the information for tilt series are stored as ```$mic.xml``` in WARP, the 
 
 When the template matching results for each tilt series are converted into WARP-compatible format and stored as ```$base_norm.star``` with a ```_norm.star``` suffix, you are ready to export subtomograms!
 
-Currently, ***OPUS-ET only supports mrc file in 32bit***, so you should set ```export WARP_FORCE_MRC_FLOAT32=1``` before using WARP.
-In addition, you should set the ```LD_LIBRARY_PATH``` to include the path of modified WARP.
+***OPUS-ET supports MRC files in both 32-bit and 16-bit floating point formats***. If you want WARP to export MRC files specifically in 32-bit float, set:
 ```
 export WARP_FORCE_MRC_FLOAT32=1
+``` 
+
+In addition, you need to update your LD_LIBRARY_PATH so that it includes the paths to the modified WARP binaries and its conda environment:
+```
 export LD_LIBRARY_PATH=/work/home/alncat/.conda/envs/warp_build/lib/:$LD_LIBRARY_PATH
 export LD_LIBRARY_PATH=/work/home/alncat/test/warp/Release/linux-x64/publish/:$LD_LIBRARY_PATH
 ```
-The above commands assume that the modified WARP is installed in ```/work/home/alncat/test/``` and the conda environment for modified WARP is named as ```warp_build```.
+Here we assume:
+* the modified WARP is installed in ~/work/home/alncat/test/warp/, and
+* the conda environment used to build/run the modified WARP is named warp_build.
 
 You can then export the template matching results using the following command
 ```
