@@ -41,16 +41,88 @@ mask.mrc #a mask specifying region of interest (ROI)
 ***_ctf.star in subtomos directory
 ***.mrc in subtomos directory
 ```
+**For convenience, we have provided a small set of data for testing, which can be downloaded from [10.5281/zenodo.17731598](https://doi.org/10.5281/zenodo.17731598).**
+
 ## Training
 
 Next, OPUS-ET can be trained by
 ```
-dsd train_tomo subtomos.star --poses subtomos_pose_euler.pkl -n 40 -b 8 --zdim 12 --lr 7e-5 --num-gpus 4 --multigpu --beta-control 1. -o . -r mask.mrc --split ribo_split.pkl --lamb 0.4 --bfactor 2. --valfrac 0.1 --templateres 192 --datadir /work/jpma/luo/tomo/10499/opus/subtomos/ --angpix 1.7 --downfrac 0.85 --estpose --plot
+dsd train_tomo subtomos.star --poses subtomos_pose_euler.pkl -n 40 -b 8 --zdim 12 --lr 6e-5 --num-gpus 4 --multigpu --beta-control 1. -o . -r mask.mrc --split ribo_split.pkl --lamb 0.4 --bfactor 2. --valfrac 0.1 --templateres 192 --datadir /work/jpma/luo/tomo/10499/opus/subtomos/ --angpix 1.7 --downfrac 0.85 --estpose --plot
 ```
 where ```--datadir``` specifies the root directory of subtomograms, ```--angpix``` specifies the angstrom per pixel of the subtomogram, and ```--estpose``` toggles on the network to estimate pose parameters, you can omit it if it doesn't work well.
-By default, the gradient is accumulated every two iterations, so the effective batch size will be 8(b)*4(num-gpus)*2(accum-step) in this case.
 With horovod installed, you can also train OPUS-ET using ```train_tomo_hvd```.
+
+If you are using the tutorial dataset on zenodo, you can create a folder ```zribo8``` and execute the following command inside this folder:
+```
+dsd train_tomo ../subtomos.star --poses ../subtomos_pose_euler.pkl -n 50 -b 8 --zdim 8 --lr 5e-5 --num-gpus 4 --multigpu --beta-control 1.5 -o . -r ../mask.mrc --split ribo_split.pkl --lamb 1. --bfactor 3.5 --valfrac 0.0 --templateres 176 --datadir /work/jpma/luo/tomo/10499/drgn/subtomos96/subtomos/ --angpix 3.7 --downfrac 1. --estpose --ctfalpha 0 --ctfbeta 1 --plot
+```
+Note that we set valfrac to 0 since this is a small dataset with only 2990 subtomograms and we are using a 4 gpu cluster here.
+
 ## Results Analysis
 After training, the latent space can be visualized and analyzed using similar procedures as in OPUS-DSD.
 You can check https://github.com/alncat/opusDSD for reference.
-or switch to the template matching result filtering tutorial for reference https://github.com/alncat/opusTomo/wiki/Filtering-Template-Matching-Results.
+
+Suppose you are using the tutorial dataset, you can perform an analysis first in the result folder using
+```
+dsdsh analyze . 36 8 20
+```
+In this command, the arguments after ```analyze``` are analysis hyperparameters:
+* ```.``` - use the current directory as the result folder (where the training outputs are stored).
+* ```36``` – analyze the model at epoch 36 (i.e., use the checkpoint saved after 36 epochs).
+* ```8``` – use an 8-dimensional composition latent space for principal component analysis (PCA).
+* ```20``` – run k-means clustering with 20 clusters, and reconstruct 20 representative conformations (e.g., cluster centers or sampled states) from the latent space.
+
+The analysis result will be written to the folders ```analyze.36``` and ```defanalyze.36```.
+
+In this tutorial, the conformation decoder only estimates global rotations and translations, so we mainly focus on the analyses in the ```analyze.36``` folder.
+
+Inside ```analyze.36/kmeans20```, you can find a file named ```umap.png```, which looks like,
+
+<img width="640" height="480" alt="image" src="https://github.com/user-attachments/assets/3ed01af0-0ee5-451e-ac61-0ea40a43c1b6" />
+
+This UMAP plot shows the low-dimensional embedding of the composition latent space, where each point corresponds to a subtomogram and colors indicate the 20 k-means clusters identified by OPUS-ET.
+
+You can then reconstruct the volumes for each cluster center using
+```
+dsdsh eval_vol . 36 kmeans 20 3.7 --flip
+```
+In this command, 
+* ```.``` - use the current directory as the result folder (where the training outputs are stored).
+* ```36``` – use the checkpoint saved at epoch 36 for volume reconstruction, i.e., weights.36.pkl.
+* ```kmeans``` – tell OPUS-ET to reconstruct volumes based on the k-means clustering results in the latent space (i.e., use k-means cluster centers as representative states).
+* ```20``` – use the 20 k-means clusters obtained in the previous analyze step (so it will reconstruct 20 representative volumes, one for each cluster).
+* ```3.7``` - the Å/pixel of the reconstructed volumes. The output volumes will be saved as ```reference*.mrc``` under ```analyze.36/kmeans20/``` with this pixel size in the header.
+* ```--flip``` – flip the handedness of the reconstruction (mirror the volumes) to match the desired chirality convention. In this tutorial, the handedness of the subtomograms is inverted relative to the true handedness of the 70S ribosome, so we flip them back. In other cases, you can omit this argument is the handnesses of subtomogram and specie are aligned.
+
+After running this command, you will find the reconstructed cluster-center volumes in ```analyze.36/kmeans20/```, which should look like well-separated structural states of the 70S ribosome when visualized in a molecular graphics program (e.g. ChimeraX or UCSF Chimera).
+
+<img width="520" height="416.5" alt="image" src="https://github.com/user-attachments/assets/773e4b7b-47c4-4710-ba6c-87002da640a7" />
+
+The volumes are tiled on a 5x4 grid.
+The reconstructed volumes are arranged on a 5 × 4 grid in row-major order.
+Each volume is saved as referenceXX.mrc and placed:
+* Row 1 (top): reference0.mrc, reference1.mrc, reference2.mrc, reference3.mrc, reference4.mrc
+* Row 2: reference5.mrc, reference6.mrc, reference7.mrc, reference8.mrc, reference9.mrc
+* Row 3: reference10.mrc, reference11.mrc, reference12.mrc, reference13.mrc, reference14.mrc
+* Row 4 (bottom): reference15.mrc, reference16.mrc, reference17.mrc, reference18.mrc, reference19.mrc
+
+Similarly, you may reconstruct volumes along different principal components (PCs) in composition latent space using
+```
+dsdsh eval_vol . 36 pc 3 3.7 --flip
+```
+This command reconstructs the 70S ribosome volumes along PC3. The resulting maps are stored in ```analyze.36/pc3/```.
+
+To obtain the subtomograms belonging to each k-means cluster, you can run:
+```
+dsdsh parse_pose ../subtomos.star 96 3.7 . 36 20
+```
+In this command,
+* ```../subtomos.star``` - the original STAR file of subtomograms, containing coordinates, CTF info, and poses for all picked particles.
+* ```96``` – the box size in pixels of the subtomograms in that STAR file (here: 96×96×96).
+* ```3.7``` – the pixel size in Å/pixel for these subtomograms.
+* ```.``` - the OPUS-ET result directory, here the current folder (where the training and analysis outputs are stored).
+* ```36``` – the analysis epoch index, telling parse_pose to use the results from analyze.36/ (e.g. latent codes, clustering).
+* ```20``` – the number of k-means clusters, matching the kmeans20 analysis (used to assign each particle to one of 20 clusters / classes and to write out filtered STAR files).
+Conceptually, ```parse_pose``` takes the original subtomos.star, combines it with the OPUS-ET analysis at epoch 36 (k=20), and writes new STAR files that include OPUS-ET’s filtering / clustering information for each subtomogram. The STAR files for each cluster are written to ```analyze.36/kmeans20/pre*.star```.
+
+OPUS-ET also includes a set of tools for manipulating STAR files, which are detailed in https://github.com/alncat/opusTomo/wiki/Working-with-Warp.
