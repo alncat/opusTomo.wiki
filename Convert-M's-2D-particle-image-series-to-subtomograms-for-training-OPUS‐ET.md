@@ -1,6 +1,6 @@
 This tutorial show you how to convert ***desktop M***'s 2D particle image series to subtomograms for training OPUS-ET!
 
-The dataset used in this tutorial is the high resolution subtomogram averaging (STA) result from EMPIAR 11843 https://www.ebi.ac.uk/empiar/EMPIAR-11843/ . You can download the second dataset (Image tilt-series subtomograms of ribosomes extracted from EMPIAR-10499 at intramolecular scale, medium box, small pixel) from the server. You should also download the starfile for this dataset from https://ftp.ebi.ac.uk/empiar/world_availability/11843/data/starfiles/, which is named as 10499_22k_box210_angpix1.7.star .
+The dataset used in this tutorial is the high resolution subtomogram averaging (STA) result from EMPIAR 11843 https://www.ebi.ac.uk/empiar/EMPIAR-11843/ . You can download the second dataset (Image tilt-series subtomograms of ribosomes extracted from EMPIAR-10499 at intramolecular scale, medium box, small pixel) from the server. You should also download the starfile for this dataset from https://ftp.ebi.ac.uk/empiar/world_availability/11843/data/starfiles/, which is named as 10499_22k_box210_angpix1.7.star . **For convenience, we have provided a small dataset for testing, which can be downloaded from [10.5281/zenodo.17731598](https://doi.org/10.5281/zenodo.17731598).** You can skip the subtomogram reconstruction phase in data preparation when using this dataset.
 
 ## Data Preparation
 
@@ -41,7 +41,7 @@ mask.mrc #a mask specifying region of interest (ROI)
 ***_ctf.star in subtomos directory
 ***.mrc in subtomos directory
 ```
-**For convenience, we have provided a small dataset for testing, which can be downloaded from [10.5281/zenodo.17731598](https://doi.org/10.5281/zenodo.17731598).**
+
 
 ## Training
 
