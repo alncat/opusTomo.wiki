@@ -62,7 +62,7 @@ Note that we set valfrac to 0 since this is a small dataset with only 2990 subto
 ## Result Analysis
 After training, the latent space can be visualized and analyzed using similar procedures as in OPUS-DSD.
 You can check https://github.com/alncat/opusDSD for reference.
-
+### Analysis
 Suppose you are using the tutorial dataset, you can perform an analysis first in the result folder using
 ```
 dsdsh analyze . 36 8 20
@@ -83,6 +83,7 @@ Inside ```analyze.36/kmeans20```, you can find a file named ```umap.png```, whic
 
 This UMAP plot shows the low-dimensional embedding of the composition latent space, where each point corresponds to a subtomogram and colors indicate the 20 k-means clusters identified by OPUS-ET.
 
+### Volume Reconstruction
 You can then reconstruct the volumes for each cluster center using
 ```
 dsdsh eval_vol . 36 kmeans 20 3.7 --flip
@@ -113,6 +114,7 @@ dsdsh eval_vol . 36 pc 3 3.7 --flip
 ```
 This command reconstructs the 70S ribosome volumes along PC3. The resulting maps are stored in ```analyze.36/pc3/```.
 
+### Subtomogram Selection
 To obtain the subtomograms belonging to each k-means cluster, you can run:
 ```
 dsdsh parse_pose ../subtomos.star 96 3.7 . 36 20
