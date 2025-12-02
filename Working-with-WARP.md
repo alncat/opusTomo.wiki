@@ -142,7 +142,7 @@ for dir in *.xml; do
         echo $base
         cd ../26s
         sh con.sh $base 26s
-        dsdsh convert_pytom $base_26s $base
+        dsdsh convert_pytom $base\_26s.star $base
         cd -
     fi
 done
