@@ -428,7 +428,7 @@ relion_mask_create --i atp_mask.mrc --o mask.mrc --ini_threshold 0.01 --extend_i
 to create a mask. You should adjust the ```--ini_threshold 0.01 --extend_inimask 2 --width_soft_edge 8``` according to your maps.
 
 ## Prepare input files for training OPUS-ET with multibody dynamics
-To prepare input files for training OPUS-ET with multibody dynamics, you should first segment the subtomogram average into different rigid bodies using ChimeraX.
+To prepare input files for training OPUS-ET with multibody dynamics, you should first segment the subtomogram average into different rigid bodies using ChimeraX. A tutorial can be found in https://github.com/alncat/opusDSD/wiki/Multi%E2%80%90body-structural-disentanglement-in-OPUS%E2%80%90DSD2.
 
 <img width="444.5" height="326" alt="image" src="https://github.com/user-attachments/assets/6c9016f0-6709-4c13-80a6-25a49c7699d1" />
 
