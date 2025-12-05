@@ -323,7 +323,7 @@ More conveniently, we can train OPUS-ET using torchrun,
 torchrun --nproc_per_node=4 -m cryodrgn.commands.train_tomo_dist ../zribotmt/ribotm.star --poses ../zribotmt/ribotm_pose_euler.pkl \
 -n 40 -b 12 --zdim 12 --lr 4.5e-5 --num-gpus 4 --multigpu --beta-control 0.5 -o . -r ../zribotmt/mask.mrc --split deep.pkl \
 --lamb 0.5 --bfactor 3.75 --valfrac 0.1 --templateres 128 --tmp-prefix tmp --datadir /work/jpma/luo/tomo/warp_DEF/metadata/warp_tiltseries/ \
- --angpix 3.37 --downfrac 1. --plot --warp --tilt-range 50 --tilt-step 2 --ctfalpha 0. --ctfbeta 1. --estpose
+ --angpix 3.37 --downfrac 1. --warp --tilt-range 50 --tilt-step 2 --ctfalpha 0. --ctfbeta 1. --estpose
 ```
 where ```cryodrgn.commands.train_tomo_dist``` is the distributed data parallel training script. Note that ```--multipgu``` and ```--num-gpus``` arguments are useless here. The training script binds 1 training process to 1 gpu according to its local rank.
 
@@ -338,7 +338,7 @@ horovodrun -np 4 dsd train_tomo_hvd matching26s.star --poses matching26s_pose_eu
 or
 
 ```
-torchrun --nproc_per_node=4 -m cryodrgn.commands.train_tomo_dist ../zribotmt/ribotm.star --poses ../zribotmt/ribotm_pose_euler.pkl -n 40 -b 12 --zdim 12 --lr 4.5e-5 --num-gpus 4 --multigpu --beta-control 0.5 -o . -r ../zribotmt/mask.mrc --split deep.pkl --lamb 0.5 --bfactor 3.75 --valfrac 0.1 --templateres 128 --tmp-prefix tmp --datadir /work/jpma/luo/tomo/warp_DEF/metadata/warp_tiltseries/ --angpix 3.37 --downfrac 1. --plot --warp --tilt-range 50 --tilt-step 2 --ctfalpha 0. --ctfbeta 1. --estpose --load weights.19.pkl --latents z.19.pkl
+torchrun --nproc_per_node=4 -m cryodrgn.commands.train_tomo_dist ../zribotmt/ribotm.star --poses ../zribotmt/ribotm_pose_euler.pkl -n 40 -b 12 --zdim 12 --lr 4.5e-5 --num-gpus 4 --multigpu --beta-control 0.5 -o . -r ../zribotmt/mask.mrc --split deep.pkl --lamb 0.5 --bfactor 3.75 --valfrac 0.1 --templateres 128 --tmp-prefix tmp --datadir /work/jpma/luo/tomo/warp_DEF/metadata/warp_tiltseries/ --angpix 3.37 --downfrac 1. --warp --tilt-range 50 --tilt-step 2 --ctfalpha 0. --ctfbeta 1. --estpose --load weights.19.pkl --latents z.19.pkl
 ```
 
 # Result Analysis
