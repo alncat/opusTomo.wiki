@@ -318,13 +318,24 @@ horovodrun -np 4 dsd train_tomo_hvd matching26s.star --poses matching26s_pose_eu
 ```
 Note that, we changed num-gpus to 1 since each process now only occupies 1 gpu. This version is faster than the default ```dsd train_tomo```.
 
+More conveniently, we can train OPUS-ET using torchrun,
+```
+torchrun --nproc_per_node=4 -m cryodrgn.commands.train_tomo_dist ../zribotmt/ribotm.star --poses ../zribotmt/ribotm_pose_euler.pkl -n 40 -b 12 --zdim 12 --lr 4.5e-5 --num-gpus 4 --multigpu --beta-control 0.5 -o . -r ../zribotmt/mask.mrc --split deep.pkl --lamb 0.5 --bfactor 3.75 --valfrac 0.1 --templateres 128 --tmp-prefix tmp --datadir /work/jpma/luo/tomo/warp_DEF/metadata/warp_tiltseries/ --angpix 3.37 --downfrac 1. --plot --warp --tilt-range 50 --tilt-step 2 --ctfalpha 0. --ctfbeta 1. --estpose
+```
+where ```cryodrgn.commands.train_tomo_dist``` is the distributed data parallel training script.
+
 To resume training from a checkpoint, using
 ```
 dsd train_tomo matching26s.star --poses matching26s_pose_euler.pkl -n 50 -b 8 --zdim 12 --lr 6e-5 --num-gpus 4 --multigpu --beta-control 0.5 -o . -r mask.mrc --split deep_splt.pkl --lamb 0.6 --bfactor 3.5 --valfrac 0.1 --templateres 176 --tmp-prefix tmp --datadir /work/jpma/luo/tomo/warp_DEF/metadata/warp_tiltseries/ --angpix 3.37 --downfrac 1. --estpose --plot --warp --tilt-step 2 --tilt-range 50 --load weights.19.pkl --latents z.19.pkl --ctfalpha 0.5 --ctfbeta 0.5
 ```
-or
+,
 ```
 horovodrun -np 4 dsd train_tomo_hvd matching26s.star --poses matching26s_pose_euler.pkl -n 50 -b 8 --zdim 12 --lr 6e-5 --num-gpus 1 --multigpu --beta-control 0.5 -o . -r mask.mrc --split deep_splt.pkl --lamb 0.6 --bfactor 3.5 --valfrac 0.1 --templateres 176 --tmp-prefix tmp --datadir /work/jpma/luo/tomo/warp_DEF/metadata/warp_tiltseries/ --angpix 3.37 --downfrac 1. --estpose --plot --warp --tilt-step 2 --tilt-range 50 --load weights.19.pkl --latents z.19.pkl --ctfalpha 0.5 --ctfbeta 0.5
+```
+or
+
+```
+torchrun --nproc_per_node=4 -m cryodrgn.commands.train_tomo_dist ../zribotmt/ribotm.star --poses ../zribotmt/ribotm_pose_euler.pkl -n 40 -b 12 --zdim 12 --lr 4.5e-5 --num-gpus 4 --multigpu --beta-control 0.5 -o . -r ../zribotmt/mask.mrc --split deep.pkl --lamb 0.5 --bfactor 3.75 --valfrac 0.1 --templateres 128 --tmp-prefix tmp --datadir /work/jpma/luo/tomo/warp_DEF/metadata/warp_tiltseries/ --angpix 3.37 --downfrac 1. --plot --warp --tilt-range 50 --tilt-step 2 --ctfalpha 0. --ctfbeta 1. --estpose --load weights.19.pkl --latents z.19.pkl
 ```
 
 # Result Analysis
