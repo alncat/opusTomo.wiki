@@ -325,7 +325,7 @@ torchrun --nproc_per_node=4 -m cryodrgn.commands.train_tomo_dist ../zribotmt/rib
 --lamb 0.5 --bfactor 3.75 --valfrac 0.1 --templateres 128 --tmp-prefix tmp --datadir /work/jpma/luo/tomo/warp_DEF/metadata/warp_tiltseries/ \
  --angpix 3.37 --downfrac 1. --warp --tilt-range 50 --tilt-step 2 --ctfalpha 0. --ctfbeta 1. --estpose
 ```
-where ```cryodrgn.commands.train_tomo_dist``` is the distributed data parallel training script. Note that ```--multipgu``` and ```--num-gpus``` arguments are useless here. The training script binds 1 training process to 1 gpu according to its local rank.
+where ```cryodrgn.commands.train_tomo_dist``` is the distributed data parallel training script. Note that ```--multipgu``` and ```--num-gpus``` arguments are useless here. We recommend **not including ```--plot``` in the training command, which will slow down the training process. The training script binds 1 training process to 1 gpu according to its local rank.
 
 To resume training from a checkpoint, using
 ```
