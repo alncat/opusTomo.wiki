@@ -51,7 +51,7 @@ Next, OPUS-ET can be trained by
 dsd train_tomo subtomos.star --poses subtomos_pose_euler.pkl -n 40 -b 8 --zdim 12 --lr 6e-5 --num-gpus 4 --multigpu --beta-control 1. -o . -r mask.mrc --split ribo_split.pkl --lamb 0.4 --bfactor 2. --valfrac 0.1 --templateres 192 --datadir /work/jpma/luo/tomo/10499/opus/subtomos/ --angpix 1.7 --downfrac 0.85 --estpose --plot
 ```
 where ```--datadir``` specifies the root directory of subtomograms, ```--angpix``` specifies the angstrom per pixel of the subtomogram, and ```--estpose``` toggles on the network to estimate pose parameters, you can omit it if it doesn't work well.
-Another training command for enabling distributed data parallel is
+To enable distributed data parallel, you should use the command:
 ```
 torchrun --nproc_per_node=4 -m cryodrgn.commands.train_tomo_dist subtomos.star --poses subtomos_pose_euler.pkl -n 40 -b 8 --zdim 12 --lr 6e-5 --num-gpus 4 --multigpu --beta-control 1. -o . -r mask.mrc --split ribo_split.pkl --lamb 0.4 --bfactor 2. --valfrac 0.1 --templateres 192 --datadir /work/jpma/luo/tomo/10499/opus/subtomos/ --angpix 1.7 --downfrac 0.85 --estpose
 ```
