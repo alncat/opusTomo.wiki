@@ -304,6 +304,15 @@ In the above command, the important parameters are ```--poses```, ```--datadir``
 ```poses``` specifies the pose pickle file we have prepared. ```datadir``` specifies the root directory of ```subtomo```. ```angpix``` specifies the angstrom per pixel value of the subtomogram. ```num-gpus``` specifies the number of GPUs utlilized by OPUS-ET. If you have a cluster with 4 gpus, you can set it to be 4.
 ```--tilt-range``` specifies the range of tilt angles, which is from ```-50``` to ```50``` in this case, and ```--tilt-step``` specifies the interval between successive tilt angles, which is ```2``` in this case, and ```--warp``` will enable ```io``` in WARP style. ```--ctfalpha``` controls the level of ctf correction applied to subtomogram, and ```--ctfbeta``` controls the power of ctf correction applied to reconstruction from OPUS-ET. Increasing ```--ctfbeta``` will amplify intensity variations in the reconstructed volume, which can be problematic if the overall intensity range becomes excessively large. If the intensity distribution in your dataset varies strongly between particles, we recommend setting ```--ctfalpha 0.5 --ctfbeta 0.5```. For example, this configuration works well on the ATP synthase dataset from EMPIAR-11830 (C. reinhardtii), where some particles exhibit intensities that are tens of times stronger than others. In more typical cases, you can simply use ```--ctfalpha 0 --ctfbeta 1```, which corresponds to training on phase-flipped subtomograms with full CTF correction applied on the OPUS-ET reconstruction. Ommiting ```--estpose``` if pose parameter estimation leads to nan during training.
 
+More conveniently and efficiently, we can train OPUS-ET using ```torchrun```,
+```
+torchrun --nproc_per_node=4 -m cryodrgn.commands.train_tomo_dist ../zribotmt/ribotm.star --poses ../zribotmt/ribotm_pose_euler.pkl \
+-n 40 -b 12 --zdim 12 --lr 4.5e-5 --num-gpus 4 --multigpu --beta-control 0.5 -o . -r ../zribotmt/mask.mrc --split deep.pkl \
+--lamb 0.5 --bfactor 3.75 --valfrac 0.1 --templateres 128 --tmp-prefix tmp --datadir /work/jpma/luo/tomo/warp_DEF/metadata/warp_tiltseries/ \
+ --angpix 3.37 --downfrac 1. --warp --tilt-range 50 --tilt-step 2 --ctfalpha 0. --ctfbeta 1. --estpose
+```
+where ```cryodrgn.commands.train_tomo_dist``` is the distributed data parallel training script. Note that ```--multipgu``` and ```--num-gpus``` arguments are useless here. We recommend to **omit** ```--plot``` in the training command, which will slow down the training process. The training script binds 1 training process to 1 gpu according to its local rank.
+
 If you have horovod installed, you can train OPUS-ET using following commands.
 Firstly,
 ```
@@ -318,14 +327,6 @@ horovodrun -np 4 dsd train_tomo_hvd matching26s.star --poses matching26s_pose_eu
 ```
 Note that, we changed num-gpus to 1 since each process now only occupies 1 gpu. This version is faster than the default ```dsd train_tomo```.
 
-More conveniently, we can train OPUS-ET using torchrun,
-```
-torchrun --nproc_per_node=4 -m cryodrgn.commands.train_tomo_dist ../zribotmt/ribotm.star --poses ../zribotmt/ribotm_pose_euler.pkl \
--n 40 -b 12 --zdim 12 --lr 4.5e-5 --num-gpus 4 --multigpu --beta-control 0.5 -o . -r ../zribotmt/mask.mrc --split deep.pkl \
---lamb 0.5 --bfactor 3.75 --valfrac 0.1 --templateres 128 --tmp-prefix tmp --datadir /work/jpma/luo/tomo/warp_DEF/metadata/warp_tiltseries/ \
- --angpix 3.37 --downfrac 1. --warp --tilt-range 50 --tilt-step 2 --ctfalpha 0. --ctfbeta 1. --estpose
-```
-where ```cryodrgn.commands.train_tomo_dist``` is the distributed data parallel training script. Note that ```--multipgu``` and ```--num-gpus``` arguments are useless here. We recommend **not including ```--plot``` in the training command, which will slow down the training process. The training script binds 1 training process to 1 gpu according to its local rank.
 
 To resume training from a checkpoint, using
 ```
