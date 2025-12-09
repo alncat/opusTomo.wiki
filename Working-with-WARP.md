@@ -37,11 +37,23 @@ Secondly, export downsampled tilt stack and perform alignment in AreTOMO. All ti
 ~/test/warp/Release/linux-x64/WarpTools ts_stack --settings warp_tiltseries.settings --angpix 19.312
 ```
 Thirdly, import the alignment parameters from AreTOMO, which are stored in ```warp_tiltseries/tiltstack/$TS/$TS.xf``` and ```warp_tiltseries/tiltstack/$TS/$TS.tlt```.
+**Important**
+It is worth noting that the convention of tilt angles of WarpTools and AreTOMO are different, i.e., the tilt angles of AreTOMO equals the 
+negative tilt angles of WarpTools. Hence, the alignment parameters from AreTOMO might be in reverse order! You need to compare
+```warp_tiltseries/tiltstack/$TS/$TS.rawtlt``` with ```warp_tiltseries/tiltstack/$TS/$TS.tlt```,
+
 ```
+If they are in reverse order, remember to reverse ```warp_tiltseries/tiltstack/$TS/$TS.tlt``` and ```warp_tiltseries/tiltstack/$TS/$TS.xf``` before importing, which can be done by
+```
+tac $TS.tlt > $TS.tlt
+tac $TS.xf > $TS.xf
+```
+
  ~/test/warp/Release/linux-x64/WarpTools ts_import_alignments --settings warp_tiltseries.settings --alignments warp_tiltseries/tiltstack/ --alignment_angpix 19.312
 ```
-Fourthly, estimated ctf (check WarpTools's tutorial) and reconstruct the tomograms,
+Fourthly, estimate ctf (check WarpTools's tutorial) and reconstruct the tomograms,
 ```
+~/test/warp/Release/linux-x64/WarpTools ts_ctf --settings warp_tiltseries.settings --range_high 7 --defocus_max 8
 ~/test/warp/Release/linux-x64/WarpTools ts_reconstruct --settings warp_tiltseries.settings --angpix 19.312
 ```
 
