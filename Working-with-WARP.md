@@ -26,8 +26,6 @@ A typical workflow looks like this:
 1. Import tilt series into WARP and perform the standard preprocessing steps, following the WarpTools tilt-series quick-start guide:
 https://warpem.github.io/warp/user_guide/warptools/quick_start_warptools_tilt_series￼
 2. Proceed to ***tomogram reconstruction*** by importing alignment parameters from AreTOMO.
-3. Once the tomograms have been reconstructed in WARP (with CTF correction applied), ***switch to PyTOM for template matching***, following the official tutorial:
-https://github.com/SBC-Utrecht/PyTom/wiki/Template-matching￼
 
 Here, we briefly walk through the WARPTools's workflow from import tilt series and alignments.
 Firslty, import tilt series,
@@ -43,6 +41,11 @@ Fourthly, reconstruct the tomogram,
 ```
 ~/test/warp/Release/linux-x64/WarpTools ts_reconstruct --settings warp_tiltseries.settings --angpix 19.312
 ```
+
+3. Once the tomograms have been reconstructed in WARP (with CTF correction applied), ***switch to PyTOM for template matching***, following the official tutorial:
+https://github.com/SBC-Utrecht/PyTom/wiki/Template-matching￼
+
+
 
 The resulting subtomograms and poses from PyTOM can then be passed into OPUS-ET, which filters and refines the template matching results to isolate a structurally homogeneous set of particles for downstream analysis.
 
