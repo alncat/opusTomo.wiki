@@ -37,7 +37,7 @@ Thirdly, import the alignment parameters from AreTOMO,
 ```
  ~/test/warp/Release/linux-x64/WarpTools ts_import_alignments --settings warp_tiltseries.settings --alignments warp_tiltseries/tiltstack/ --alignment_angpix 19.312
 ```
-Fourthly, reconstruct the tomogram,
+Fourthly, estimated ctf (check WarpTools's tutorial) and reconstruct the tomogram,
 ```
 ~/test/warp/Release/linux-x64/WarpTools ts_reconstruct --settings warp_tiltseries.settings --angpix 19.312
 ```
