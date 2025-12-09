@@ -39,6 +39,7 @@ Secondly, export downsampled tilt stack and perform alignment in AreTOMO. All ti
 Thirdly, import the alignment parameters from AreTOMO, which are stored in ```warp_tiltseries/tiltstack/$TS/$TS.xf``` and ```warp_tiltseries/tiltstack/$TS/$TS.tlt```.
 
 ⚠️**Important**
+
 It is worth noting that the convention of tilt angles of WarpTools and AreTOMO are different, i.e., the tilt angles of AreTOMO equals the 
 negative of default tilt angles of WarpTools. Hence, the alignment parameters from AreTOMO might be in reverse order! You need to compare
 ```warp_tiltseries/tiltstack/$TS/$TS.rawtlt``` with ```warp_tiltseries/tiltstack/$TS/$TS.tlt```,
