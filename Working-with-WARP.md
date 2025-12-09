@@ -29,6 +29,21 @@ https://warpem.github.io/warp/user_guide/warptools/quick_start_warptools_tilt_se
 3. Once the tomograms have been reconstructed in WARP (with CTF correction applied), ***switch to PyTOM for template matching***, following the official tutorial:
 https://github.com/SBC-Utrecht/PyTom/wiki/Template-matching￼
 
+Here, we briefly walk through the WARPTools's workflow from import tilt series and alignments.
+Firslty, import tilt series,
+```
+~/test/warp/Release/linux-x64/WarpTools ts_import --mdocs mdocs/ --frameseries warp_frameseries --tilt_exposure 2.22 --min_intensity 0.3  --output tomostar
+```
+Secondly, export the downsampled tilt stack and perform alignment in AreTOMO.
+Thirdly, import the alignment parameters from AreTOMO,
+```
+ ~/test/warp/Release/linux-x64/WarpTools ts_import_alignments --settings warp_tiltseries.settings --alignments warp_tiltseries/tiltstack/ --alignment_angpix 19.312
+```
+Fourthly, reconstruct the tomogram,
+```
+~/test/warp/Release/linux-x64/WarpTools ts_reconstruct --settings warp_tiltseries.settings --angpix 19.312
+```
+
 The resulting subtomograms and poses from PyTOM can then be passed into OPUS-ET, which filters and refines the template matching results to isolate a structurally homogeneous set of particles for downstream analysis.
 
 The WARP project is normally organized as:
