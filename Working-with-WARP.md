@@ -32,12 +32,15 @@ Firslty, import tilt series,
 ```
 ~/test/warp/Release/linux-x64/WarpTools ts_import --mdocs mdocs/ --frameseries warp_frameseries --tilt_exposure 2.22 --min_intensity 0.3  --output tomostar
 ```
-Secondly, export the downsampled tilt stack and perform alignment in AreTOMO.
-Thirdly, import the alignment parameters from AreTOMO,
+Secondly, export downsampled tilt stack and perform alignment in AreTOMO. All tilt stacks are in ```warp_tiltseries/tiltstack```.
+```
+~/test/warp/Release/linux-x64/WarpTools ts_stack --settings warp_tiltseries.settings --angpix 19.312
+```
+Thirdly, import the alignment parameters from AreTOMO, which are stored in ```warp_tiltseries/tiltstack/$TS/$TS.xf``` and ```warp_tiltseries/tiltstack/$TS/$TS.tlt```.
 ```
  ~/test/warp/Release/linux-x64/WarpTools ts_import_alignments --settings warp_tiltseries.settings --alignments warp_tiltseries/tiltstack/ --alignment_angpix 19.312
 ```
-Fourthly, estimated ctf (check WarpTools's tutorial) and reconstruct the tomogram,
+Fourthly, estimated ctf (check WarpTools's tutorial) and reconstruct the tomograms,
 ```
 ~/test/warp/Release/linux-x64/WarpTools ts_reconstruct --settings warp_tiltseries.settings --angpix 19.312
 ```
