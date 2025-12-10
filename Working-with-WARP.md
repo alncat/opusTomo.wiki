@@ -446,7 +446,7 @@ You can convert the starfile in WARP/M's format to relion's format before reimpo
 ```
 dsdsh convert_warp atp_particles.star 1.96
 ```
-You should set the correct value for ```angpix``` (last argument) in the above script since the starfile from WARP/M uses coordinate in absolute unix, angpix.
+You should set the correct value for ```angpix``` (last argument) in the above script since the starfile from WARP/M uses coordinate in absolute unit, angpix.
 
 After conversion, you can directly import the ```***_relion.star``` file in the species folder into WARP to reconstruct subtomograms. 
 For example, suppose the specie is in ```m/species/26s_b8555e5d```, the following command can export subtomograms,
@@ -513,9 +513,25 @@ The metadata file the rigid bodies are stored in ```atp2bodies.pkl```. The comma
 ```
 dsd train_tomo matpfull_expanded.star --poses matpfull_expanded_pose_euler.pkl -n 50 -b 8 --zdim 12 --lr 3.5e-5 --num-gpus 4 --multigpu --beta-control 0.6 -o . -r ../zatpmulti5/atpmask.mrc --split deep_splt.pkl --lamb 0.3 --bfactor 10. --valfrac 0.1 --templateres 192 --tmp-prefix tmp --datadir /work/jpma/luo/tomo/visual_pro/metadata/warp_tiltseries/ --angpix 2.72 --downfrac 1. --plot --warp --tilt-range 69 --tilt-step 3 --estpose --ctfalpha 0.5 --ctfbeta 0.5 --masks ../atp2bodies.pkl
 ```
-The argument ```--masks``` will enable rigid-body dynamics and tell OPUS-ET to load the definition of dynamics model from ```atp2bodies.pkl```.
+or
+```
+torchrun --nproc_per_node=4 -m cryodrgn.commands.train_tomo_dist -m matpfull_expanded.star --poses matpfull_expanded_pose_euler.pkl -n 50 -b 8 --zdim 12 --lr 3.5e-5 --num-gpus 4 --multigpu --beta-control 0.6 -o . -r ../zatpmulti5/atpmask.mrc --split deep_splt.pkl --lamb 0.3 --bfactor 10. --valfrac 0.1 --templateres 192 --tmp-prefix tmp --datadir /work/jpma/luo/tomo/visual_pro/metadata/warp_tiltseries/ --angpix 2.72 --downfrac 1. --plot --warp --tilt-range 69 --tilt-step 3 --estpose --ctfalpha 0.5 --ctfbeta 0.5 --masks ../atp2bodies.pkl
+```
+The argument ```--masks``` will enable rigid-body dynamics and tell OPUS-ET to load the definition of dynamics model from ```atp2bodies.pkl```. We used a relative large bfactor in this case since premultiply with ctf to input subtomogram will lower its
+contrast. Hence, we increase the contrast of inputs by bfactor sharpening with large bfactor.
 
 ## Result analysis
+After training with multi-body dynamics, there are an additonal conformation latent space to be explored. We normally use PCA in conformation latent space to reconstruct multi-body movements. For example,
+
+```
+dsdsh eval_vol . 15 dpc 1 2.72 --kmeans 20 --dfk 5 --masks ../atp2bodies.pkl
+```
+in the above command, ```dpc``` specifies the PC to be traversed are in conformation latent space,
+```--kmeans 20 --dfk 5``` selects the class 5 in the 20 KMeans clusters in composition latent space as template,
+```--masks ../atp2bodies.pkl``` specifies the location of pickled definition of dynamics model used in training. The above 
+command will create a trajectory along PC1 in conformation latent space using the class 5 in the 20 KMeans clusters in composition latent space as template.
+
+
 
 The expected filtering result is shown below:
 
