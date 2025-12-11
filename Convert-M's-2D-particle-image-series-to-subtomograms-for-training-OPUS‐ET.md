@@ -55,8 +55,7 @@ To enable distributed data parallel, you should use the command:
 ```
 torchrun --nproc_per_node=4 -m cryodrgn.commands.train_tomo_dist subtomos.star --poses subtomos_pose_euler.pkl -n 40 -b 8 --zdim 12 --lr 6e-5 --num-gpus 4 --multigpu --beta-control 1. -o . -r mask.mrc --split ribo_split.pkl --lamb 0.4 --bfactor 2. --valfrac 0.1 --templateres 192 --datadir /work/jpma/luo/tomo/10499/opus/subtomos/ --angpix 1.7 --downfrac 0.85 --estpose
 ```
-Rember to **omit ```--plot```** for better training speed.
-
+Rember to **omit ```--plot```** for removing the plot overhead on ```rank == 0``` and improving training speed. 
 With horovod installed, you can also train OPUS-ET using ```train_tomo_hvd```.
 
 ### Training on Tutorial Data
@@ -69,12 +68,14 @@ or
 torchrun --nproc_per_node=4 -m cryodrgn.commands.train_tomo_dist ../subtomos.star --poses ../subtomos_pose_euler.pkl -n 50 -b 8 --zdim 8 --lr 5e-5 --num-gpus 4 --multigpu --beta-control 1.5 -o . -r ../mask.mrc --split ribo_split.pkl --lamb 1. --bfactor 3.5 --valfrac 0.0 --templateres 176 --datadir /work/jpma/luo/tomo/10499/drgn/subtomos96/subtomos/ --angpix 3.7 --downfrac 1. --estpose --ctfalpha 0 --ctfbeta 1
 ```
 Note that we set valfrac to 0 since this is a small dataset with only 2990 subtomograms, and we are using a 4 gpu cluster here.
+The training time per epoch is within 1 minute on 4xv100 gpu in this case.
 
 ## Result Analysis
 After training, the latent space can be visualized and analyzed using similar procedures as in OPUS-DSD.
 You can check https://github.com/alncat/opusDSD for reference.
 ### Sampling Latent Spaces
-Suppose you are using the tutorial dataset, you can sample latent spaces first in the result folder using
+Suppose you are using the tutorial dataset, you can sample latent spaces first in the result folder using,
+which uses ```config.pkl```, ```pose.N.pkl```, ```weights.N.pkl```, and ```z.N.pkl```.
 ```
 dsdsh analyze . 36 8 20
 ```
