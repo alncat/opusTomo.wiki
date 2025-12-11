@@ -41,7 +41,7 @@ Thirdly, import the alignment parameters from AreTOMO, which are stored in ```wa
 ⚠️**Important**
 
 It is worth noting that the convention of tilt angles of WarpTools and AreTOMO are different, i.e., the tilt angles of AreTOMO equals the 
-negative of default tilt angles of WarpTools. The convention of tilt angles of WarpTools aligns with Relion's definition about rotation, while the convention of tilt angles of AreTOMO aligns with IMOD. Details can be found in https://wiki.dynamo.biozentrum.unibas.ch/w/index.php/Tilt_angle_convention. Hence, the alignment parameters from AreTOMO might be in reverse order! You need to compare
+negative of default tilt angles of WarpTools. The convention of tilt angles of WarpTools aligns with Relion's definition about rotation, while the convention of tilt angles of AreTOMO aligns with IMOD. Details can be found in https://www.dynamo-em.org//w/index.php?title=Tilt_angle_convention. Hence, the alignment parameters from AreTOMO might be in reverse order! You need to compare
 ```warp_tiltseries/tiltstack/$TS/$TS.rawtlt``` with ```warp_tiltseries/tiltstack/$TS/$TS.tlt```,
 
 If they are in reverse order, remember to reverse ```warp_tiltseries/tiltstack/$TS/$TS.tlt``` and ```warp_tiltseries/tiltstack/$TS/$TS.xf``` before importing, which can be done by
