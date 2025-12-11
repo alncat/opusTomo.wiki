@@ -41,7 +41,7 @@ Thirdly, import the alignment parameters from AreTOMO, which are stored in ```wa
 ⚠️**Important**
 
 It is worth noting that the convention of tilt angles of WarpTools and AreTOMO are different, i.e., the tilt angles of AreTOMO equals the 
-negative of default tilt angles of WarpTools. Hence, the alignment parameters from AreTOMO might be in reverse order! You need to compare
+negative of default tilt angles of WarpTools. The convention of tilt angles of WarpTools aligns with Relion's definition about rotation, while the convention of tilt angles of AreTOMO aligns with IMOD. Details can be found in https://wiki.dynamo.biozentrum.unibas.ch/w/index.php/Tilt_angle_convention. Hence, the alignment parameters from AreTOMO might be in reverse order! You need to compare
 ```warp_tiltseries/tiltstack/$TS/$TS.rawtlt``` with ```warp_tiltseries/tiltstack/$TS/$TS.tlt```,
 
 If they are in reverse order, remember to reverse ```warp_tiltseries/tiltstack/$TS/$TS.tlt``` and ```warp_tiltseries/tiltstack/$TS/$TS.xf``` before importing, which can be done by
@@ -50,7 +50,7 @@ If they are in reverse order, remember to reverse ```warp_tiltseries/tiltstack/$
 tac $TS.tlt > $TS.tlt
 tac $TS.xf > $TS.xf
 ```
-
+Another possible case is that you have included ```--dont_invert``` when importing tilt series. Then the alignment parameters from AreTOMO is in correct order, but the handness of tomogram reconstructed by WARP will be flipped!
 ```
  ~/test/warp/Release/linux-x64/WarpTools ts_import_alignments --settings warp_tiltseries.settings --alignments warp_tiltseries/tiltstack/ --alignment_angpix 19.312
 ```
