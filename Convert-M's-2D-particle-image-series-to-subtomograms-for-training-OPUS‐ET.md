@@ -81,7 +81,7 @@ dsdsh analyze . 36 8 20
 In this command, the arguments after ```analyze``` are analysis hyperparameters:
 * ```.``` - use the current directory as the result folder (where the training outputs are stored).
 * ```36``` – analyze the model at epoch 36 (i.e., use the checkpoint saved after 36 epochs, i.e., weights.36.pkl and z.36.pkl).
-* ```8``` – use an 8-dimensional composition latent space for principal component analysis (PCA).
+* ```8``` – select the first 8 principal components from the principal component analysis on composition/conformation latent space (PCA).
 * ```20``` – run k-means clustering with 20 clusters, and reconstruct 20 representative conformations (e.g., cluster centers or sampled states) from the latent space.
 
 The sampling results will be written to the folders ```analyze.36``` and ```defanalyze.36```.
