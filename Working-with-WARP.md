@@ -334,11 +334,11 @@ The training is performed by calling
 dsd train_tomo matching26s.star --poses matching26s_pose_euler.pkl -n 50 -b 8 --zdim 12 --lr 6e-5 --num-gpus 4 --multigpu --beta-control 0.5 \
  -o . -r mask.mrc --split deep_splt.pkl --lamb 0.6 --bfactor 3.5 --valfrac 0.1 --templateres 176 --tmp-prefix tmp \
 --datadir /work/jpma/luo/tomo/warp_DEF/metadata/warp_tiltseries/ --angpix 3.37 --downfrac 1. --estpose --plot \
---warp --tilt-step 2 --tilt-range 50 --ctfalpha 0.5 --ctfbeta 0.5
+--warp --tilt-step 2 --tilt-range 50 --ctfalpha 0. --ctfbeta 1.
 ```
 In the above command, the important parameters are ```--poses```, ```--datadir```, ```--angpix```, ```num-gpus```, ```--tilt-step```, ```--tilt-range```, ```--ctfalpha```, and ```--ctfbeta```, 
 ```poses``` specifies the pose pickle file we have prepared. ```datadir``` specifies the root directory of ```subtomo```. ```angpix``` specifies the angstrom per pixel value of the subtomogram. ```num-gpus``` specifies the number of GPUs utlilized by OPUS-ET. If you have a cluster with 4 gpus, you can set it to be 4.
-```--tilt-range``` specifies the range of tilt angles, which is from ```-50``` to ```50``` in this case, and ```--tilt-step``` specifies the interval between successive tilt angles, which is ```2``` in this case, and ```--warp``` will enable ```io``` in WARP style. ```--ctfalpha``` controls the level of ctf correction applied to subtomogram, and ```--ctfbeta``` controls the power of ctf correction applied to reconstruction from OPUS-ET. Increasing ```--ctfbeta``` will amplify intensity variations in the reconstructed volume, which can be problematic if the overall intensity range becomes excessively large. If the intensity distribution in your dataset varies strongly between particles, we recommend setting ```--ctfalpha 0.5 --ctfbeta 0.5```. For example, this configuration works well on the ATP synthase dataset from EMPIAR-11830 (C. reinhardtii), where some particles exhibit intensities that are tens of times stronger than others. In more typical cases, you can simply use ```--ctfalpha 0 --ctfbeta 1```, which corresponds to training on phase-flipped subtomograms with full CTF correction applied on the OPUS-ET reconstruction. Ommiting ```--estpose``` if pose parameter estimation leads to nan during training.
+```--tilt-range``` specifies the range of tilt angles, which is from ```-50``` to ```50``` in this case, and ```--tilt-step``` specifies the interval between successive tilt angles, which is ```2``` in this case, and ```--warp``` will enable ```io``` in WARP style. ```--ctfalpha``` controls the level of ctf correction applied to subtomogram, and ```--ctfbeta``` controls the power of ctf correction applied to reconstruction from OPUS-ET. In most cases, you can simply use ```--ctfalpha 0 --ctfbeta 1```, which corresponds to training on phase-flipped subtomograms with full CTF correction applied on the OPUS-ET reconstruction. Increasing ```--ctfbeta``` will amplify intensity variations in the reconstructed volume, which can be problematic if the overall intensity range becomes excessively large. If the intensity distribution in your dataset varies strongly between particles, we recommend setting ```--ctfalpha 0.5 --ctfbeta 0.5```, namely, lowering ```ctfbeta``` to increase the ctfvalue, and multiplying ctf to lower the contrast of input. For example, this configuration works well on the ATP synthase dataset from EMPIAR-11830 (C. reinhardtii), where some particles exhibit intensities that are tens of times stronger than others. Ommiting ```--estpose``` if pose parameter estimation leads to nan during training.
 
 More conveniently and efficiently, we can train OPUS-ET using ```torchrun```,
 ```
@@ -359,18 +359,18 @@ Then,
 horovodrun -np 4 dsd train_tomo_hvd matching26s.star --poses matching26s_pose_euler.pkl -n 50 -b 8 --zdim 12 --lr 6e-5 --num-gpus 1 --multigpu --beta-control 0.5 \
  -o . -r mask.mrc --split deep_splt.pkl --lamb 0.6 --bfactor 3.5 --valfrac 0.1 --templateres 176 --tmp-prefix tmp \
 --datadir /work/jpma/luo/tomo/warp_DEF/metadata/warp_tiltseries/ --angpix 3.37 --downfrac 1. --estpose --plot \
---warp --tilt-step 2 --tilt-range 50 --ctfalpha 0.5 --ctfbeta 0.5
+--warp --tilt-step 2 --tilt-range 50 --ctfalpha 0. --ctfbeta 1.
 ```
 Note that, we changed num-gpus to 1 since each process now only occupies 1 gpu. This version is faster than the default ```dsd train_tomo```.
 
 
 To resume training from a checkpoint, using
 ```
-dsd train_tomo matching26s.star --poses matching26s_pose_euler.pkl -n 50 -b 8 --zdim 12 --lr 6e-5 --num-gpus 4 --multigpu --beta-control 0.5 -o . -r mask.mrc --split deep_splt.pkl --lamb 0.6 --bfactor 3.5 --valfrac 0.1 --templateres 176 --tmp-prefix tmp --datadir /work/jpma/luo/tomo/warp_DEF/metadata/warp_tiltseries/ --angpix 3.37 --downfrac 1. --estpose --plot --warp --tilt-step 2 --tilt-range 50 --load weights.19.pkl --latents z.19.pkl --ctfalpha 0.5 --ctfbeta 0.5
+dsd train_tomo matching26s.star --poses matching26s_pose_euler.pkl -n 50 -b 8 --zdim 12 --lr 6e-5 --num-gpus 4 --multigpu --beta-control 0.5 -o . -r mask.mrc --split deep_splt.pkl --lamb 0.6 --bfactor 3.5 --valfrac 0.1 --templateres 176 --tmp-prefix tmp --datadir /work/jpma/luo/tomo/warp_DEF/metadata/warp_tiltseries/ --angpix 3.37 --downfrac 1. --estpose --plot --warp --tilt-step 2 --tilt-range 50 --load weights.19.pkl --latents z.19.pkl --ctfalpha 0. --ctfbeta 1.
 ```
 ,
 ```
-horovodrun -np 4 dsd train_tomo_hvd matching26s.star --poses matching26s_pose_euler.pkl -n 50 -b 8 --zdim 12 --lr 6e-5 --num-gpus 1 --multigpu --beta-control 0.5 -o . -r mask.mrc --split deep_splt.pkl --lamb 0.6 --bfactor 3.5 --valfrac 0.1 --templateres 176 --tmp-prefix tmp --datadir /work/jpma/luo/tomo/warp_DEF/metadata/warp_tiltseries/ --angpix 3.37 --downfrac 1. --estpose --plot --warp --tilt-step 2 --tilt-range 50 --load weights.19.pkl --latents z.19.pkl --ctfalpha 0.5 --ctfbeta 0.5
+horovodrun -np 4 dsd train_tomo_hvd matching26s.star --poses matching26s_pose_euler.pkl -n 50 -b 8 --zdim 12 --lr 6e-5 --num-gpus 1 --multigpu --beta-control 0.5 -o . -r mask.mrc --split deep_splt.pkl --lamb 0.6 --bfactor 3.5 --valfrac 0.1 --templateres 176 --tmp-prefix tmp --datadir /work/jpma/luo/tomo/warp_DEF/metadata/warp_tiltseries/ --angpix 3.37 --downfrac 1. --estpose --plot --warp --tilt-step 2 --tilt-range 50 --load weights.19.pkl --latents z.19.pkl --ctfalpha 0. --ctfbeta 1.
 ```
 or
 
