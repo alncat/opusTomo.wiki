@@ -487,7 +487,7 @@ To prepare input files for training OPUS-ET with multibody dynamics, you should 
 
 <img width="444.5" height="326" alt="image" src="https://github.com/user-attachments/assets/6c9016f0-6709-4c13-80a6-25a49c7699d1" />
 
-Next, you can create masks for different rigid bodies. In this step, we create masks without any smoothing using
+Next, you can create masks for different rigid bodies for defining their shape statitistics, i.e., center of mass and principal axes. Hence, in this step, we create masks without any smoothing using
 ```
 relion_mask_create --i atp_mask.mrc --o mask.mrc --ini_threshold 0.02 --j 8
 ```
@@ -521,7 +521,7 @@ or
 ```
 torchrun --nproc_per_node=4 -m cryodrgn.commands.train_tomo_dist -m matpfull_expanded.star --poses matpfull_expanded_pose_euler.pkl -n 50 -b 8 --zdim 12 --lr 3.5e-5 --num-gpus 4 --multigpu --beta-control 0.6 -o . -r ../zatpmulti5/atpmask.mrc --split deep_splt.pkl --lamb 0.3 --bfactor 10. --valfrac 0.1 --templateres 192 --tmp-prefix tmp --datadir /work/jpma/luo/tomo/visual_pro/metadata/warp_tiltseries/ --angpix 2.72 --downfrac 1. --plot --warp --tilt-range 69 --tilt-step 3 --estpose --ctfalpha 0.5 --ctfbeta 0.5 --masks ../atp2bodies.pkl
 ```
-The argument ```--masks``` will enable rigid-body dynamics and tell OPUS-ET to load the definition of dynamics model from ```atp2bodies.pkl```. We used a relative large bfactor in this case since premultiply with ctf to input subtomogram will lower its
+The argument ```--masks``` will enable rigid-body dynamics and tell OPUS-ET to load the definition of dynamics model from ```atp2bodies.pkl```. We used a relative large bfactor in this case since premultiplying CTF to input subtomogram will lower its
 contrast. Hence, we increase the contrast of inputs by bfactor sharpening with large bfactor.
 
 ## Result analysis
