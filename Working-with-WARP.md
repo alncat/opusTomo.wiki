@@ -438,7 +438,7 @@ mpirun -np 24 relion_reconstruct_mpi --i ../optomo/z26s/union.star --o maps/atp1
 ```
 
 You can also use **pyTOM** to obtain subtomogram averages, e.g., 
-first of all, split the starfile according to subset, resulting in two starfiles for independent subsets, and convert them to xml files
+first of all, split the starfile according to subset, resulting in two starfiles for independent subsets,
 ```
 import starfile
 import pandas as pd
@@ -449,7 +449,7 @@ import sys
 file_name = sys.argv[1]
 df = starfile.read(file_name + '.star')
 #df = df.groupby('rlnImageName').first().reset_index() #for removing symmetry expansion
-df['rlnRandomSubset'] = df.index % 2 + 1
+df['rlnRandomSubset'] = df.index % 2 + 1 #even odd split
 
 print(f'write out {len(df)} particles to {file_name}30')
 starfile.write(df[df['rlnRandomSubset'] == 1], file_name+'1.star')
@@ -457,6 +457,7 @@ starfile.write(df[df['rlnRandomSubset'] == 2], file_name+'2.star')
 starfile.write(df, file_name+'all.star')
 sys.exit(0)
 ```
+and convert them to xml files
 ```
 convert.py -f union1.star --o xml
 ```
