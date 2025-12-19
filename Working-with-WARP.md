@@ -440,12 +440,35 @@ mpirun -np 24 relion_reconstruct_mpi --i ../optomo/z26s/union.star --o maps/atp1
 You can also use **pyTOM** to obtain subtomogram averages, e.g., 
 first of all, split the starfile according to subset, resulting in two starfiles for independent subsets, and convert them to xml files
 ```
+import starfile
+import pandas as pd
+import numpy as np
+import os
+import sys
+
+file_name = sys.argv[1]
+df = starfile.read(file_name + '.star')
+#df = df.groupby('rlnImageName').first().reset_index() #for removing symmetry expansion
+df['rlnRandomSubset'] = df.index % 2 + 1
+
+print(f'write out {len(df)} particles to {file_name}30')
+starfile.write(df[df['rlnRandomSubset'] == 1], file_name+'1.star')
+starfile.write(df[df['rlnRandomSubset'] == 2], file_name+'2.star')
+starfile.write(df, file_name+'all.star')
+sys.exit(0)
+```
+```
 convert.py -f union1.star --o xml
 ```
 second, using ```average.py``` in pyTOM to perform subtomogram averaging,
 ```
 average.py -p union1.xml -a maps/atp1.mrc -g 0 -c 1 -s
 ```
+lastly, correct the angpix in header using **IMOD** since **pyTOM outputs mrc with angpix 1**,
+```
+alterheader maps/atp1.mrc -d 3.37,3.37,3.37
+```
+where ```3.37``` is the angpix of the subtomogram used in reconstruction.
 
 Using the command below to create a specie in M, 
 ```
