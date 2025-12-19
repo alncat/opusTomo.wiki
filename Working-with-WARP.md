@@ -436,6 +436,17 @@ where the last argument is the angstrom per pixel value of the tilt series. Then
 ```
 mpirun -np 24 relion_reconstruct_mpi --i ../optomo/z26s/union.star --o maps/atp1.mrc --ctf --skip_gridding --3d_rot --subset 1
 ```
+
+You can also use **pyTOM** to obtain subtomogram averages, e.g., 
+first of all, split the starfile according to subset, resulting in two starfiles for independent subsets, and convert them to xml files
+```
+convert.py -f union1.star --o xml
+```
+second, using ```average.py``` in pyTOM to perform subtomogram averaging,
+```
+average.py -p union1.xml -a maps/atp1.mrc -g 0 -c 1 -s
+```
+
 Using the command below to create a specie in M, 
 ```
 ~/test/warp/Release/linux-x64/MTools create_species --population m/riboori.population --name atpc2 --diameter 320 --sym C2 --temporal_samples 1 --half1 warp_tiltseries/maps/atp1.mrc --half2 warp_tiltseries/maps/atp2.mrc --mask warp_tiltseries/maps/atpmask.mrc --particles_relion optomo/z26s/union.star --angpix_resample 1.96 --lowpass 15
