@@ -450,7 +450,7 @@ You can convert the starfile in WARP/M's format to relion's format before reimpo
 ```
 dsdsh convert_warp atp_particles.star 1.96
 ```
-You should set the correct value for ```angpix``` (last argument) in the above script since the starfile from WARP/M uses coordinate in absolute unit, angpix.
+You should set the correct value for ```angpix``` (last argument) in the above script since the starfile from WARP/M uses coordinate in absolute unit, angpix. Moreover, you can specify the voltage and spherical aberration via ```--kv 300 --cs 2.7```, respectively.
 
 After conversion, you can directly import the ```***_relion.star``` file in the species folder into WARP to reconstruct subtomograms. 
 For example, suppose the specie is in ```m/species/26s_b8555e5d```, the following command can export subtomograms,
