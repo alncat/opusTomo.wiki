@@ -307,6 +307,10 @@ Here, the arguments after dsdsh prepare are, respectively:
 1. the STAR filename (matching26s.star),
 2. the pixel size in Ångström (3.37),
 3. the subtomogram box size (128, for 128×128×128 volumes in this example).
+or equivalently,
+```
+dsd parse_pose_star matching26s.star -D 128 --Apix 3.37
+```
 
 This command will produce a file named ```matching26s_pose_euler.pkl```, which stores the pose parameters of all subtomograms.
 
@@ -410,6 +414,10 @@ The above command create 10 volumes along PC9. You can visualize them as movie u
 To get the subtomograms in each cluster, you can extract the STAR file for each cluster using
 ```
 dsdsh parse_pose matching26s.star 128 3.37 . 39 20
+```
+or equivalently,
+```
+dsd parse_pose_star matching26s.star -D 128 --Apix 3.37 --labels analyze.39/kmeans20/labels.pkl --outdir analyze.39/kmeans20/
 ```
 You can then find the starfile for each cluster in ```analyze.29/kmeans20``` with the name ```pre*.star```. Normally, we join classes with similar maps to form a bigger cluster.
 The classes can be joined using ```combine_star``` command in opus-et and exported to other software such as pyTOM and WARP/M for further refinements!
