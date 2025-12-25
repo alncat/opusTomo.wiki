@@ -409,6 +409,8 @@ dsdsh eval_vol . 39 pc 9 3.37
 ```
 The reconstructed volumes are in ```analyze.39/pc9/```.
 The above command create 10 volumes along PC9. You can visualize them as movie using ```vseries``` command in ChimeraX.
+OPUS-ET implements a more complex focused analysis method, which allows you to perform a second round of filtering by focusing on
+selected clusters from the first round of clustering. Check out Readme file for more details!
 
 ### Retrieving subtomograms
 To get the subtomograms in each cluster, you can extract the STAR file for each cluster using
