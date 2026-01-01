@@ -307,7 +307,7 @@ Here, the arguments after dsdsh prepare are, respectively:
 1. the STAR filename (matching26s.star),
 2. the pixel size in Ångström (3.37),
 3. the subtomogram box size (128, for 128×128×128 volumes in this example).
-or equivalently,
+Or equivalently, via, 
 ```
 dsd parse_pose_star matching26s.star -D 128 --Apix 3.37
 ```
@@ -417,12 +417,12 @@ To get the subtomograms in each cluster, you can extract the STAR file for each 
 ```
 dsdsh parse_pose matching26s.star 128 3.37 . 39 20
 ```
-or equivalently,
+or equivalently, via,
 ```
 dsd parse_pose_star matching26s.star -D 128 --Apix 3.37 --labels analyze.39/kmeans20/labels.pkl --outdir analyze.39/kmeans20/
 ```
-You can then find the starfile for each cluster in ```analyze.29/kmeans20``` with the name ```pre*.star```. Normally, we join classes with similar maps to form a bigger cluster.
-The classes can be joined using ```combine_star``` command in opus-et and exported to other software such as pyTOM and WARP/M for further refinements!
+You can then find the starfile for each cluster in ```analyze.29/kmeans20``` with the name ```pre*.star```. Normally, we need to join classes with similar maps to form a bigger cluster.
+The classes can be joined using ```combine_star``` command in OPUS-ET and exported to other software such as pyTOM and WARP/M for further refinements!
 
 For example, you can use
 ```
@@ -440,7 +440,7 @@ Before importing the cluster, you should split the starfile into two halves, and
 
 You can perform the conversion using
 ```
-dsdsh convert_star union.star 1.96
+dsdsh convert_star union.star 3.37
 ```
 where the last argument is the angstrom per pixel value of the tilt series. Then reconstructing the map for each subset ```1 or 2``` using the command inside the ```warp_tiltseries``` folder,
 ```
@@ -471,11 +471,11 @@ and convert them to xml files
 ```
 convert.py -f union1.star --o xml
 ```
-second, using ```average.py``` in pyTOM to perform subtomogram averaging,
+Second, using ```average.py``` in pyTOM to perform subtomogram averaging,
 ```
 average.py -p union1.xml -a maps/atp1.mrc -g 0 -c 1 -s
 ```
-lastly, correct the angpix in header using **IMOD** since **pyTOM outputs mrc with angpix 1**,
+Lastly, correct the angpix in header using **IMOD** since **pyTOM outputs mrc with angpix 1**,
 ```
 alterheader maps/atp1.mrc -d 3.37,3.37,3.37
 ```
