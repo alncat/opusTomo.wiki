@@ -468,6 +468,11 @@ starfile.write(df[df['rlnRandomSubset'] == 2], file_name+'2.star')
 starfile.write(df, file_name+'all.star')
 sys.exit(0)
 ```
+Note that there is a line ```df = df.groupby('rlnImageName').first().reset_index() #for removing symmetry expansion```
+in the above script. This line should be enabled if your starfile have been expanded according to symmetry, and you
+would like to get the particle set before expansion. Enabling it will keep
+only one of the expanded copies in the starfiles.
+ 
 and convert them to xml files
 ```
 convert.py -f union1.star --o xml
