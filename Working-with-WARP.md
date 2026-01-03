@@ -36,7 +36,14 @@ Secondly, export downsampled tilt stack and perform alignment in AreTOMO. All ti
 ```
 ~/test/warp/Release/linux-x64/WarpTools ts_stack --settings warp_tiltseries.settings --angpix 19.312
 ```
-Thirdly, import the alignment parameters from AreTOMO, which are stored in ```warp_tiltseries/tiltstack/$TS/$TS.xf``` and ```warp_tiltseries/tiltstack/$TS/$TS.tlt```.
+The alignment by **AreTOMO 2** can be performed using the follwing command,
+
+```
+~/soft/AreTomo2/AreTomo2 -InMrc $1.st -OutMrc $1_down.mrc -OutBin 1 -AngFile $1.rawtlt -OutImod 2 -VolZ 256 -Gpu 1 -AlignZ 100 -FlipVol 1 -FlipInt 1 -DarkTol 0.1 -Wbp 1
+```
+The meanings of arugments are explained in AreTOMO's manual.
+
+Thirdly, import the alignment parameters from **AreTOMO**, which should be stored in ```warp_tiltseries/tiltstack/$TS/$TS.xf``` and ```warp_tiltseries/tiltstack/$TS/$TS.tlt``` to be recognized by **WarpTools**. You can copy them to the specified folder ```warp_tiltseries/tiltstack/$TS/```.
 
 ⚠️**Important**
 
@@ -50,10 +57,12 @@ If they are in reverse order, remember to reverse ```warp_tiltseries/tiltstack/$
 tac $TS.tlt > $TS.tlt
 tac $TS.xf > $TS.xf
 ```
-Another possible case is that you have included ```--dont_invert``` when importing tilt series. Then the alignment parameters from AreTOMO is in correct order, but the handness of tomogram reconstructed by WARP will be flipped!
+Another possible case is that you have included ```--dont_invert``` when importing tilt series. Then the alignment parameters from AreTOMO is in the correct order (ascending), but the handness of tomogram reconstructed by WARP will be flipped! This is ok for further processing but you need to flip the handness of template before template matching.
+
 ```
  ~/test/warp/Release/linux-x64/WarpTools ts_import_alignments --settings warp_tiltseries.settings --alignments warp_tiltseries/tiltstack/ --alignment_angpix 19.312
 ```
+
 Fourthly, estimate ctf (check WarpTools's tutorial) and reconstruct the tomograms,
 ```
 ~/test/warp/Release/linux-x64/WarpTools ts_ctf --settings warp_tiltseries.settings --range_high 7 --defocus_max 8
@@ -198,7 +207,7 @@ export LD_LIBRARY_PATH=/work/home/alncat/.conda/envs/warp_build/lib/:$LD_LIBRARY
 export LD_LIBRARY_PATH=/work/home/alncat/test/warp/Release/linux-x64/publish/:$LD_LIBRARY_PATH
 ```
 Here we assume:
-* the modified WARP is installed in ~/work/home/alncat/test/warp/, and
+* the modified WARP is installed in /work/home/alncat/test/warp/, and
 * the conda environment used to build/run the modified WARP is named warp_build.
 
 You can then export the template matching results using the following command
