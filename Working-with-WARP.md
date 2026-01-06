@@ -322,6 +322,13 @@ dsd parse_pose_star matching26s.star -D 128 --Apix 3.37
 ```
 
 This command will produce a file named ```matching26s_pose_euler.pkl```, which stores the pose parameters of all subtomograms.
+For macromolecules with certain symmetries, we recommend to expand the starfile using the corresponding symmetries before training, which is 
+equivalent to augment the candidate rotation angles for each subtomogram. Then, the subtomograms with the correct symmetry will be mapped to the same region in the latent space during training.
+The symmetry expansion can be preformed by using **Relion**, e.g.,
+```
+relion_particle_symmetry_expand --i matching26s.star --sym C2
+```
+The default output starfile is named as ```expanded.star```. You can then create a pickle file using ```expanded.star```.
 
 Next, we need to create a mask for training (conceptually similar to mask creation in WARP/M, but here we typically use a softer mask). In most cases, a simple spherical mask generated with PyTOM is sufficient:
 ```
