@@ -436,6 +436,7 @@ For example, for a dataset with a large number of subtomograms, 20 classes is of
 The class 6 and class 8 in the first round of clustering might be hard to separate, you can perform a second round of clustering focusing 
 on them, resulting in,
 <img width="640" height="480" alt="image" src="https://github.com/user-attachments/assets/10ddf552-b20d-4306-b914-8e2356d7a428" />
+
 The separation between classes 0-5, class 14 and other classes then becomes clearer.
 
 ### Retrieving subtomograms
