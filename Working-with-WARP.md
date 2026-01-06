@@ -432,6 +432,7 @@ selected clusters from the first round of clustering. Check out Readme file for 
 
 For example, for a dataset with a large number of subtomograms, 20 classes is often too coarse,
 <img width="640" height="480" alt="image" src="https://github.com/user-attachments/assets/67a12d40-bdc8-4e72-bc25-55c74103ea2e" />
+
 The class 6 and class 8 in the first round of clustering might be hard to separate, you can perform a second round of clustering focusing 
 on them, resulting in,
 <img width="640" height="480" alt="image" src="https://github.com/user-attachments/assets/10ddf552-b20d-4306-b914-8e2356d7a428" />
