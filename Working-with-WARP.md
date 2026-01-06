@@ -322,6 +322,7 @@ dsd parse_pose_star matching26s.star -D 128 --Apix 3.37
 ```
 
 This command will produce a file named ```matching26s_pose_euler.pkl```, which stores the pose parameters of all subtomograms.
+
 For macromolecules with certain symmetries, we recommend to expand the starfile using the corresponding symmetries before training, which is 
 equivalent to augment the candidate rotation angles for each subtomogram. Then, the subtomograms with the correct symmetry will be mapped to the same region in the latent space during training.
 The symmetry expansion can be preformed by using **Relion**, e.g.,
@@ -428,6 +429,13 @@ The reconstructed volumes are in ```analyze.39/pc9/```.
 The above command create 10 volumes along PC9. You can visualize them as movie using ```vseries``` command in ChimeraX.
 OPUS-ET implements a more complex focused analysis method, which allows you to perform a second round of filtering by focusing on
 selected clusters from the first round of clustering. Check out Readme file for more details!
+
+For example, for a dataset with a large number of subtomograms, 20 classes is often too coarse,
+<img width="640" height="480" alt="image" src="https://github.com/user-attachments/assets/67a12d40-bdc8-4e72-bc25-55c74103ea2e" />
+The class 6 and class 8 in the first round of clustering might be hard to separate, you can perform a second round of clustering focusing 
+on them, resulting in,
+<img width="640" height="480" alt="image" src="https://github.com/user-attachments/assets/10ddf552-b20d-4306-b914-8e2356d7a428" />
+The separation between classes 0-5, class 14 and other classes then becomes clearer.
 
 ### Retrieving subtomograms
 To get the subtomograms in each cluster, you can extract the STAR file for each cluster using
