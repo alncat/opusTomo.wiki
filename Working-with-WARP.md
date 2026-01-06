@@ -76,7 +76,7 @@ https://github.com/SBC-Utrecht/PyTom/wiki/Template-matching￼
 
 The resulting subtomograms and poses from PyTOM can then be passed into OPUS-ET, which filters and refines the template matching results to isolate a structurally homogeneous set of particles for downstream analysis.
 
-The WARP project is normally organized as:
+A WARP project is organized as:
 ```
 tomostar #directory containing starfiles with information for all tilt series
 warp_tiltseries #directory with all tilt series
@@ -158,7 +158,7 @@ The conversion of ```rlnMicrographName``` field can be done by using the command
 dsdsh convert_pytom TS_026_26s.star TS_026
 ```
 
-Once the blank line is removed and rlnMicrographName is adjusted, the STAR file will be compatible with both OPUS-ET and the WARP/M pipeline. Normally, the STAR file looks like
+Once the blank line is removed and rlnMicrographName is adjusted, the STAR file will be compatible with both OPUS-ET and the WARP/M pipeline. The STAR file looks like
 ```
 data_
 
@@ -192,7 +192,7 @@ for dir in *.xml; do
     fi
 done
 ```
-Since the information for tilt series are stored as ```$mic.xml``` in WARP, the above script loops through the xml files for all tilt series in the ```warp_tiltseries``` directory, and processes all the template matching results which are stored in ```../26s``` with name ```$base_26s.star```. Since pyTOM and OPUS-ET normally reside in different environment, you can execute ```sh con.sh $base 26s``` in the first pass with pyTOM activated, then switch to ```dsdsh convert_pytom $base\_26s.star $base``` in the second pass with OPUS-ET activated. 
+Since the information for tilt series are stored as ```$mic.xml``` in WARP, the above script loops through the xml files for all tilt series in the ```warp_tiltseries``` directory, and processes all the template matching results which are stored in ```../26s``` with name ```$base_26s.star```. Since pyTOM and OPUS-ET reside in different environment, you can execute ```sh con.sh $base 26s``` in the first pass with pyTOM activated, then switch to ```dsdsh convert_pytom $base\_26s.star $base``` in the second pass with OPUS-ET activated. 
 
 When the template matching results for each tilt series are converted into WARP-compatible format and stored as ```$base_norm.star``` with a ```_norm.star``` suffix, you are ready to export subtomograms!
 
@@ -448,7 +448,7 @@ or equivalently, via,
 ```
 dsd parse_pose_star matching26s.star -D 128 --Apix 3.37 --labels analyze.39/kmeans20/labels.pkl --outdir analyze.39/kmeans20/
 ```
-You can then find the starfile for each cluster in ```analyze.29/kmeans20``` with the name ```pre*.star```. Normally, we need to join classes with similar maps to form a bigger cluster.
+You can then find the starfile for each cluster in ```analyze.29/kmeans20``` with the name ```pre*.star```. Usually we need to join classes with similar maps to form a bigger cluster.
 The classes can be joined using ```combine_star``` command in OPUS-ET and exported to other software such as pyTOM and WARP/M for further refinements!
 
 For example, you can use
@@ -518,10 +518,11 @@ Using the command below to create a specie in M,
 ~/test/warp/Release/linux-x64/MTools create_species --population m/riboori.population --name atpc2 --diameter 320 --sym C2 --temporal_samples 1 --half1 warp_tiltseries/maps/atp1.mrc --half2 warp_tiltseries/maps/atp2.mrc --mask warp_tiltseries/maps/atpmask.mrc --particles_relion optomo/z26s/union.star --angpix_resample 1.96 --lowpass 15
 ```
 After creating the species, you can perform refinement in M.
-Normally, we can use the following command to perform pose and ctf refinement,
+We can use the following command to perform pose and ctf refinement,
 ```
 nohup ~/test/warp/Release/linux-x64/publish/MCore --population m/riboori.population --refine_imagewarp 4x4 --refine_particles --ctf_defocus --perdevice_refine 1 >logr 2> err&
 ```
+You can experiment with more refinement settings according to WARP's tutorial.
 After obtaining a high-resolution consensus reconstruction, you can reimport the ```xx_particles.star``` from M into WARP (containing the refined poses!), which is in the species folder. 
 You can convert the starfile in WARP/M's format to relion's format before reimporting.
 ```
@@ -608,7 +609,7 @@ torchrun --nproc_per_node=4 -m cryodrgn.commands.train_tomo_dist ../zribo_test/m
 ```
 
 ## Result analysis
-After training with multi-body dynamics, there are an additonal conformation latent space to be explored. We normally use PCA in conformation latent space to reconstruct multi-body movements. For example,
+After training with multi-body dynamics, there are an additonal conformation latent space to be explored. We can use PCA in conformation latent space to reconstruct multi-body movements. For example,
 
 ```
 dsdsh eval_vol . 15 dpc 1 2.72 --kmeans 20 --dfk 5 --masks ../atp2bodies.pkl
