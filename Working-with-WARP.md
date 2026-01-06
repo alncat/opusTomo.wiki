@@ -590,7 +590,9 @@ The input file for training OPUS-ET with multibody dynamics can then be prepared
 ```
 dsdsh prepare_multi atp.star 180 2.72 2-bodies.star 2 --outmasks atp2bodies
 ```
-The metadata file the rigid bodies are stored in ```atp2bodies.pkl```. The command for training OPUS-ET with rigid-body dynamics is:
+The metadata defining the rigid bodies are stored in ```atp2bodies.pkl```. 
+
+The command for training OPUS-ET with rigid-body dynamics is:
 ```
 dsd train_tomo matpfull_expanded.star --poses matpfull_expanded_pose_euler.pkl -n 50 -b 8 --zdim 12 --lr 3.5e-5 --num-gpus 4 --multigpu --beta-control 0.6 -o . -r ../zatpmulti5/atpmask.mrc --split deep_splt.pkl --lamb 0.3 --bfactor 10. --valfrac 0.1 --templateres 192 --tmp-prefix tmp --datadir /work/jpma/luo/tomo/visual_pro/metadata/warp_tiltseries/ --angpix 2.72 --downfrac 1. --plot --warp --tilt-range 69 --tilt-step 3 --estpose --ctfalpha 0.5 --ctfbeta 0.5 --masks ../atp2bodies.pkl
 ```
@@ -598,8 +600,12 @@ or
 ```
 torchrun --nproc_per_node=4 -m cryodrgn.commands.train_tomo_dist -m matpfull_expanded.star --poses matpfull_expanded_pose_euler.pkl -n 50 -b 8 --zdim 12 --lr 3.5e-5 --num-gpus 4 --multigpu --beta-control 0.6 -o . -r ../zatpmulti5/atpmask.mrc --split deep_splt.pkl --lamb 0.3 --bfactor 10. --valfrac 0.1 --templateres 192 --tmp-prefix tmp --datadir /work/jpma/luo/tomo/visual_pro/metadata/warp_tiltseries/ --angpix 2.72 --downfrac 1. --plot --warp --tilt-range 69 --tilt-step 3 --estpose --ctfalpha 0.5 --ctfbeta 0.5 --masks ../atp2bodies.pkl
 ```
-The argument ```--masks``` will enable rigid-body dynamics and tell OPUS-ET to load the definition of dynamics model from ```atp2bodies.pkl```. We used a relative large bfactor in this case since premultiplying CTF to input subtomogram will lower its
-contrast. Hence, we increase the contrast of inputs by bfactor sharpening with large bfactor.
+Namely, you just need to append an argument ```--masks``` to let OPUS-ET load the definition of dynamics model from ```atp2bodies.pkl```, and train with multi-body dynamics. In this case, we used a relative large bfactor in this case since premultiplying CTF to input subtomogram will lower its
+contrast. Hence, we increase the contrast of inputs by bfactor sharpening with large bfactor. 
+Normally, we use settings like
+```
+torchrun --nproc_per_node=4 -m cryodrgn.commands.train_tomo_dist ../zribo_test/matching80s.star --poses ../zribo_test/matching80s_pose_euler.pkl -n 60 -b 8 --zdim 12 --lr 4.e-5 --num-gpus 4 --multigpu --beta-control 0.5 -o . -r ../zribo_test/mask.mrc --split deep_splt.pkl --lamb 0.5 --bfactor 4. --valfrac 0.1 --templateres 160 --tmp-prefix tmp --datadir /work/jpma/luo/tomo/warp_DEF/metadata/warp_tiltseries/ --angpix 3.37 --downfrac 1. --estpose --plot --warp --ctfalpha 0 --ctfbeta 1 --masks ../mask_params.pkl
+```
 
 ## Result analysis
 After training with multi-body dynamics, there are an additonal conformation latent space to be explored. We normally use PCA in conformation latent space to reconstruct multi-body movements. For example,
