@@ -157,10 +157,11 @@ dsdsh convert_star #split star and convert *Angst fields to pixels
 dsdsh combine_star #combine two starfiles
 ```
 
-The conversion of ```rlnMicrographName``` field can be done by using the command in opustomo,
+The conversion of ```rlnMicrographName``` field can be done by using the ```convert_pytom``` command in OPUS-ET,
 ```
 dsdsh convert_pytom TS_026_26s.star TS_026
 ```
+The convert starfile is named as ```TS_026_norm.star``` in this case.
 
 Once the blank line is removed and rlnMicrographName is adjusted, the STAR file will be compatible with both OPUS-ET and the WARP/M pipeline. The STAR file looks like
 ```
