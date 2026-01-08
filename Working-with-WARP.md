@@ -3,7 +3,7 @@ WARP (https://github.com/warpem/warp/￼) provides an excellent suite of tools f
 By directly reading the subtomograms and corresponding STAR files produced by WARP, OPUS-ET integrates seamlessly with the WARP/M pipeline. In this context, OPUS-ET could effectively replace labor-intensive 3D classification, greatly accelerating the tomography workflow. It produces homogeneous subtomogram subsets that can reach high resolution in just a few rounds, substantially reducing manual effort and iteration time.
 
 **Recommend dependecies:**
-WARP, PyTOM (https://github.com/SBC-Utrecht/PyTom), IMOD (https://bio3d.colorado.edu/imod/), Relion
+WARP, PyTOM (https://github.com/SBC-Utrecht/PyTom), IMOD (https://bio3d.colorado.edu/imod/), AreTOMO2(https://github.com/czimaginginstitute/AreTomo2), Relion
 
 # Install Modified WARP
 Our current training procedure requires input subtomograms without CTF correction and per-particle CTF parameters. To satisfy these requirements, we need to make a small modification to WARP so that it can export data in a format compatible with OPUS-ET.
