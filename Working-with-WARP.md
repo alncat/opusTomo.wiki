@@ -97,7 +97,7 @@ done
 ```
 then execute it.
 
-Thirdly, import the alignment parameters from **AreTOMO**, which should be stored in ```warp_tiltseries/tiltstack/$TS/$TS.xf``` and ```warp_tiltseries/tiltstack/$TS/$TS.tlt``` to be recognized by **WarpTools**. You can copy them to the specified folder ```warp_tiltseries/tiltstack/$TS/```.
+Thirdly, import the alignment parameters from **AreTOMO**, which are stored as ```warp_tiltseries/tiltstack/$TS/$TS.xf``` and ```warp_tiltseries/tiltstack/$TS/$TS.tlt``` to be recognized by **WarpTools**. You can copy them to the specified folder ```warp_tiltseries/tiltstack/$TS/```.
 
 ⚠️**Important**
 
@@ -107,7 +107,7 @@ negative of default tilt angles of WarpTools. The convention of tilt angles of W
 The alignment parameters from AreTOMO are stored using asceding tilt angles, while WarpTools assumes a descending order!
 
  You need to compare
-```warp_tiltseries/tiltstack/$TS/$TS.rawtlt``` with ```warp_tiltseries/tiltstack/$TS/$TS.tlt```,
+```warp_tiltseries/tiltstack/$TS/$TS.rawtlt``` with ```warp_tiltseries/tiltstack/$TS/$TS\_Imod/$TS\_st.tlt```,
 
 If they are in reverse order, remember to reverse ```warp_tiltseries/tiltstack/$TS/$TS.tlt``` and ```warp_tiltseries/tiltstack/$TS/$TS.xf``` before importing, which can be done by
 
