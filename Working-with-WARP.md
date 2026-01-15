@@ -4,10 +4,10 @@ By directly reading the subtomograms and corresponding STAR files produced by WA
 
 **Recommend software stack:**
 - WARP, (reconstruction and refinement), (https://github.com/alncat/warp/tree/alncat)
-- PyTOM (https://github.com/SBC-Utrecht/PyTom),
-- IMOD (https://bio3d.colorado.edu/imod/), (file format handling)
-- AreTOMO2(https://github.com/czimaginginstitute/AreTomo2), (tilt series alignment)
-- Relion
+- PyTOM (Template Matching and Visualization), (https://github.com/SBC-Utrecht/PyTom),
+- IMOD (file format handling), (https://bio3d.colorado.edu/imod/)
+- AreTOMO2(tilt series alignment) (https://github.com/czimaginginstitute/AreTomo2)
+- Relion (file format handling and mask creation)
 
 # Install Modified WARP
 Our current training procedure requires input subtomograms without CTF correction and per-particle CTF parameters. To satisfy these requirements, we need to make a small modification to WARP so that it can export data in a format compatible with OPUS-ET.
