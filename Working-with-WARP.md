@@ -3,7 +3,7 @@ WARP (https://github.com/warpem/warp/￼) provides an excellent suite of tools f
 By directly reading the subtomograms and corresponding STAR files produced by WARP, OPUS-ET integrates seamlessly with the WARP/M pipeline. In this context, OPUS-ET could effectively replace labor-intensive 3D classification, greatly accelerating the tomography workflow. It produces homogeneous subtomogram subsets that can reach high resolution in just a few rounds, substantially reducing manual effort and iteration time.
 
 **Recommend software stack:**
-- WARP, (reconstruction and refinement)
+- WARP, (reconstruction and refinement), (https://github.com/alncat/warp/tree/alncat)
 - PyTOM (https://github.com/SBC-Utrecht/PyTom),
 - IMOD (https://bio3d.colorado.edu/imod/), (file format handling)
 - AreTOMO2(https://github.com/czimaginginstitute/AreTomo2), (tilt series alignment)
