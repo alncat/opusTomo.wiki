@@ -620,7 +620,7 @@ For example, suppose the specie is in ```m/species/26s_b8555e5d```, the followin
 
 The output star is located in ```warp_tiltseries/matching_26sr.star```.
 
-You can then redo the whole process with refined subtomograms to analyze the structural heterogeneity of the refined specie. In this case, you can create a mask using the subtomogram average to focus on densities around the subtomogram averaging during structural heterogeneity analysis. You can even uncover multibody dynamics by creating mutlibody segmentation and preparing input files according to the tutorial in 
+You can then redo the whole process with refined subtomograms to analyze the structural heterogeneity of the refined specie. In this case, you can create a mask using the subtomogram average to focus on densities around the subtomogram average during structural heterogeneity analysis. You can even uncover multibody dynamics by creating mutlibody segmentation and preparing input files according to the tutorial in 
 https://github.com/alncat/opusDSD/wiki/Multi%E2%80%90body-structural-disentanglement-in-OPUS%E2%80%90DSD2 .
 OPUS-ET can be trained on newly reconstructed subtomograms, and uncovering structural dynamics of molecule of interest in high-resolution!
 
