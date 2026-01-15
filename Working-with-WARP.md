@@ -54,6 +54,12 @@ then, import tilt series,
 ~/test/warp/Release/linux-x64/WarpTools ts_import --mdocs mdocs/ --frameseries warp_frameseries --tilt_exposure 2.22 --min_intensity 0.3  --output tomostar
 ```
 
+and create settings (suppose the tomogram is of dimension 4096x4096x2048),
+
+```
+ ~/test/warp/Release/linux-x64/WarpTools create_settings --output warp_tiltseries.settings --folder_processing warp_tiltseries --folder_data tomostar --extension "*.tomostar" --angpix 2.3124 --exposure 3.6025 --tomo_dimensions 4096x4096x2048
+```
+
 Secondly, export downsampled tilt stack and perform alignment in **AreTOMO**. All tilt stacks are in ```warp_tiltseries/tiltstack```.
 ```
 ~/test/warp/Release/linux-x64/WarpTools ts_stack --settings warp_tiltseries.settings --angpix 19.312
