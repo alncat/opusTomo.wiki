@@ -2,7 +2,7 @@ WARP (https://github.com/warpem/warp/￼) provides an excellent suite of tools f
 
 By directly reading the subtomograms and corresponding STAR files produced by WARP, OPUS-ET integrates seamlessly with the WARP/M pipeline. In this context, OPUS-ET could effectively replace labor-intensive 3D classification, greatly accelerating the tomography workflow. It produces homogeneous subtomogram subsets that can reach high resolution in just a few rounds, substantially reducing manual effort and iteration time.
 
-**Recommend dependecies:**
+**Recommend software stack:**
 WARP, PyTOM (https://github.com/SBC-Utrecht/PyTom), IMOD (https://bio3d.colorado.edu/imod/), AreTOMO2(https://github.com/czimaginginstitute/AreTomo2), Relion
 
 # Install Modified WARP
@@ -16,6 +16,7 @@ git clone https://github.com/alncat/warp.git
 cd warp
 git checkout alncat
 ```
+
 After confirming that you are on the alncat branch, you can install WARP from source by following the “Build Warp on Linux” instructions in the official WARP repository:
 https://github.com/warpem/warp/￼
 
@@ -32,7 +33,17 @@ https://warpem.github.io/warp/user_guide/warptools/quick_start_warptools_tilt_se
 2. Proceed to ***tomogram reconstruction*** by importing alignment parameters from AreTOMO.
 
 Here, we briefly walk through the WARPTools's workflow from import tilt series and alignments.
-Firslty, import tilt series,
+First of all, import frame series and estmate frame CTF (suppose they are in ```.mrc``` format and stored in ```frames/``` directory),
+
+```
+~/test/warp/Release/linux-x64/WarpTools create_settings --folder_data frames --folder_processing warp_frameseries --output warp_frameseries.settings --extension "*.mrc" --angpix 2.3124 --exposure 3.6025
+```
+```
+~/test/warp/Release/linux-x64/WarpTools fs_motion_and_ctf --settings warp_frameseries.settings --m_grid 1x1x3 --c_grid 2x2x1 --c_range_max 7 --c_defocus_max 8 --c_use_sum --out_averages --out_average_halves
+```
+
+then, import tilt series,
+
 ```
 ~/test/warp/Release/linux-x64/WarpTools ts_import --mdocs mdocs/ --frameseries warp_frameseries --tilt_exposure 2.22 --min_intensity 0.3  --output tomostar
 ```
