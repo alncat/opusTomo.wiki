@@ -60,10 +60,20 @@ and create settings (suppose the tomogram is of dimension 4096x4096x2048),
  ~/test/warp/Release/linux-x64/WarpTools create_settings --output warp_tiltseries.settings --folder_processing warp_tiltseries --folder_data tomostar --extension "*.tomostar" --angpix 2.3124 --exposure 3.6025 --tomo_dimensions 4096x4096x2048
 ```
 
-Secondly, export downsampled tilt stack and perform alignment in **AreTOMO**. All tilt stacks are in ```warp_tiltseries/tiltstack```.
+Secondly, export downsampled tilt stack and perform alignment in **AreTOMO**. Using the command,
 ```
 ~/test/warp/Release/linux-x64/WarpTools ts_stack --settings warp_tiltseries.settings --angpix 19.312
 ```
+All tilt stacks are exported in ```warp_tiltseries/tiltstack```, which looks like
+
+```
+ls -ltr warp_tiltseries/tiltstack/20220718_TS_007/
+total 33809
+drwxr-xr-x 2 nifengyun mrics     4096 Jan 15 12:25 thumbnails
+-rw-r--r-- 1 nifengyun mrics 34604032 Jan 15 12:26 20220718_TS_007.st
+-rw-r--r-- 1 nifengyun mrics      209 Jan 15 12:26 20220718_TS_007.rawtlt
+```
+
 The alignment by **AreTOMO 2** can be performed using the follwing command,
 
 ```
