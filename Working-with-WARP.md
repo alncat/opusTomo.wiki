@@ -108,8 +108,16 @@ negative of default tilt angles of WarpTools. The convention of tilt angles of W
 If they are in reverse order, remember to reverse ```warp_tiltseries/tiltstack/$TS/$TS.tlt``` and ```warp_tiltseries/tiltstack/$TS/$TS.xf``` before importing, which can be done by
 
 ```
-tac $TS.tlt > $TS.tlt
-tac $TS.xf > $TS.xf
+for dir in *.xml; do
+    if [ -f "$dir"  ]; then
+        base=`basename $dir .xml`
+        echo $base
+        cd tiltstack/$base
+        tac $base\_Imod/$base\_st.tlt > $base.tlt
+        tac $base\_Imod/$base\_st.xf > $base.xf
+        cd -
+    fi
+done
 ```
 Another possible case is that you have included ```--dont_invert``` when importing tilt series. Then the alignment parameters from AreTOMO is in the correct order (ascending), but the handness of tomogram reconstructed by WARP will be flipped! This is ok for further processing but you need to flip the handness of template before template matching.
 
