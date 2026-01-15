@@ -29,7 +29,7 @@ OPUS-ET is highly effective at recovering the macromolecule of interest from noi
 
 The overall template matching workflow using WARP is similar to the pipeline described here:
 https://github.com/alncat/opusTomo/wiki/Filtering-Template-Matching-Results-from-PyTOM-and-Further-Refinement-in-WARP-M￼
-The main difference is that WarpTools can now handle many of these steps for you.
+The main difference is that WarpTools can now handle many of those steps for you.
 
 ## WarpTools workflow for tomogram reconstruction
 A typical workflow looks like this:
