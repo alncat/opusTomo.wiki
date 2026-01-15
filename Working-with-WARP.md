@@ -379,9 +379,10 @@ Here, the arguments after dsdsh prepare are, respectively:
 1. the STAR filename (matching26s.star),
 2. the pixel size in Ångström (3.37),
 3. the subtomogram box size (128, for 128×128×128 volumes in this example).
+
 Or equivalently, via, 
 ```
-dsd parse_pose_star matching26s.star -D 128 --Apix 3.37
+dsd parse_pose_star matching26s.star -D 128 --Apix 3.37 -o matching26s_pose_euler.pkl
 ```
 
 This command will produce a file named ```matching26s_pose_euler.pkl```, which stores the pose parameters of all subtomograms.
