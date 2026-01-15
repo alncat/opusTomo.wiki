@@ -126,6 +126,19 @@ Another possible case is that you have included ```--dont_invert``` when importi
 ```
 
 Fourthly, estimate ctf (check WarpTools's tutorial) and reconstruct the tomograms,
+Check the handness of CTF before estimation!
+```
+~/test/warp/Release/linux-x64/WarpTools ts_defocus_hand --settings warp_tiltseries.settings --check
+```
+If the result is 
+```
+Checking defocus handedness for all tilt series...
+242/242, 00:00 remaining
+Finished processing in 00:00:24
+Average correlation: 0.982
+The average correlation is positive, which means that the defocus handedness should be set to 'no flip'
+```
+You are good to go, otherwise execute ```~/test/warp/Release/linux-x64/WarpTools ts_defocus_hand --settings warp_tiltseries.settings --set_flip```
 ```
 ~/test/warp/Release/linux-x64/WarpTools ts_ctf --settings warp_tiltseries.settings --range_high 7 --defocus_max 8
 ~/test/warp/Release/linux-x64/WarpTools ts_reconstruct --settings warp_tiltseries.settings --angpix 19.312
