@@ -31,7 +31,7 @@ The overall template matching workflow using WARP is similar to the pipeline des
 https://github.com/alncat/opusTomo/wiki/Filtering-Template-Matching-Results-from-PyTOM-and-Further-Refinement-in-WARP-M￼
 The main difference is that WarpTools can now handle many of these steps for you.
 
-## WarpTools workflow
+## WarpTools workflow for tomogram reconstruction
 A typical workflow looks like this:
 1. Import tilt series into WARP and perform the standard preprocessing steps, following the WarpTools tilt-series quick-start guide:
 https://warpem.github.io/warp/user_guide/warptools/quick_start_warptools_tilt_series￼
