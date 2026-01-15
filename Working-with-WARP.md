@@ -79,7 +79,7 @@ The alignment by **AreTOMO 2** can be performed using the follwing command,
 ```
 ~/soft/AreTomo2/AreTomo2 -InMrc $1.st -OutMrc $1_down.mrc -OutBin 1 -AngFile $1.rawtlt -OutImod 2 -VolZ 256 -Gpu 1 -AlignZ 100 -FlipVol 1 -FlipInt 1 -DarkTol 0.1 -Wbp 1
 ```
-The meanings of arugments are explained in AreTOMO's manual.
+The meanings of arugments are explained in AreTOMO's manual (https://gensoft.pasteur.fr/docs/AreTomo/1.3.4/AreTomoManual_1.3.0_09292022.pdf).
 
 Thirdly, import the alignment parameters from **AreTOMO**, which should be stored in ```warp_tiltseries/tiltstack/$TS/$TS.xf``` and ```warp_tiltseries/tiltstack/$TS/$TS.tlt``` to be recognized by **WarpTools**. You can copy them to the specified folder ```warp_tiltseries/tiltstack/$TS/```.
 
