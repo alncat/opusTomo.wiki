@@ -119,8 +119,10 @@ for dir in *.xml; do
     fi
 done
 ```
-Another possible case is that you have included ```--dont_invert``` when importing tilt series. Then the alignment parameters from AreTOMO is in the correct order (ascending), but the handness of tomogram reconstructed by WARP will be flipped! This is ok for further processing but you need to flip the handness of template before template matching.
 
+Another possible case is that you have included ```--dont_invert``` when importing tilt series. Then the alignment parameters from AreTOMO is in the correct order (ascending) and you **don't need to** using ```tac``, but the handness of tomogram reconstructed by WARP will be flipped! This is ok for further processing but you need to flip the handness of template before template matching.
+
+Import alignment parameters by
 ```
  ~/test/warp/Release/linux-x64/WarpTools ts_import_alignments --settings warp_tiltseries.settings --alignments warp_tiltseries/tiltstack/ --alignment_angpix 19.312
 ```
