@@ -618,7 +618,7 @@ dsd parse_pose_star union1.star -o union1_pose_euler.pkl -D 128 --Apix 3.37
 ```
 Next, training with a fixed latent code for all images, i.e., training a decoder to represent 3d volume,
 ```
-torchrun --nproc_per_node=4 -m cryodrgn.commands.train_tomo_dist union1.star --poses union1_pose_euler.pkl -n 120 -b 12 --zdim 12 --lr 4.e-5 --num-gpus 4 --multigpu --beta-control 0.5 -o . -r ../zribo_test/mask.mrc --split deep_splt.pkl --lamb 0.5 --bfactor 4. --valfrac 0.1 --templateres 160 --tmp-prefix tmp --datadir /work/jpma/luo/tomo/warp_DEF/metadata/warp_tiltseries/ --angpix 3.37 --downfrac 1. --warp --ctfalpha 0 --ctfbeta 1 --encode-mode fixed --checkpoint 10
+torchrun --nproc_per_node=4 -m cryodrgn.commands.train_tomo_dist union1.star --poses union1_pose_euler.pkl -n 20 -b 12 --zdim 12 --lr 4.e-5 --num-gpus 4 --multigpu --beta-control 0.5 -o . -r ../zribo_test/mask.mrc --split deep_splt.pkl --lamb 0.5 --bfactor 4. --valfrac 0.1 --templateres 160 --tmp-prefix tmp --datadir /work/jpma/luo/tomo/warp_DEF/metadata/warp_tiltseries/ --angpix 3.37 --downfrac 1. --warp --ctfalpha 0 --ctfbeta 1 --encode-mode fixed --checkpoint 10
 ```
 Note that ```--encode-mode``` is set to ```fixed``` in the above command.
 
