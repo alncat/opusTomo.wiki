@@ -611,7 +611,7 @@ Lastly, correct the angpix in header using **IMOD** since **pyTOM outputs mrc wi
 alterheader maps/atp1.mrc -d 3.37,3.37,3.37
 ```
 where ```3.37``` is the angpix of the subtomogram used in reconstruction.
-You can also use OPUS-ET to generate a subtomogram average via the encode-mode ```fixed``,
+You can also use OPUS-ET to generate a subtomogram average via the encode-mode ```fixed```,
 First, prepare the pickle file for training,
 ```
 dsd parse_pose_star union1.star -o union1_pose_euler.pkl -D 128 --Apix 3.37
@@ -620,6 +620,8 @@ Next, training with a fixed latent code for all images, i.e., training a decoder
 ```
 torchrun --nproc_per_node=4 -m cryodrgn.commands.train_tomo_dist union1.star --poses union1_pose_euler.pkl -n 120 -b 12 --zdim 12 --lr 4.e-5 --num-gpus 4 --multigpu --beta-control 0.5 -o . -r ../zribo_test/mask.mrc --split deep_splt.pkl --lamb 0.5 --bfactor 4. --valfrac 0. --templateres 160 --tmp-prefix tmp --datadir /work/jpma/luo/tomo/warp_DEF/metadata/warp_tiltseries/ --angpix 3.37 --downfrac 1. --warp --ctfalpha 0 --ctfbeta 1 --encode-mode fixed --checkpoint 10
 ```
+Note that ```--encode-mode``` is set to ```fixed``` in the above command.
+
 Finally, you can use the ```tmp0.mrc``` inside your training directory as the consensus model.
 Similary, you can train OPUS-ET to get subtomgram average for the other half.
 
