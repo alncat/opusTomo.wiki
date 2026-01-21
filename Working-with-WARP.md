@@ -301,7 +301,9 @@ You can then export the template matching results using the following command
 Replace the path ```~/test/warp/Release/linux-x64/WarpTools``` according to your installation path, and specify ```--input_directory```, ```--input_pattern``` and other settings according to your experimental settings. In this command, we suppose the WARP compitable STAR file ending with ```_norm.star```, i.e., ```--input_pattern "*_norm.star" ```.
 
 **These two options, ```--output_ctf_csv --dont_correct_ctf_3d```, will tell warp to export ctf parameters as csv files, and subtomograms without ctf correction.**
-We may also consider exporting particles without normalizing 3d volume, which can be done by including an argument ```--dont_normalize_3d```. Since normalizing 3d volume will tend to increase contrast variation, which might lead to excessively large variations!
+
+Normalizing 3d volume will tend to increase contrast variation, which might lead to excessively large variations!
+We may also consider exporting particles without normalizing 3d volume, which can be done by including an argument ```--dont_normalize_3d```. 
 
 The picked subtomograms and their corresponding CTF parameter files exported by WARP are stored in the warp_tiltseries/subtomo directory. At the same time, WARP also writes out a STAR file that contains the subtomogram coordinates and paths, the paths to their CTF files, and their orientations, e.g.,
 ```
