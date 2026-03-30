@@ -182,7 +182,7 @@ convert.py -f 04_Particle_Picking/Picked_Particles/particleList_TM_$1_down.xml -
 ⚠️ Important: STAR file formatting
 
 The STAR file exported by PyTOM often contains an extra blank line between the loop_ line and the first _rlnXXX header.
-**You must remove this blank line manually (or via a script) for the STAR file to be compatible with OPUS-ET.**
+**OPUS-ET's convert_pytom can remove this line and convert the starfile to warp's format automatically.**
 
 Tomograms reconstructed by WARP typically have names ending in _<angpix>Apx.mrc, where the suffix encodes the pixel size.
 The PyTOM particle list generated from template matching is usually named:
@@ -193,23 +193,13 @@ where:
 * ```${tilt_series_name}``` is the tilt series ID (e.g. TS_026),
 * ```${species}``` is the macromolecular species name.
 
-I usually convert xml file and remove the blank line using the script ```con.sh``` inside the pyTOM project folder:
+I usually convert xml file using the script ```con.sh``` inside the pyTOM project folder:
 ```
 convert.py -f 04_Particle_Picking/Picked_Particles/particleList_TM_$1_13.48Apx_$2.xml --outname $1_$2.star --pixelSize 3.37 --binPyTom 4 -o star
-tail -n +6 $1_$2.star > tmp
-head -n 4 $1_$2.star > tmphead
-cat tmphead > $1_$2.star
-cat tmp >> $1_$2.star
-rm tmphead
-rm tmp
 ```
 ```04_Particle_Picking``` is the directory in the pyTOM project folder. 
-This script:
-1. Runs convert.py to generate $1_$2.star from the PyTOM XML.
-2. Removes the problematic blank line by:
-> * Keeping the first 4 header lines,
-> * Skipping line 5 (the blank line),
-> * Appending the rest of the file from line 6 onward.
+This script runs convert.py to generate $1_$2.star from the PyTOM XML.
+
 
 After this step, the resulting STAR file is structurally compatible with OPUS-ET.
 
@@ -240,7 +230,7 @@ dsdsh convert_pytom TS_026_26s.star TS_026
 ```
 The convert starfile is named as ```TS_026_norm.star``` in this case.
 
-Once the blank line is removed and rlnMicrographName is adjusted, the STAR file will be compatible with both OPUS-ET and the WARP/M pipeline. The STAR file looks like
+Once the rlnMicrographName is adjusted, the STAR file will be compatible with both OPUS-ET and the WARP/M pipeline. The STAR file looks like
 ```
 data_
 
