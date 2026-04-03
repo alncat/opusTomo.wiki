@@ -559,9 +559,9 @@ Before importing the cluster, you should split the starfile into two halves, and
 
 You can perform the conversion using
 ```
-dsdsh convert_star union.star 3.37
+dsdsh convert_star union.star 3.37 --subset-label 1
 ```
-where the last argument is the angstrom per pixel value of the tilt series. Then reconstructing the map for each subset ```1 or 2``` using the command inside the ```warp_tiltseries``` folder,
+where the second argument is the angstrom per pixel value of the tilt series, and ```--subset-label 1``` let the command write out the starfile for a subset. Then reconstructing the map for each subset ```1 or 2``` using the command inside the ```warp_tiltseries``` folder,
 ```
 mpirun -np 24 relion_reconstruct_mpi --i ../optomo/z26s/union.star --o maps/atp1.mrc --ctf --skip_gridding --3d_rot --subset 1
 ```
