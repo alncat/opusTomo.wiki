@@ -569,27 +569,10 @@ mpirun -np 24 relion_reconstruct_mpi --i ../optomo/z26s/union.star --o maps/atp1
 You can also use **pyTOM** to obtain subtomogram averages, e.g., 
 first of all, split the starfile according to subset, resulting in two starfiles for independent subsets,
 ```
-import starfile
-import pandas as pd
-import numpy as np
-import os
-import sys
-
-file_name = sys.argv[1]
-df = starfile.read(file_name + '.star')
-#df = df.groupby('rlnImageName').first().reset_index() #for removing symmetry expansion
-df['rlnRandomSubset'] = df.index % 2 + 1 #even odd split
-
-print(f'write out {len(df)} particles to {file_name}30')
-starfile.write(df[df['rlnRandomSubset'] == 1], file_name+'1.star')
-starfile.write(df[df['rlnRandomSubset'] == 2], file_name+'2.star')
-starfile.write(df, file_name+'all.star')
-sys.exit(0)
+dsdsh convert_star union.star 3.37 --subset-label 1 --remove-symexp
 ```
-Note that there is a line ```df = df.groupby('rlnImageName').first().reset_index() #for removing symmetry expansion```
-in the above script. This line should be enabled if your starfile have been expanded according to symmetry, and you
-would like to get the particle set before expansion. Enabling it will keep
-only one of the expanded copies in the starfiles.
+include ```--remove-symexp``` if your starfile have been expanded according to symmetry, and you
+would like to recover the particle set without expansion.
  
 and convert them to xml files
 ```
