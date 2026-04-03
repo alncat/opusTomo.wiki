@@ -412,9 +412,18 @@ Next, we need to create a mask for training (conceptually similar to mask creati
 create_mask.py -o mask.mrc -b 128 -r 46 -s 2
 ```
 where ```-o``` specifies the name of mask, ```-b``` specifies the size of mask, ```-r``` specifies the radius of sphere, and ```-s``` specifies the deviation of sphere.
+or with OPUS-ET
+```
+dsdsh create_mask half1.mrc -o mask_s.mrc --sphere-radius 32
+```
+
 For more complex cases, you can create a mask directly from an STA average using relion_mask_create. After selecting a suitable contour level that encloses the molecule of interest, you can run, for example:
 ```
 relion_mask_create --i average-FinalFiltered_24.96.mrc --o mask.mrc --ini_threshold 3.64 --extend_inimask 2 --width_soft_edge 6 --lowpass 30
+```
+or
+```
+dsdsh create_mask average-FinalFiltered_24.96.mrc -o mask.mrc --threshold 3.64 --dilate 2 --soft-edge 6
 ```
 This produces a soft-edged mask based on the STA map. However, for the purpose of filtering template matching results, a simple spherical mask is usually sufficient and often preferred.
 
