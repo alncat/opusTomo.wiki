@@ -587,6 +587,7 @@ Lastly, correct the angpix in header using **IMOD** since **pyTOM outputs mrc wi
 alterheader maps/atp1.mrc -d 3.37,3.37,3.37
 ```
 where ```3.37``` is the angpix of the subtomogram used in reconstruction.
+
 You can also use OPUS-ET to generate a subtomogram average via the encode-mode ```fixed```,
 First, prepare the pickle file for training,
 ```
