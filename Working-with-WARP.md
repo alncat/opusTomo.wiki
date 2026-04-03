@@ -416,6 +416,7 @@ or with OPUS-ET
 ```
 dsdsh create_mask half1.mrc -o mask_s.mrc --sphere-radius 32
 ```
+You can use a subtomogram ```half1.mrc``` to specify the shape of mask to be created.
 
 For more complex cases, you can create a mask directly from an STA average using relion_mask_create. After selecting a suitable contour level that encloses the molecule of interest, you can run, for example:
 ```
@@ -655,6 +656,10 @@ The resulting ```atp_mask.mrc``` is then of size 180 and pixel spacing 2.72, and
 Lastly, using the command
 ```
 relion_mask_create --i atp_mask.mrc --o mask.mrc --ini_threshold 0.01 --extend_inimask 2 --width_soft_edge 8 --j 8
+```
+or
+```
+dsdsh create_mask atp_mask.mrc -o mask.mrc --threshold 0.01 --dilate 2 --soft-edge 4
 ```
 to create a mask. You should adjust the ```--ini_threshold 0.01 --extend_inimask 2 --width_soft_edge 8``` according to your maps.
 
