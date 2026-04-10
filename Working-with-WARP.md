@@ -82,7 +82,7 @@ The alignment by **AreTOMO 2** can be performed using the follwing command,
 ```
 The meanings of arugments are explained in AreTOMO's manual (https://gensoft.pasteur.fr/docs/AreTomo/1.3.4/AreTomoManual_1.3.0_09292022.pdf).
 
-The above command can only process one tilt series at a time. To process all imported tilt series, you can put the above command in a script ```recon.sh```, and put the following script in ```warp_tiltseries`` folder,
+The above command can only process one tilt series at a time. To process all imported tilt series, you can put the above command in a script ```recon.sh```, and put the following script in ```warp_tiltseries``` folder,
 
 ```
 for dir in *.xml; do
