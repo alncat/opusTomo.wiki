@@ -293,9 +293,7 @@ You can then export the template matching results using the following command
 Replace the path ```~/test/warp/Release/linux-x64/WarpTools``` according to your installation path, and specify ```--input_directory```, ```--input_pattern``` and other settings according to your experimental settings. In this command, we suppose the WARP compitable STAR file ending with ```_norm.star```, i.e., ```--input_pattern "*_norm.star" ```.
 
 **These two options, ```--output_ctf_csv --dont_correct_ctf_3d```, will tell warp to export ctf parameters as csv files, and subtomograms without ctf correction.**
-
-Normalizing 3d volume will tend to increase contrast variation, which might lead to excessively large variations, especially for memberane bound proteins.
-We may also consider exporting particles without normalizing 3d volume, which can be done by including an argument ```--dont_normalize_3d```. 
+ 
 
 The picked subtomograms and their corresponding CTF parameter files exported by WARP are stored in the warp_tiltseries/subtomo directory. At the same time, WARP also writes out a STAR file that contains the subtomogram coordinates and paths, the paths to their CTF files, and their orientations, e.g.,
 ```
@@ -465,7 +463,7 @@ and ```--warp``` will enable ```io``` in WARP style.
 
 ```--templateres``` is also an important parameter worth noting. It controls the size of reconstruction output by neural network. You can set it according to the size of subtomogram. We usually keep ```(subtomogram_size*mask_frac)/templateres``` around 0.75, ```subtomogram_size``` is the size of subtomogram, ```mask_frac``` is the ratio between the largest diameter of mask and the size of subtomogram.
 
-Increasing ```--ctfbeta``` will amplify intensity variations in the reconstructed volume, which can be problematic if the overall intensity range becomes excessively large. If the intensity distribution in your dataset varies strongly between particles, we recommend setting ```--ctfalpha 0.5 --ctfbeta 0.5```, namely, lowering ```ctfbeta``` to increase the ctfvalue, and multiplying ctf to lower the contrast of input. For example, this configuration works well on the ATP synthase dataset from EMPIAR-11830 (C. reinhardtii), where some particles exhibit intensities that are tens of times stronger than others. 
+Increasing ```--ctfbeta``` will amplify intensity variations in the reconstructed volume, which can be problematic if the overall intensity range becomes excessively large. If the intensity distribution in your dataset varies strongly between particles, we recommend setting ```--ctfalpha 0.5 --ctfbeta 0.5```, namely, lowering ```ctfbeta``` to increase the value of ctf function (which lowers the value of reconstruction), and multiplying ctf to lower the contrast of input. For example, this configuration works well on the ATP synthase dataset from EMPIAR-11830 (C. reinhardtii), where some particles exhibit intensities that are tens of times stronger than others and led to nan during training. 
 
 Ommiting ```--estpose``` if pose parameter estimation leads to nan during training.
 
