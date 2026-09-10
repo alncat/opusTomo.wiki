@@ -291,7 +291,7 @@ You can then export the template matching results using the following command
 --3d --coords_angpix 3.37 --output_ctf_csv --dont_correct_ctf_3d 
 ```
 Replace the path ```~/test/warp/Release/linux-x64/WarpTools``` according to your installation path, and specify ```--input_directory```, ```--input_pattern``` and other settings according to your experimental settings. In this command, we suppose the WARP compitable STAR file ending with ```_norm.star```, i.e., ```--input_pattern "*_norm.star" ```.
-
+Note that we have converted the coordinates in xml to the ```--coords_angpix 3.37``` before, so we need to supply this value here. Besides, you can set ```--output_angpix``` according to your preference.
 **These two options, ```--output_ctf_csv --dont_correct_ctf_3d```, will tell warp to export ctf parameters as csv files, and subtomograms without ctf correction.**
  
 
